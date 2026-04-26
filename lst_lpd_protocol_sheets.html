@@ -1,0 +1,1427 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+<style>
+  .lst-table {
+    table-layout: fixed;
+    width: 100%;
+    min-width: 1400px;
+  }
+  .lst-table.compact-table {
+    min-width: 1100px;
+  }
+  .lst-table th,
+  .lst-table td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    vertical-align: top;
+    font-size: 14px;
+    line-height: 1.35;
+    padding: 6px;
+  }
+  .lst-table input,
+  .lst-table textarea,
+  .lst-table select {
+    width: 100%;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .lst-table textarea {
+    resize: vertical;
+    min-height: 70px;
+  }
+  .yes-no-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .yes-no-container label {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .small-reading {
+    max-width: 220px;
+  }
+  .check-text {
+    white-space: pre-line;
+  }
+  .cell-lines {
+    white-space: pre-line;
+  }
+  .lst-table .serial-no { width: 6%; text-align: center; font-weight: 700; }
+  .lst-table .param-col { width: 26%; }
+  .lst-table .check-col { width: 22%; }
+  .lst-table .obs-col { width: 20%; }
+  .lst-table .remarks-col { width: 26%; }
+  .lst-table input::placeholder,
+  .lst-table textarea::placeholder { color: #5f6b7a; opacity: 1; }
+  .subhead-row td { background: #eef5ff; font-weight: 700; font-size: 15px; }
+  .sat-unsat { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .sat-unsat label { margin: 0; display: inline-flex; gap: 4px; align-items: center; }
+  .section-head-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .section-head-inline .form-select {
+    min-width: 220px;
+  }
+  .readonly-remarks {
+    background: var(--matcdf-disabled);
+    cursor: not-allowed;
+  }
+  .dialogue-box-wrap {
+    margin-top: 6px;
+  }
+  .dialogue-box-wrap.d-none {
+    display: none;
+  }
+</style>
+{% endblock css %}
+
+{% block content %}
+
+<div class="container-fluid" style="background-color: transparent;">
+  <div class="row">
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{% url 'ITTTM:home' %}">ITTTM</a></li>
+          <li class="breadcrumb-item active" aria-current="page">HITU</li>
+          <li class="breadcrumb-item active" aria-current="page">LST-LPD Protocol Sheets</li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="col-md-12">
+      <div class="portlet light bordered">
+        <div class="portlet-title">
+          <div class="caption font-green">
+            <span class="caption-subject bold">LST / LPD PROTOCOL SHEETS</span>
+          </div>
+        </div>
+
+        <div class="portlet-body form mt-2 mb-4">
+          <form method="post" id="lst_lpd_protocol_form">
+            {% csrf_token %}
+
+            <!-- <fieldset class="custom-fieldset">
+              <div class="row mb-3">
+                <div class="col-md-3">
+                  <label class="form-label fw-bold">Ship</label>
+                  <input type="text" class="form-control" id="lst_meta_ship" name="lst_meta_ship" placeholder=" ">
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label fw-bold">Date</label>
+                  <input type="date" class="form-control" id="lst_meta_date" name="lst_meta_date">
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label fw-bold">Inspector</label>
+                  <input type="text" class="form-control" id="lst_meta_inspector" name="lst_meta_inspector" placeholder=" ">
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label fw-bold">Reference / Job No.</label>
+                  <input type="text" class="form-control" id="lst_meta_ref" name="lst_meta_ref" placeholder=" ">
+                </div>
+              </div>
+            </fieldset> -->
+
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase section-head-inline">
+                <span>Tank Hauling Capstan</span>
+                <select class="form-select form-select-sm" id="thc_location" name="thc_location">
+                  <option value="">--Select--</option>
+                  <option value="Fwd">Fwd</option>
+                  <option value="Mid">Mid</option>
+                  <option value="Aft">Aft</option>
+                  <option value="Other">Other</option>
+                </select>
+              </legend>
+              <div class="table-responsive">
+                <table class="custom_tbl lst-table" id="lst_tbl_tank_hauling_capstan">
+                  <thead class="table-dark-head">
+                    <tr>
+                      <th class="serial-no">Ser</th>
+                      <th class="param-col">Parameter</th>
+                      <th class="check-col">Checks</th>
+                      <th class="obs-col">Observation</th>
+                      <th class="remarks-col">Remarks</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="serial-no">1</td><td>Make</td><td><input class="form-control" id="thc_1_check" name="thc_1_check"></td><td></td><td><input class="form-control" id="thc_1_rem" name="thc_1_rem"></td></tr>
+                    <tr><td class="serial-no">2</td><td>Year of Manufacture</td><td><input type="month" class="form-control" id="thc_2_check" name="thc_2_check"></td><td></td><td><input class="form-control" id="thc_2_rem" name="thc_2_rem"></td></tr>
+                    <tr>
+                      <td class="serial-no">3</td>
+                      <td>Condition of Ferodo Lining on Brake</td>
+                      <td>Wear and Tear</td>
+                      <!-- <td>Wear and Tear</td> -->
+                      <td>
+                        <select class="form-select" id="thc_3_obs" name="thc_3_obs">
+                          <option value="">--Select--</option>
+                          <option value="Nil">Nil</option>
+                          <option value="Observation">Observation</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="thc_3_rem" name="thc_3_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="thc_3_dialog_wrap"><input class="form-control" id="thc_3_dialog" name="thc_3_dialog"></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">4</td>
+                      <td>Condition of Gear Box</td>
+                      <td>Excessive noise during operation</td>
+                      <!-- <td>Excessive noise during operation</td> -->
+                      <td>
+                        <select class="form-select" id="thc_4_obs" name="thc_4_obs">
+                          <option value="">--Select--</option>
+                          <option value="Nil">Nil</option>
+                          <option value="Noise Observed">Noise Observed</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="thc_4_rem" name="thc_4_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="thc_4_dialog_wrap"><input class="form-control" id="thc_4_dialog" name="thc_4_dialog"></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">5</td>
+                      <td>Condition of Capstan Motor</td>
+                      <td>
+                        Insulation resistance of the winding (M ohms)
+                        <input class="form-control small-reading mt-1" id="thc_5_check_reading" name="thc_5_check_reading">
+                      </td>
+                      <td></td>
+                      <td>
+                        <div class="yes-no-container">
+                                <label><input type="radio" name="thc_5_rem" value="SAT"> SAT</label>
+                                <label><input type="radio" name="thc_5_rem" value="UNSAT"> UNSAT</label>
+                            </div>
+                      </td>
+                      <!-- <td><input class="form-control readonly-remarks" id="thc_5_rem" name="thc_5_rem" placeholder="Accordingly SAT/UNSAT" readonly></td></tr> -->
+                    </tr>
+                    <tr>
+                      <td class="serial-no">6</td>
+                      <td>Condition of Deck Plating under Capstan Foundation</td>
+                      <td>Corrosion / Pitting / Unpainted / condition of bonding straps</td>
+                      <td>
+                        <select class="form-select" id="thc_6_obs" name="thc_6_obs">
+                          <option value="">--Select--</option>
+                          <option value="No Observation">No Observation</option>
+                          <option value="Corrosion">Corrosion</option>
+                          <option value="Pitting">Pitting</option>
+                          <option value="Unpainted">Unpainted</option>
+                          <option value="Others">Others</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="thc_6_rem" name="thc_6_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="thc_6_dialog_wrap"><input class="form-control" id="thc_6_dialog" name="thc_6_dialog"></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">7</td>
+                      <td>Operational Trials</td>
+                      <td><input class="form-control" id="thc_7_check" name="thc_7_check"></td>
+                      <td><input class="form-control" id="thc_7_obs" name="thc_7_obs"></td>
+                      <td>
+                        <div class="yes-no-container">
+                          <label><input type="radio" name="thc_7_rem" value="SAT">SAT</label>
+                          <label><input type="radio" name="thc_7_rem" value="SAT_OBS">SAT with Observation</label>
+                          <label><input type="radio" name="thc_7_rem" value="UNSAT">UNSAT</label>
+                        </div>
+                        <div class="dialogue-box-wrap d-none" id="thc_7_dialog_wrap">
+                          <input class="form-control" id="thc_7_dialog" name="thc_7_dialog">
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">8</td>
+                      <td>Grease Points</td>
+                      <td>Condition of grease nipples - Clean / painted / choked</td>
+                      <td>
+                        <select class="form-select" id="thc_8_obs" name="thc_8_obs">
+                          <option value="">--Select--</option>
+                          <option value="Charged">Charged</option>
+                          <option value="Painted">Painted</option>
+                          <option value="Choked">Choked</option>
+                          <option value="Missing">Missing</option>
+                          <option value="Others">Others</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="thc_8_rem" name="thc_8_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="thc_8_dialog_wrap"><input class="form-control" id="thc_8_dialog" name="thc_8_dialog" ></div>
+                      </td>
+                    </tr>
+                    <tr class="subhead-row"><td class="serial-no"></td><td colspan="5">CBPM Parameters</td></tr>
+                    <tr><td class="serial-no">9</td><td>Oil Being used in Gear Box</td><td><input class="form-control" id="thc_9_check" name="thc_9_check" ></td><td></td><td><input class="form-control" id="thc_9_rem" name="thc_9_rem"></td></tr>
+                   
+                    <tr>
+                      <td class="serial-no">10</td>
+                      <td>Oil Level of Gear Box</td>
+                      <td>Oil level should be maintained up to the center of oil eye</td>
+                      <td>
+                        <select class="form-select" id="thc_10_obs" name="thc_10_obs">
+                          <option value="">--Select--</option>
+                          <option value="40-100% Filled">40-100% Filled</option>
+                          <option value="Less than 40% Filled">Less than 40% Filled</option>
+                          <option value="Empty">Empty</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="thc_10_rem" name="thc_10_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="thc_10_dialog_wrap"><input class="form-control" id="thc_10_dialog" name="thc_10_dialog"></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">11</td>
+                      <td>Date of last LUB oil changed</td>
+                      <td>Date of last LUB oil changed along with batch no. of drum</td>
+                      <td>
+                        <div class="d-flex gap-2 flex-wrap">
+                          <input type="date" class="form-control" id="thc_11_obs_date" name="thc_11_obs_date">
+                          <input class="form-control" id="thc_11_obs_batch" name="thc_11_obs_batch" placeholder="Batch no. of drum">
+                        </div>
+                      </td>
+                      <td>
+                        <div class="yes-no-container">
+                          <label><input type="radio" name="thc_11_rem" value="SAT"> SAT</label>
+                          <label><input type="radio" name="thc_11_rem" value="UNSAT"> UNSAT</label>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no" rowspan="10">12</td>
+                      <td rowspan="10">Lub Oil Analysis Parameter</td>
+                      <td></td>
+                      <td><strong>Parameters</strong></td>
+                      <td><strong>Measured</strong></td>
+                    </tr>
+                    <tr>
+                      <td rowspan="4"><strong>(a) Kittiwake</strong></td>
+                      <td>(a) Water content</td>
+                      <td><input class="form-control" id="thc_12_k1_rem" name="thc_12_k1_rem"><input type="file" class="form-control mt-1" id="thc_12_k1_file" name="thc_12_k1_file"></td>
+                    </tr>
+                    <tr><td>(b) Viscosity (40&#8451;)</td><td><input class="form-control" id="thc_12_k2_rem" name="thc_12_k2_rem"><input type="file" class="form-control mt-1" id="thc_12_k2_file" name="thc_12_k2_file"></td></tr>
+                    <tr><td>(c) Base Number</td><td><input class="form-control" id="thc_12_k3_rem" name="thc_12_k3_rem"><input type="file" class="form-control mt-1" id="thc_12_k3_file" name="thc_12_k3_file"></td></tr>
+                    <tr><td>(d) Acid Number</td><td><input class="form-control" id="thc_12_k4_rem" name="thc_12_k4_rem"><input type="file" class="form-control mt-1" id="thc_12_k4_file" name="thc_12_k4_file"></td></tr>
+                    <tr>
+                      <td rowspan="5"><strong>(b) Lab Test (report to be enclosed)</strong></td>
+                      <td>(a) Water content</td>
+                      <td><input class="form-control" id="thc_12_l1_rem" name="thc_12_l1_rem"><input type="file" class="form-control mt-1" id="thc_12_l1_file" name="thc_12_l1_file"></td>
+                    </tr>
+                    <tr><td>(b) Viscosity (40&#8451;)</td><td><input class="form-control" id="thc_12_l2_rem" name="thc_12_l2_rem"><input type="file" class="form-control mt-1" id="thc_12_l2_file" name="thc_12_l2_file"></td></tr>
+                    <tr><td>(c) Viscosity (100&#8451;)</td><td><input class="form-control" id="thc_12_l3_rem" name="thc_12_l3_rem"><input type="file" class="form-control mt-1" id="thc_12_l3_file" name="thc_12_l3_file"></td></tr>
+                    <tr><td>(d) Base Number</td><td><input class="form-control" id="thc_12_l4_rem" name="thc_12_l4_rem"><input type="file" class="form-control mt-1" id="thc_12_l4_file" name="thc_12_l4_file"></td></tr>
+                    <tr><td>(e) Metal traces</td><td><input class="form-control" id="thc_12_l5_rem" name="thc_12_l5_rem"><input type="file" class="form-control mt-1" id="thc_12_l5_file" name="thc_12_l5_file"></td></tr>
+                    <tr class="subhead-row"><td class="serial-no"></td><td colspan="4">Current / Load Checks</td></tr>
+                    <tr><td class="serial-no"></td><td></td><td><strong>Reference</strong></td><td><strong>Measured</strong></td><td></td></tr>
+                    <tr><td class="serial-no">13</td><td>Starting current</td><td><input class="form-control" id="thc_13_check" name="thc_13_check"></td><td><input class="form-control" id="thc_13_obs" name="thc_13_obs"></td><td><div class="yes-no-container"><label><input type="radio" name="thc_13_rem" value="SAT"> SAT</label><label><input type="radio" name="thc_13_rem" value="UNSAT"> UNSAT</label></div></td></tr>
+                    <tr><td class="serial-no">14</td><td>Running Current</td><td><input class="form-control" id="thc_14_check" name="thc_14_check"></td><td><input class="form-control" id="thc_14_obs" name="thc_14_obs"></td><td><div class="yes-no-container"><label><input type="radio" name="thc_14_rem" value="SAT"> SAT</label><label><input type="radio" name="thc_14_rem" value="UNSAT"> UNSAT</label></div></td></tr>
+                    <tr>
+                      <td class="serial-no">15</td>
+                      <td>Log Book Exist</td>
+                      <td>Yes/No</td>
+                      <td>
+                        <div class="yes-no-container">
+                          <label><input type="radio" name="thc_15_obs" value="Yes"> Yes</label>
+                          <label><input type="radio" name="thc_15_obs" value="No"> No</label>
+                        </div>
+                      </td>
+                      <td>-</td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">16</td>
+                      <td>Periodicity of measurement</td>
+                      <td>Monthly/Quarterly</td>
+                      <td>
+                        <div class="yes-no-container">
+                          <label><input type="radio" name="thc_16_obs" value="Monthly"> Monthly</label>
+                          <label><input type="radio" name="thc_16_obs" value="Quarterly"> Quarterly</label>
+                          <label><input type="radio" name="thc_16_obs" value="Nil"> Nil</label>
+                        </div>
+                      </td>
+                      <td>-</td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">17</td>
+                      <td>SPM</td>
+                      <td>0-20 dBM (Green), 20-35 dBM (Yellow), &gt;35 dBM (Red)</td>
+                      <td>
+                        <select class="form-select" id="thc_17_obs" name="thc_17_obs">
+                          <option value="">--Select--</option>
+                          <option value="NA">NA (Motor fitted inside capstan casing)</option>
+                          <option value="Green">Green</option>
+                          <option value="Yellow">Yellow</option>
+                          <option value="Red">Red</option>
+                        </select>
+                      </td>
+                      <td><input class="form-control readonly-remarks" id="thc_17_rem" name="thc_17_rem" readonly><div class="dialogue-box-wrap d-none" id="thc_17_dialog_wrap"><input class="form-control" id="thc_17_dialog" name="thc_17_dialog"></div></td>
+                    </tr>
+                    <tr><td class="serial-no">18</td><td>Any other observation</td><td><input class="form-control" id="thc_18_check" name="thc_18_check"></td><td></td><td><input class="form-control" id="thc_18_rem" name="thc_18_rem"></td></tr>
+                    <tr><td class="serial-no">19</td><td>Overall Remarks</td><td colspan="3"><div class="yes-no-container"><label><input type="radio" name="thc_19_rem" value="SAT"> SAT</label><label><input type="radio" name="thc_19_rem" value="SAT_OBS"> SAT with observations</label><label><input type="radio" name="thc_19_rem" value="UNSAT"> UNSAT</label></div><div class="dialogue-box-wrap d-none" id="thc_19_dialog_wrap"><input class="form-control" id="thc_19_dialog" name="thc_19_dialog"></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">Vehicle Ramp</legend>
+              <div class="table-responsive">
+                <table class="custom_tbl lst-table compact-table" id="lst_tbl_vehicle_ramp">
+                  <thead class="table-dark-head">
+                    <tr>
+                      <th class="serial-no">Ser</th>
+                      <th class="param-col">Parameter</th>
+                      <th class="check-col">Checks</th>
+                      <th class="obs-col">Observation</th>
+                      <th class="remarks-col">Remarks</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="serial-no">1</td>
+                      <td>Make</td>
+                      <td><input class="form-control" id="vr_1_check" name="vr_1_check"></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">2</td>
+                      <td>Year of Manufacture</td>
+                      <td><input type="month" class="form-control" id="vr_2_check" name="vr_2_check"></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">3</td>
+                      <td>Condition of Ramp</td>
+                      <td>Corrosion / Bent / Damage / Dent</td>
+                      <td><select class="form-select" id="vr_3_obs" name="vr_3_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="vr_3_rem" name="vr_3_rem" readonly><div class="dialogue-box-wrap d-none" id="vr_3_dialog_wrap"><input class="form-control" id="vr_3_dialog" name="vr_3_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">4</td>
+                      <td>Condition of Hydraulic Locking Cleats</td>
+                      <td>Bents / Damage / Corrosion</td>
+                      <td><select class="form-select" id="vr_4_obs" name="vr_4_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="vr_4_rem" name="vr_4_rem" readonly><div class="dialogue-box-wrap d-none" id="vr_4_dialog_wrap"><input class="form-control" id="vr_4_dialog" name="vr_4_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">5</td>
+                      <td>Condition of Central Locking Mechanism</td>
+                      <td>Bents / Damage / Corrosion</td>
+                      <td><select class="form-select" id="vr_5_obs" name="vr_5_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="vr_5_rem" name="vr_5_rem" readonly><div class="dialogue-box-wrap d-none" id="vr_5_dialog_wrap"><input class="form-control" id="vr_5_dialog" name="vr_5_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">6</td>
+                      <td>Limit Switches</td>
+                      <td>Check Operation</td>
+                      <td><select class="form-select" id="vr_6_obs" name="vr_6_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="vr_6_rem" name="vr_6_rem" readonly><div class="dialogue-box-wrap d-none" id="vr_6_dialog_wrap"><input class="form-control" id="vr_6_dialog" name="vr_6_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">7</td>
+                      <td>Condition of Hydraulic Lines</td>
+                      <td>Corrosion / Bent / Damage / Outer dia reduced</td>
+                      <td>
+                        <select class="form-select" id="vr_7_obs" name="vr_7_obs">
+                          <option value="">--Select--</option>
+                          <option value="Nil">Nil</option>
+                          <option value="Observation">Observation</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="vr_7_rem" name="vr_7_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="vr_7_dialog_wrap">
+                          <input class="form-control" id="vr_7_dialog" name="vr_7_dialog">
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">8</td>
+                      <td>Condition of Hinges</td>
+                      <td>Corrosion / thinned</td>
+                      <td><select class="form-select" id="vr_8_obs" name="vr_8_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="vr_8_rem" name="vr_8_rem" readonly><div class="dialogue-box-wrap d-none" id="vr_8_dialog_wrap"><input class="form-control" id="vr_8_dialog" name="vr_8_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">9</td>
+                      <td>Condition of Piston and Oil Seal</td>
+                      <td>Corrosion / broken</td>
+                      <td><select class="form-select" id="vr_9_obs" name="vr_9_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="vr_9_rem" name="vr_9_rem" readonly><div class="dialogue-box-wrap d-none" id="vr_9_dialog_wrap"><input class="form-control" id="vr_9_dialog" name="vr_9_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">10</td>
+                      <td>Condition of Rubber Coaming</td>
+                      <td>Damaged / Deteriorated</td>
+                      <td><select class="form-select" id="vr_10_obs" name="vr_10_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="vr_10_rem" name="vr_10_rem" readonly><div class="dialogue-box-wrap d-none" id="vr_10_dialog_wrap"><input class="form-control" id="vr_10_dialog" name="vr_10_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">11</td>
+                      <td>Condition of Pumps</td>
+                      <td>Operational / non operational</td>
+                      <td><select class="form-select" id="vr_11_obs" name="vr_11_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="vr_11_rem" name="vr_11_rem" readonly><div class="dialogue-box-wrap d-none" id="vr_11_dialog_wrap"><input class="form-control" id="vr_11_dialog" name="vr_11_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">12</td>
+                      <td>Operational Pressure of Pumps</td>
+                      <td><input class="form-control" id="vr_12_check" name="vr_12_check"></td>
+                      <td><select class="form-select" id="vr_12_obs" name="vr_12_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="vr_12_rem" name="vr_12_rem" readonly><div class="dialogue-box-wrap d-none" id="vr_12_dialog_wrap"><input class="form-control" id="vr_12_dialog" name="vr_12_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">13</td>
+                      <td>Modes of Operation</td>
+                      <td class="cell-lines">Manual (Through Solenoid)
+PLC mode
+Emergency
+Option to add mode if any</td>
+                      <td><select class="form-select" id="vr_13_obs" name="vr_13_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="vr_13_rem" name="vr_13_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="vr_13_dialog_wrap">
+                          <input class="form-control" id="vr_13_dialog" name="vr_13_dialog">
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">14</td>
+                      <td>Any other observation</td>
+                      <td><input class="form-control" id="vr_14_check" name="vr_14_check"></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">15</td>
+                      <td>Overall Remarks</td>
+                      <td colspan="3">
+                        <div class="yes-no-container">
+                          <label><input type="radio" name="vr_15_rem" value="SAT"> SAT</label>
+                          <label><input type="radio" name="vr_15_rem" value="SAT_OBS"> SAT with observations</label>
+                          <label><input type="radio" name="vr_15_rem" value="UNSAT"> UNSAT</label>
+                        </div>
+                        <div class="dialogue-box-wrap d-none" id="vr_15_dialog_wrap"><input class="form-control" id="vr_15_dialog" name="vr_15_dialog"></div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">Cargo Hatch</legend>
+              <div class="table-responsive">
+                <table class="custom_tbl lst-table" id="lst_tbl_cargo_hatch">
+                  <thead class="table-dark-head">
+                    <tr>
+                      <th class="serial-no">Ser</th>
+                      <th class="param-col">Parameters</th>
+                      <th class="check-col">Checks</th>
+                      <th class="obs-col">Observations</th>
+                      <th class="remarks-col">Remarks</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="serial-no">1</td>
+                      <td>Make</td>
+                      <td><input class="form-control" id="ch_1_check" name="ch_1_check"></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">2</td>
+                      <td>Year of Manufacture</td>
+                      <td><input type="month" class="form-control" id="ch_2_check" name="ch_2_check"></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">3</td>
+                      <td>Condition of Cargo Hatch Structure</td>
+                      <td>Corrosion / Bent / Damage / Dent</td>
+                      <td>
+                        <select class="form-select" id="ch_3_obs" name="ch_3_obs">
+                          <option value="">--Select--</option>
+                          <option value="Nil">Nil</option>
+                          <option value="Observation">Observation</option>
+                        </select>
+                      </td>
+                      <td><input class="form-control readonly-remarks" id="ch_3_rem" name="ch_3_rem" readonly><div class="dialogue-box-wrap d-none" id="ch_3_dialog_wrap"><input class="form-control" id="ch_3_dialog" name="ch_3_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">4</td>
+                      <td>Condition of Hydraulic Locking Pin</td>
+                      <td>Bents / Damage / Corrosion</td>
+                      <td><select class="form-select" id="ch_4_obs" name="ch_4_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="ch_4_rem" name="ch_4_rem" readonly><div class="dialogue-box-wrap d-none" id="ch_4_dialog_wrap"><input class="form-control" id="ch_4_dialog" name="ch_4_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">5</td>
+                      <td>Limit Switches</td>
+                      <td>Check Operation</td>
+                      <td><select class="form-select" id="ch_5_obs" name="ch_5_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="ch_5_rem" name="ch_5_rem" readonly><div class="dialogue-box-wrap d-none" id="ch_5_dialog_wrap"><input class="form-control" id="ch_5_dialog" name="ch_5_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">6</td>
+                      <td>Condition of Hydraulic Lines</td>
+                      <td>Corrosion / Bent / Damage / Outer dia reduced</td>
+                      <td>
+                        <select class="form-select" id="ch_6_obs" name="ch_6_obs">
+                          <option value="">--Select--</option>
+                          <option value="Nil">Nil</option>
+                          <option value="Observation">Observation</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="ch_6_rem" name="ch_6_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="ch_6_dialog_wrap">
+                          <input class="form-control" id="ch_6_dialog" name="ch_6_dialog">
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">7</td>
+                      <td>Condition of Hinges</td>
+                      <td>Corrosion / thinned</td>
+                      <td><select class="form-select" id="ch_7_obs" name="ch_7_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="ch_7_rem" name="ch_7_rem" readonly><div class="dialogue-box-wrap d-none" id="ch_7_dialog_wrap"><input class="form-control" id="ch_7_dialog" name="ch_7_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">8</td>
+                      <td>Condition of Piston and Oil Seal</td>
+                      <td>Corrosion / broken</td>
+                      <td><select class="form-select" id="ch_8_obs" name="ch_8_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="ch_8_rem" name="ch_8_rem" readonly><div class="dialogue-box-wrap d-none" id="ch_8_dialog_wrap"><input class="form-control" id="ch_8_dialog" name="ch_8_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">9</td>
+                      <td>Condition of Rubber Coaming</td>
+                      <td>Damaged / Deteriorated</td>
+                      <td><select class="form-select" id="ch_9_obs" name="ch_9_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="ch_9_rem" name="ch_9_rem" readonly><div class="dialogue-box-wrap d-none" id="ch_9_dialog_wrap"><input class="form-control" id="ch_9_dialog" name="ch_9_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">10</td>
+                      <td>Condition of Pumps</td>
+                      <td>Operational / non operational</td>
+                      <td><select class="form-select" id="ch_10_obs" name="ch_10_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="ch_10_rem" name="ch_10_rem" readonly><div class="dialogue-box-wrap d-none" id="ch_10_dialog_wrap"><input class="form-control" id="ch_10_dialog" name="ch_10_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">11</td>
+                      <td>Condition of emergency operation pulleys</td>
+                      <td>Corrosion / thinned</td>
+                      <td><select class="form-select" id="ch_11_obs" name="ch_11_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="ch_11_rem" name="ch_11_rem" readonly><div class="dialogue-box-wrap d-none" id="ch_11_dialog_wrap"><input class="form-control" id="ch_11_dialog" name="ch_11_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">12</td>
+                      <td>Operational Pressure of Pumps</td>
+                      <td><input class="form-control" id="ch_12_check" name="ch_12_check"></td>
+                      <td><select class="form-select" id="ch_12_obs" name="ch_12_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="ch_12_rem" name="ch_12_rem" readonly><div class="dialogue-box-wrap d-none" id="ch_12_dialog_wrap"><input class="form-control" id="ch_12_dialog" name="ch_12_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">13</td>
+                      <td>Modes of Operation</td>
+                      <td class="cell-lines">Manual (Through Solenoid)
+PLC
+Emergency
+Option to add mode if any</td>
+                      <td>
+                        <select class="form-select mb-1" id="ch_13_obs" name="ch_13_obs">
+                          <option value="">--Select--</option>
+                          <option value="Ops">Ops</option>
+                          <option value="Non Ops">Non Ops</option>
+                          <option value="NA">NA</option>
+                        </select>
+                        <select class="form-select" id="ch_13_cond" name="ch_13_cond">
+                          <option value="">--Select--</option>
+                          <option value="Nil">Nil</option>
+                          <option value="Observation">Observation</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="ch_13_rem" name="ch_13_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="ch_13_dialog_wrap">
+                          <input class="form-control" id="ch_13_dialog" name="ch_13_dialog">
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">14</td>
+                      <td>Any Other Observation</td>
+                      <td><input class="form-control" id="ch_14_check" name="ch_14_check"></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">15</td>
+                      <td>Overall Remarks</td>
+                      <td colspan="3">
+                        <div class="yes-no-container">
+                          <label><input type="radio" name="ch_15_rem" value="SAT"> SAT</label>
+                          <label><input type="radio" name="ch_15_rem" value="SAT_OBS"> SAT with observations</label>
+                          <label><input type="radio" name="ch_15_rem" value="UNSAT"> UNSAT</label>
+                        </div>
+                        <div class="dialogue-box-wrap d-none" id="ch_15_dialog_wrap"><input class="form-control" id="ch_15_dialog" name="ch_15_dialog"></div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">Bow Ramp</legend>
+              <div class="table-responsive">
+                <table class="custom_tbl lst-table" id="lst_tbl_bow_ramp">
+                  <thead class="table-dark-head">
+                    <tr>
+                      <th class="serial-no">Ser</th>
+                      <th class="param-col">Parameters</th>
+                      <th class="check-col">Checks</th>
+                      <th class="obs-col">Observations</th>
+                      <th class="remarks-col">Remarks</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="serial-no">1</td>
+                      <td>Make</td>
+                      <td><input class="form-control" id="br_1_check" name="br_1_check"></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">2</td>
+                      <td>Year of Manufacture</td>
+                      <td><input type="month" class="form-control" id="br_2_check" name="br_2_check"></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr><td class="serial-no">3</td><td>Condition of Hydraulic Locking Cleats</td><td>Bents / Damage / Corrosion</td><td><select class="form-select" id="br_3_obs" name="br_3_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="br_3_rem" name="br_3_rem" readonly><div class="dialogue-box-wrap d-none" id="br_3_dialog_wrap"><input class="form-control" id="br_3_dialog" name="br_3_dialog"></div></td></tr>
+                    <tr><td class="serial-no">4</td><td>Condition of Central Locking Mechanism</td><td>Bents / Damage / Corrosion</td><td><select class="form-select" id="br_4_obs" name="br_4_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="br_4_rem" name="br_4_rem" readonly><div class="dialogue-box-wrap d-none" id="br_4_dialog_wrap"><input class="form-control" id="br_4_dialog" name="br_4_dialog"></div></td></tr>
+                    <tr><td class="serial-no">5</td><td>Limit Switches</td><td>Check Operation</td><td><select class="form-select" id="br_5_obs" name="br_5_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="br_5_rem" name="br_5_rem" readonly><div class="dialogue-box-wrap d-none" id="br_5_dialog_wrap"><input class="form-control" id="br_5_dialog" name="br_5_dialog"></div></td></tr>
+                    <tr>
+                      <td class="serial-no">6</td>
+                      <td>Condition of Hydraulic Lines</td>
+                      <td>Corrosion / Bent / Damage / Outer dia reduced</td>
+                      <td>
+                        <select class="form-select" id="br_6_obs" name="br_6_obs">
+                          <option value="">--Select--</option>
+                          <option value="Nil">Nil</option>
+                          <option value="Observation">Observation</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="br_6_rem" name="br_6_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="br_6_dialog_wrap"><input class="form-control" id="br_6_dialog" name="br_6_dialog"></div>
+                      </td>
+                    </tr>
+                    <tr><td class="serial-no">7</td><td>Condition of Hinges</td><td>Corrosion / thinned</td><td><select class="form-select" id="br_7_obs" name="br_7_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="br_7_rem" name="br_7_rem" readonly><div class="dialogue-box-wrap d-none" id="br_7_dialog_wrap"><input class="form-control" id="br_7_dialog" name="br_7_dialog"></div></td></tr>
+                    <tr><td class="serial-no">8</td><td>Condition of Piston and Oil Seal</td><td>Corrosion / broken</td><td><select class="form-select" id="br_8_obs" name="br_8_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="br_8_rem" name="br_8_rem" readonly><div class="dialogue-box-wrap d-none" id="br_8_dialog_wrap"><input class="form-control" id="br_8_dialog" name="br_8_dialog"></div></td></tr>
+                    <tr><td class="serial-no">9</td><td>Condition of Rubber Coaming</td><td>Damaged / Deteriorated</td><td><select class="form-select" id="br_9_obs" name="br_9_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="br_9_rem" name="br_9_rem" readonly><div class="dialogue-box-wrap d-none" id="br_9_dialog_wrap"><input class="form-control" id="br_9_dialog" name="br_9_dialog"></div></td></tr>
+                    <tr><td class="serial-no">10</td><td>Condition of Pumps</td><td>Operational / non operational</td><td><select class="form-select" id="br_10_obs" name="br_10_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="br_10_rem" name="br_10_rem" readonly><div class="dialogue-box-wrap d-none" id="br_10_dialog_wrap"><input class="form-control" id="br_10_dialog" name="br_10_dialog"></div></td></tr>
+                    <tr><td class="serial-no">11</td><td>Operational Pressure of Pumps</td><td><input class="form-control" id="br_11_check" name="br_11_check"></td><td><select class="form-select" id="br_11_obs" name="br_11_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="br_11_rem" name="br_11_rem" readonly><div class="dialogue-box-wrap d-none" id="br_11_dialog_wrap"><input class="form-control" id="br_11_dialog" name="br_11_dialog"></div></td></tr>
+                    <tr>
+                      <td class="serial-no">12</td>
+                      <td>Modes of Operation</td>
+                      <td class="cell-lines">Manual (Through Solenoid)
+PLC
+Emergency
+Option to add mode if any</td>
+                      <td>
+                        <select class="form-select mb-1" id="br_12_obs" name="br_12_obs"><option value="">--Select--</option><option value="Ops">Ops</option><option value="Non Ops">Non Ops</option><option value="NA">NA</option></select>
+                        <select class="form-select" id="br_12_cond" name="br_12_cond"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="br_12_rem" name="br_12_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="br_12_dialog_wrap"><input class="form-control" id="br_12_dialog" name="br_12_dialog"></div>
+                      </td>
+                    </tr>
+                    <tr><td class="serial-no">13</td><td>Any Other Observation</td><td><input class="form-control" id="br_13_check" name="br_13_check"></td><td></td><td></td></tr>
+                    <tr><td class="serial-no">14</td><td>Overall Remarks</td><td colspan="3"><div class="yes-no-container"><label><input type="radio" name="br_14_rem" value="SAT"> SAT</label><label><input type="radio" name="br_14_rem" value="SAT_OBS"> SAT with observations</label><label><input type="radio" name="br_14_rem" value="UNSAT"> UNSAT</label></div><div class="dialogue-box-wrap d-none" id="br_14_dialog_wrap"><input class="form-control" id="br_14_dialog" name="br_14_dialog"></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">Bow Door</legend>
+              <div class="table-responsive">
+                <table class="custom_tbl lst-table" id="lst_tbl_bow_door">
+                  <thead class="table-dark-head">
+                    <tr><th class="serial-no">Ser</th><th class="param-col">Parameters</th><th class="check-col">Checks</th><th class="obs-col">Observations</th><th class="remarks-col">Remarks</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="serial-no">1</td><td>Make</td><td><input class="form-control" id="bd_1_check" name="bd_1_check"></td><td></td><td></td></tr>
+                    <tr><td class="serial-no">2</td><td>Year of Manufacture</td><td><input type="month" class="form-control" id="bd_2_check" name="bd_2_check"></td><td></td><td></td></tr>
+                    <tr><td class="serial-no">3</td><td>Condition of Door</td><td>Corrosion / Bent / Damage / Dent</td><td><select class="form-select" id="bd_3_obs" name="bd_3_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="bd_3_rem" name="bd_3_rem" readonly><div class="dialogue-box-wrap d-none" id="bd_3_dialog_wrap"><input class="form-control" id="bd_3_dialog" name="bd_3_dialog"></div></td></tr>
+                    <tr><td class="serial-no">4</td><td>Condition of Hydraulic Locking Cleats</td><td>Bents / Damage / Corrosion</td><td><select class="form-select" id="bd_4_obs" name="bd_4_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="bd_4_rem" name="bd_4_rem" readonly><div class="dialogue-box-wrap d-none" id="bd_4_dialog_wrap"><input class="form-control" id="bd_4_dialog" name="bd_4_dialog"></div></td></tr>
+                    <tr><td class="serial-no">5</td><td>Condition of Central Locking Mechanism</td><td>Bents / Damage / Corrosion</td><td><select class="form-select" id="bd_5_obs" name="bd_5_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="bd_5_rem" name="bd_5_rem" readonly><div class="dialogue-box-wrap d-none" id="bd_5_dialog_wrap"><input class="form-control" id="bd_5_dialog" name="bd_5_dialog"></div></td></tr>
+                    <tr><td class="serial-no">6</td><td>Limit Switches</td><td>Check Operation</td><td><select class="form-select" id="bd_6_obs" name="bd_6_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="bd_6_rem" name="bd_6_rem" readonly><div class="dialogue-box-wrap d-none" id="bd_6_dialog_wrap"><input class="form-control" id="bd_6_dialog" name="bd_6_dialog"></div></td></tr>
+                    <tr>
+                      <td class="serial-no">7</td>
+                      <td>Condition of Hydraulic Pistons</td>
+                      <td>Corrosion / Bent / Damage / Outer dia reduced</td>
+                      <td><select class="form-select" id="bd_7_obs" name="bd_7_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="bd_7_rem" name="bd_7_rem" readonly><div class="dialogue-box-wrap d-none" id="bd_7_dialog_wrap"><input class="form-control" id="bd_7_dialog" name="bd_7_dialog"></div></td>
+                    </tr>
+                    <tr><td class="serial-no">8</td><td>Condition of Hydraulic Lines</td><td>Corrosion / Bent / Damage / Outer dia reduced</td><td><select class="form-select" id="bd_8_obs" name="bd_8_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="bd_8_rem" name="bd_8_rem" readonly><div class="dialogue-box-wrap d-none" id="bd_8_dialog_wrap"><input class="form-control" id="bd_8_dialog" name="bd_8_dialog"></div></td></tr>
+                    <tr><td class="serial-no">9</td><td>Condition of Hinges</td><td>Corrosion / Bent / Damaged</td><td><select class="form-select" id="bd_9_obs" name="bd_9_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="bd_9_rem" name="bd_9_rem" readonly><div class="dialogue-box-wrap d-none" id="bd_9_dialog_wrap"><input class="form-control" id="bd_9_dialog" name="bd_9_dialog"></div></td></tr>
+                    <tr><td class="serial-no">10</td><td>Condition of Rubber Coaming</td><td>Damaged / Deteriorated</td><td><select class="form-select" id="bd_10_obs" name="bd_10_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="bd_10_rem" name="bd_10_rem" readonly><div class="dialogue-box-wrap d-none" id="bd_10_dialog_wrap"><input class="form-control" id="bd_10_dialog" name="bd_10_dialog"></div></td></tr>
+                    <tr><td class="serial-no">11</td><td>Operational Pressure of Pumps</td><td><input class="form-control" id="bd_11_check" name="bd_11_check"></td><td><select class="form-select" id="bd_11_obs" name="bd_11_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="bd_11_rem" name="bd_11_rem" readonly><div class="dialogue-box-wrap d-none" id="bd_11_dialog_wrap"><input class="form-control" id="bd_11_dialog" name="bd_11_dialog"></div></td></tr>
+                    <tr>
+                      <td class="serial-no">12</td>
+                      <td>Modes of Operation</td>
+                      <td class="cell-lines">Manual (Through Solenoid)
+PLC mode
+Emergency (DD Pump)
+Option to add mode if any</td>
+                      <td><select class="form-select mb-1" id="bd_12_obs" name="bd_12_obs"><option value="">--Select--</option><option value="Ops">Ops</option><option value="Non Ops">Non Ops</option><option value="NA">NA</option></select><select class="form-select" id="bd_12_cond" name="bd_12_cond"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="bd_12_rem" name="bd_12_rem" readonly><div class="dialogue-box-wrap d-none" id="bd_12_dialog_wrap"><input class="form-control" id="bd_12_dialog" name="bd_12_dialog"></div></td>
+                    </tr>
+                    <tr><td class="serial-no">13</td><td>Any Other Observation</td><td><input class="form-control" id="bd_13_check" name="bd_13_check"></td><td></td><td></td></tr>
+                    <tr><td class="serial-no">14</td><td>Overall Remarks</td><td colspan="3"><div class="yes-no-container"><label><input type="radio" name="bd_14_rem" value="SAT"> SAT</label><label><input type="radio" name="bd_14_rem" value="SAT_OBS"> SAT with observations</label><label><input type="radio" name="bd_14_rem" value="UNSAT"> UNSAT</label></div><div class="dialogue-box-wrap d-none" id="bd_14_dialog_wrap"><input class="form-control" id="bd_14_dialog" name="bd_14_dialog"></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">AFT General Purpose Winch</legend>
+              <div class="table-responsive">
+                <table class="custom_tbl lst-table" id="lst_tbl_aft_gp_winch">
+                  <thead class="table-dark-head"><tr><th class="serial-no">Ser</th><th class="param-col">Parameters</th><th class="check-col">Checks</th><th class="obs-col">Observations</th><th class="remarks-col">Remarks</th></tr></thead>
+                  <tbody>
+                    <tr><td class="serial-no">1</td><td>Make</td><td><input class="form-control" id="agpw_1_check" name="agpw_1_check"></td><td></td><td></td></tr>
+                    <tr><td class="serial-no">2</td><td>Type</td><td><input class="form-control" id="agpw_2_check" name="agpw_2_check"></td><td></td><td></td></tr>
+                    <tr><td class="serial-no">3</td><td>Year of Manufacture</td><td><input type="month" class="form-control" id="agpw_3_check" name="agpw_3_check"></td><td></td><td></td></tr>
+                    <tr><td class="serial-no">4</td><td>Load Testing of Derrick</td><td>Date of last load test - Period of test not to exceed 27 months</td><td><select class="form-select" id="agpw_4_obs" name="agpw_4_obs"><option value="">--Select--</option><option value="Calendar">Calendar</option><option value="NA">NA</option></select></td><td><input class="form-control" id="agpw_4_rem" name="agpw_4_rem" value="Accordingly SAT/UNSAT"></td></tr>
+                    <tr><td class="serial-no">5</td><td>Load Testing of Wire Rope</td><td>Date of last load test - Period of test not to exceed 27 months</td><td><select class="form-select" id="agpw_5_obs" name="agpw_5_obs"><option value="">--Select--</option><option value="Calendar">Calendar</option><option value="NA">NA</option></select></td><td><input class="form-control" id="agpw_5_rem" name="agpw_5_rem" value="Accordingly SAT/UNSAT"></td></tr>
+                    <tr><td class="serial-no">6</td><td>Serviceability checks / Visual Survey of Rope</td><td class="check-text">Date of Last visual survey.
+To be examined by refitting agencies at intermediate intervals not exceeding 2 years.
+Check wire rope for signs of excessive wear, corrosion or other defects.</td><td><select class="form-select" id="agpw_6_obs" name="agpw_6_obs"><option value="">--Select--</option><option value="Calendar">Calendar</option><option value="NA">NA</option><option value="Observation">Observation</option></select></td><td><input class="form-control" id="agpw_6_rem" name="agpw_6_rem" value="To be examined by refitting agencies at intermediate intervals not exceeding 2 years Accordingly SAT/UNSAT"></td></tr>
+                    <tr><td class="serial-no">7</td><td>Wire Rope</td><td>Date of fitment. To be maintained IAW NHQ / DNA policy letter NC/Policy/H-104/Equipment dated 09 May 16</td><td><select class="form-select" id="agpw_7_obs" name="agpw_7_obs"><option value="">--Select--</option><option value="Calendar">Calendar</option><option value="NA">NA</option></select></td><td><input class="form-control" id="agpw_7_rem" name="agpw_7_rem" value="Up to 5 years Accordingly SAT/UNSAT"></td></tr>
+
+                    <tr>
+                      <td class="serial-no" rowspan="3">8</td>
+                      <td rowspan="3">Condition of JB / Control</td>
+                      <td class="check-text">Electrical hygiene, condition of connector lugs. Check tightness of electrical cable connections and fasteners</td>
+                      <td>
+                        <select class="form-select" id="agpw_8_obs" name="agpw_8_obs">
+                          <option value="">--Select--</option>
+                          <option value="Nil">Nil</option>
+                          <option value="Observation">Observation</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="agpw_8_rem" name="agpw_8_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="agpw_8_dialog_wrap"><input class="form-control" id="agpw_8_dialog" name="agpw_8_dialog"></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Status of Switches</td>
+                      <td><input class="form-control" id="agpw_8_sw_obs" name="agpw_8_sw_obs" placeholder="Dialogue Box"></td>
+                      <td><input class="form-control" id="agpw_8_sw_rem" name="agpw_8_sw_rem" value="SAT / Sat with obs / UNSAT"></td>
+                    </tr>
+                    <tr>
+                      <td>Status of Indicators</td>
+                      <td><input class="form-control" id="agpw_8_ind_obs" name="agpw_8_ind_obs" placeholder="Dialogue Box"></td>
+                      <td><input class="form-control" id="agpw_8_ind_rem" name="agpw_8_ind_rem" value="SAT / Sat with obs / UNSAT"></td>
+                    </tr>
+
+                    <tr><td class="serial-no">9</td><td>Condition of Foundations</td><td>Corrosion / Pitting / Unpainted / Condition of Bond Strap</td><td><select class="form-select" id="agpw_9_obs" name="agpw_9_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="agpw_9_rem" name="agpw_9_rem" readonly><div class="dialogue-box-wrap d-none" id="agpw_9_dialog_wrap"><input class="form-control" id="agpw_9_dialog" name="agpw_9_dialog"></div></td></tr>
+                    <tr><td class="serial-no">10</td><td>Greasing of Mechanical Part</td><td>Check application of grease on mechanical / moving parts</td><td><select class="form-select" id="agpw_10_obs" name="agpw_10_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="agpw_10_rem" name="agpw_10_rem" readonly><div class="dialogue-box-wrap d-none" id="agpw_10_dialog_wrap"><input class="form-control" id="agpw_10_dialog" name="agpw_10_dialog"></div></td></tr>
+
+                    <tr>
+                      <td class="serial-no">11</td>
+                      <td>Greasing Points</td>
+                      <td>Condition of greasing points, nipples - clean / painted / choked</td>
+                      <td>
+                        <select class="form-select" id="agpw_11_obs" name="agpw_11_obs">
+                          <option value="">--Select--</option>
+                          <option value="Charged">Charged</option>
+                          <option value="Painted">Painted</option>
+                          <option value="Choked">Choked</option>
+                          <option value="Missing">Missing</option>
+                          <option value="Others">Others</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="agpw_11_rem" name="agpw_11_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="agpw_11_dialog_wrap"><input class="form-control" id="agpw_11_dialog" name="agpw_11_dialog"></div>
+                      </td>
+                    </tr>
+
+                    <tr><td class="serial-no">12</td><td>Operational Trials at SWL</td><td class="check-text">Hoisting (Dialogue box to enter speed)
+Lowering (Dialogue box to enter speed)</td><td><select class="form-select" id="agpw_12_obs" name="agpw_12_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="agpw_12_rem" name="agpw_12_rem" readonly><div class="dialogue-box-wrap d-none" id="agpw_12_dialog_wrap"><input class="form-control" id="agpw_12_dialog" name="agpw_12_dialog"></div></td></tr>
+                    <tr><td class="serial-no">13</td><td>Drive</td><td>Check for excessive noise during operation</td><td><select class="form-select" id="agpw_13_obs" name="agpw_13_obs"><option value="">--Select--</option><option value="Nil">Nil</option><option value="Observation">Observation</option></select></td><td><input class="form-control readonly-remarks" id="agpw_13_rem" name="agpw_13_rem" readonly><div class="dialogue-box-wrap d-none" id="agpw_13_dialog_wrap"><input class="form-control" id="agpw_13_dialog" name="agpw_13_dialog"></div></td></tr>
+                    <tr><td class="serial-no">14</td><td>Limit Switch</td><td>Functioning of limit switches</td><td><select class="form-select" id="agpw_14_obs" name="agpw_14_obs"><option value="">--Select--</option><option value="SAT">SAT</option><option value="SAT with observation">SAT with observation</option><option value="UNSAT">UNSAT</option><option value="NA">NA</option></select></td><td><input class="form-control readonly-remarks" id="agpw_14_rem" name="agpw_14_rem" readonly><div class="dialogue-box-wrap d-none" id="agpw_14_dialog_wrap"><input class="form-control" id="agpw_14_dialog" name="agpw_14_dialog"></div></td></tr>
+                    <tr><td class="serial-no">15</td><td>Insulation Motor</td><td>(Numerical value along with symbols eg. &gt;10) M ohms</td><td><input class="form-control" id="agpw_15_obs" name="agpw_15_obs" placeholder="Dialogue Box"></td><td><input class="form-control" id="agpw_15_rem" name="agpw_15_rem" value="Accordingly SAT/UNSAT"></td></tr>
+
+                    <tr class="subhead-row"><td class="serial-no"></td><td colspan="4">CBPM Parameters</td></tr>
+                    <tr><td class="serial-no">16</td><td>Lubrication Oil Status / Oil Being used in Gear Box</td><td><input class="form-control" id="agpw_16_check" name="agpw_16_check" placeholder="Dialogue Box"></td><td></td><td></td></tr>
+
+                    <tr>
+                      <td class="serial-no" rowspan="2">17</td>
+                      <td rowspan="2">Oil Level of Gear Box</td>
+                      <td>Oil level should be maintained upto the center of oil eye</td>
+                      <td><select class="form-select" id="agpw_17_obs" name="agpw_17_obs"><option value="">--Select--</option><option value="40-100% filled">40-100% filled</option><option value="Less than 40% filled">Less than 40% filled</option><option value="Empty">Empty</option></select></td>
+                      <td><input class="form-control readonly-remarks" id="agpw_17_rem" name="agpw_17_rem" readonly><div class="dialogue-box-wrap d-none" id="agpw_17_dialog_wrap"><input class="form-control" id="agpw_17_dialog" name="agpw_17_dialog"></div></td>
+                    </tr>
+                    <tr>
+                      <td>Date of last LUB oil changed along with batch no. of Drum</td>
+                      <td><input class="form-control" id="agpw_17b_obs" name="agpw_17b_obs" placeholder="Dialogue box with calendar"></td>
+                      <td><input class="form-control" id="agpw_17b_rem" name="agpw_17b_rem" value="SAT/UNSAT"></td>
+                    </tr>
+
+                    <tr>
+                      <td class="serial-no" rowspan="10">18</td>
+                      <td rowspan="10">Lub oil Analysis parameter</td>
+                      <td></td>
+                      <td><strong>Parameters</strong></td>
+                      <td><strong>Measured</strong></td>
+                    </tr>
+                    <tr>
+                      <td rowspan="4"><strong>(a) Kittiwake</strong></td>
+                      <td>(a) Water content</td>
+                      <td rowspan="9"><input class="form-control" id="agpw_18_rem" name="agpw_18_rem" value="Dialogue Box + Upload Document"><input type="file" class="form-control mt-1" id="agpw_18_file" name="agpw_18_file"></td>
+                    </tr>
+                    <tr><td>(b) Viscosity (40&#8451;)</td></tr>
+                    <tr><td>(c) Base Number</td></tr>
+                    <tr><td>(d) Acid Number</td></tr>
+                    <tr>
+                      <td rowspan="5"><strong>(b) Lab Test (report to be enclosed)</strong></td>
+                      <td>(a) Water content</td>
+                    </tr>
+                    <tr><td>(b) Viscosity (40 &#8451;)</td></tr>
+                    <tr><td>(c) Viscosity (100 &#8451;)</td></tr>
+                    <tr><td>(d) Base Number</td></tr>
+                    <tr><td>(e) Metal traces</td></tr>
+
+                    <tr class="subhead-row"><td class="serial-no"></td><td colspan="4">Current/ Load Checks</td></tr>
+                    <tr><td class="serial-no"></td><td></td><td><strong>Reference value</strong></td><td><strong>Measured value</strong></td><td></td></tr>
+                    <tr><td class="serial-no">19</td><td>Starting current</td><td><input class="form-control" id="agpw_19_check" name="agpw_19_check" placeholder="Dialogue box"></td><td><input class="form-control" id="agpw_19_obs" name="agpw_19_obs" placeholder="Dialogue box"></td><td><input class="form-control" id="agpw_19_rem" name="agpw_19_rem" value="SAT/UNSAT"></td></tr>
+                    <tr><td class="serial-no">20</td><td>Running Current</td><td><input class="form-control" id="agpw_20_check" name="agpw_20_check" placeholder="Dialogue box"></td><td><input class="form-control" id="agpw_20_obs" name="agpw_20_obs" placeholder="Dialogue box"></td><td><input class="form-control" id="agpw_20_rem" name="agpw_20_rem" value="SAT/UNSAT"></td></tr>
+                    <tr><td class="serial-no">21</td><td>Log Book Exist</td><td><div class="yes-no-container"><label><input type="radio" name="agpw_21_check" value="Yes">Yes</label><label><input type="radio" name="agpw_21_check" value="No">No</label></div></td><td><div class="yes-no-container"><label><input type="radio" name="agpw_21_obs" value="Yes">Yes</label><label><input type="radio" name="agpw_21_obs" value="No">No</label></div></td><td>-</td></tr>
+                    <tr><td class="serial-no">22</td><td>Periodicity of measurement</td><td><div class="yes-no-container"><label><input type="radio" name="agpw_22_check" value="Monthly">Monthly</label><label><input type="radio" name="agpw_22_check" value="Quarterly">Quarterly</label></div></td><td><div class="yes-no-container"><label><input type="radio" name="agpw_22_obs" value="Monthly">Monthly</label><label><input type="radio" name="agpw_22_obs" value="Quarterly">Quarterly</label><label><input type="radio" name="agpw_22_obs" value="Nil">Nil</label></div></td><td>-</td></tr>
+                    <tr><td class="serial-no">23</td><td>SPM</td><td class="check-text">0 – 20 dBM (Green)
+20-35 dBM (Yellow)
+&gt;35 dBM (Red)
+NA (Motor fitted inside the capstan casing)</td><td><select class="form-select" id="agpw_23_obs" name="agpw_23_obs"><option value="">--Select--</option><option value="NA">NA</option><option value="Green">Green</option><option value="Yellow">Yellow</option><option value="Red">Red</option></select></td><td><input class="form-control readonly-remarks" id="agpw_23_rem" name="agpw_23_rem" readonly><div class="dialogue-box-wrap d-none" id="agpw_23_dialog_wrap"><input class="form-control" id="agpw_23_dialog" name="agpw_23_dialog"></div></td></tr>
+                    <tr><td class="serial-no">24</td><td>Any other observation</td><td><input class="form-control" id="agpw_24_check" name="agpw_24_check" placeholder="Dialogue Box"></td><td></td><td></td></tr>
+                    <tr><td class="serial-no">25</td><td>Overall Remarks</td><td colspan="3"><div class="yes-no-container"><label><input type="radio" name="agpw_25_rem" value="SAT"> SAT</label><label><input type="radio" name="agpw_25_rem" value="SAT_OBS"> SAT with observations</label><label><input type="radio" name="agpw_25_rem" value="UNSAT"> UNSAT</label></div><div class="dialogue-box-wrap d-none" id="agpw_25_dialog_wrap"><input class="form-control" id="agpw_25_dialog" name="agpw_25_dialog"></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase section-head-inline">
+                <span>Derrick Winch</span>
+                <select class="form-select form-select-sm" id="dw_location" name="dw_location">
+                  <option value="">--Select--</option>
+                  <option value="Port">Port</option>
+                  <option value="Stbd">Stbd</option>
+                  <option value="Other">Other</option>
+                </select>
+              </legend>
+              <div class="table-responsive">
+                <table class="custom_tbl lst-table" id="lst_tbl_derrick_winch">
+                  <thead class="table-dark-head"><tr><th class="serial-no">Ser</th><th class="param-col">Parameter</th><th class="check-col">Checks</th><th class="obs-col">Observation</th><th class="remarks-col">Remarks</th></tr></thead>
+                  <tbody>
+                    <tr><td class="serial-no">1</td><td>Make</td><td><input class="form-control" name="dw_1_check"></td><td></td><td><input class="form-control" name="dw_1_rem"></td></tr>
+                    <tr><td class="serial-no">2</td><td>Type</td><td><input class="form-control" name="dw_2_check"></td><td></td><td><input class="form-control" name="dw_2_rem"></td></tr>
+                    <tr><td class="serial-no">3</td><td>Year of Manufacture</td><td><input type="month" class="form-control" name="dw_3_check"></td><td></td><td><input class="form-control" name="dw_3_rem"></td></tr>
+                    <tr><td class="serial-no">4</td><td>Load Testing of Derrick</td><td><input class="form-control" name="dw_4_check"></td><td><select class="form-select"><option value="">Select</option><option>Calendar</option><option>NA</option></select></td><td><input class="form-control" name="dw_4_rem" value="Period of test not to exceed 27 months"></td></tr>
+                    <tr><td class="serial-no">5</td><td>Load Testing of Wire Rope</td><td><input class="form-control" name="dw_5_check"></td><td><select class="form-select"><option value="">Select</option><option>Calendar</option><option>NA</option></select></td><td><input class="form-control" name="dw_5_rem" value="SAT/UNSAT"></td></tr>
+                    <tr><td class="serial-no">6</td><td>Serviceability checks / visual survey of rope</td><td><textarea class="form-control" rows="2" name="dw_6_check"></textarea></td><td><select class="form-select"><option value="">Select</option><option>Calendar</option><option>NA</option><option>Observations</option></select></td><td><input class="form-control" name="dw_6_rem" value="To be examined by refitting agencies"></td></tr>
+                    <tr><td class="serial-no">7</td><td>Wire Rope</td><td><textarea class="form-control" rows="2" name="dw_7_check"></textarea></td><td><select class="form-select"><option value="">Select</option><option>Calendar</option><option>NA</option></select></td><td><input class="form-control" name="dw_7_rem" value="Up to 5 years accordingly SAT/UNSAT"></td></tr>
+                    <tr>
+                      <td class="serial-no">8</td>
+                      <td>Condition of J/B / Control</td>
+                      <td class="check-text">Electrical hygiene,
+condition of connector lugs,
+electrical cable connections
+and fasteners</td>
+                      <td>
+                        <select class="form-select" id="dw_8_obs" name="dw_8_obs">
+                          <option value="">--Select--</option>
+                          <option value="Nil">Nil</option>
+                          <option value="Observation">Observation</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="dw_8_rem" name="dw_8_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="dw_8_dialog_wrap"><input class="form-control" id="dw_8_dialog" name="dw_8_dialog"></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">9</td>
+                      <td>Condition of Foundations</td>
+                      <td>Corrosion / Pitting / Unpainted / Condition of Bond Strap</td>
+                      <td>
+                        <select class="form-select" id="dw_9_obs" name="dw_9_obs">
+                          <option value="">--Select--</option>
+                          <option value="Nil">Nil</option>
+                          <option value="Observation">Observation</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="dw_9_rem" name="dw_9_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="dw_9_dialog_wrap"><input class="form-control" id="dw_9_dialog" name="dw_9_dialog"></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">10</td>
+                      <td>Greasing of Mechanical Part</td>
+                      <td>Check application of grease on mechanical / moving parts</td>
+                      <td>
+                        <select class="form-select" id="dw_10_obs" name="dw_10_obs">
+                          <option value="">--Select--</option>
+                          <option value="Nil">Nil</option>
+                          <option value="Observation">Observation</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="dw_10_rem" name="dw_10_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="dw_10_dialog_wrap"><input class="form-control" id="dw_10_dialog" name="dw_10_dialog"></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">11</td>
+                      <td>Greasing Points</td>
+                      <td>Condition of greasing points, nipples - clean / painted / chocked</td>
+                      <td>
+                        <select class="form-select" id="dw_11_obs" name="dw_11_obs">
+                          <option value="">--Select--</option>
+                          <option value="Charged">Charged</option>
+                          <option value="Painted">Painted</option>
+                          <option value="Choked">Choked</option>
+                          <option value="Missing">Missing</option>
+                          <option value="Others">Others</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="dw_11_rem" name="dw_11_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="dw_11_dialog_wrap"><input class="form-control" id="dw_11_dialog" name="dw_11_dialog"></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">12</td>
+                      <td>Operational Trials at SWL</td>
+                      <td class="check-text">Hoisting (Dialogue box to enter speed)
+Lowering (Dialogue box to enter speed)</td>
+                      <td>
+                        <select class="form-select" id="dw_12_obs" name="dw_12_obs">
+                          <option value="">--Select--</option>
+                          <option value="Nil">Nil</option>
+                          <option value="Observation">Observation</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="dw_12_rem" name="dw_12_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="dw_12_dialog_wrap"><input class="form-control" id="dw_12_dialog" name="dw_12_dialog"></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">13</td>
+                      <td>Drive</td>
+                      <td>Check for excessive noise during operation</td>
+                      <td>
+                        <select class="form-select" id="dw_13_obs" name="dw_13_obs">
+                          <option value="">--Select--</option>
+                          <option value="Nil">Nil</option>
+                          <option value="Observation">Observation</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="dw_13_rem" name="dw_13_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="dw_13_dialog_wrap"><input class="form-control" id="dw_13_dialog" name="dw_13_dialog"></div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="serial-no">14</td>
+                      <td>Limit Switch</td>
+                      <td>Functioning of limit switches</td>
+                      <td>
+                        <select class="form-select" id="dw_14_obs" name="dw_14_obs">
+                          <option value="">--Select--</option>
+                          <option value="SAT">SAT</option>
+                          <option value="SAT with observation">SAT with observation</option>
+                          <option value="UNSAT">UNSAT</option>
+                          <option value="NA">NA</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input class="form-control readonly-remarks" id="dw_14_rem" name="dw_14_rem" readonly>
+                        <div class="dialogue-box-wrap d-none" id="dw_14_dialog_wrap"><input class="form-control" id="dw_14_dialog" name="dw_14_dialog"></div>
+                      </td>
+                    </tr>
+                    <tr><td class="serial-no">15</td><td>Insulation Motor</td><td><input class="form-control" name="dw_15_check"></td><td><input class="form-control" name="dw_15_obs"></td><td><input class="form-control" name="dw_15_rem" value="Accordingly SAT/UNSAT"></td></tr>
+                    <tr class="subhead-row"><td class="serial-no"></td><td colspan="4">CBPM Parameters</td></tr>
+                    <tr><td class="serial-no">16</td><td>Oil Being used in Gear Box</td><td><input class="form-control" name="dw_16_check"></td><td></td><td><input class="form-control" name="dw_16_rem"></td></tr>
+                    <tr><td class="serial-no">17</td><td>Oil Level of Gear Box</td><td>Oil level should be maintained upto the center of oil eye</td><td><select class="form-select" id="dw_17_obs" name="dw_17_obs"><option value="">--Select--</option><option value="40-100% filled">40-100% filled</option><option value="Less than 40% filled">Less than 40% filled</option><option value="Empty">Empty</option></select></td><td><input class="form-control readonly-remarks" id="dw_17_rem" name="dw_17_rem" readonly><div class="dialogue-box-wrap d-none" id="dw_17_dialog_wrap"><input class="form-control" id="dw_17_dialog" name="dw_17_dialog"></div></td></tr>
+                    <tr><td class="serial-no">18</td><td>Lub oil Analysis parameter</td><td>Kittiwake / Lab test</td><td>Water content / viscosity / base no / acid no</td><td><input class="form-control" name="dw_18_rem" value="Dialogue Box + Upload Document"></td></tr>
+                    <tr class="subhead-row"><td class="serial-no"></td><td colspan="4">Current / Load Checks</td></tr>
+                    <tr><td class="serial-no">19</td><td>Starting current</td><td>Reference value</td><td><input class="form-control" name="dw_19_obs"></td><td><input class="form-control" name="dw_19_rem" value="SAT/UNSAT"></td></tr>
+                    <tr><td class="serial-no">20</td><td>Running Current</td><td>Reference value</td><td><input class="form-control" name="dw_20_obs"></td><td><input class="form-control" name="dw_20_rem" value="SAT/UNSAT"></td></tr>
+                    <tr><td class="serial-no">21</td><td>Log Book Exist</td><td><select class="form-select" name="dw_21_check"><option value="">Select</option><option>Yes</option><option>No</option></select></td><td><select class="form-select" name="dw_21_obs"><option value="">Select</option><option>Yes</option><option>No</option></select></td><td><input class="form-control" name="dw_21_rem" value="-"></td></tr>
+                    <tr><td class="serial-no">22</td><td>Periodicity of measurement</td><td><input class="form-control" name="dw_22_check"></td><td><input class="form-control" name="dw_22_obs" value="Monthly/Quarterly/Nil"></td><td><input class="form-control" name="dw_22_rem" value="-"></td></tr>
+                    <tr><td class="serial-no">23</td><td>SPM</td><td>0-20 dBM / 20-35 dBM / >35 dBM</td><td><select class="form-select" id="dw_23_obs" name="dw_23_obs"><option value="">--Select--</option><option value="NA">NA</option><option value="Green">Green</option><option value="Yellow">Yellow</option><option value="Red">Red</option></select></td><td><input class="form-control readonly-remarks" id="dw_23_rem" name="dw_23_rem" readonly><div class="dialogue-box-wrap d-none" id="dw_23_dialog_wrap"><input class="form-control" id="dw_23_dialog" name="dw_23_dialog"></div></td></tr>
+                    <tr><td class="serial-no">24</td><td>Any other observation</td><td><input class="form-control" name="dw_24_check"></td><td></td><td><input class="form-control" name="dw_24_rem"></td></tr>
+                    <tr><td class="serial-no">25</td><td>Overall Remarks</td><td colspan="3"><div class="yes-no-container"><label><input type="radio" name="dw_25_rem" value="SAT"> SAT</label><label><input type="radio" name="dw_25_rem" value="SAT_OBS"> SAT with observations</label><label><input type="radio" name="dw_25_rem" value="UNSAT"> UNSAT</label></div><div class="dialogue-box-wrap d-none" id="dw_25_dialog_wrap"><input class="form-control" id="dw_25_dialog" name="dw_25_dialog"></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+            <div class="d-flex justify-content-center mt-3">
+              <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  WRSTGQuarterly.init({
+    extraTableIds: [],
+    visibilityBindings: [],
+    submitConfirmation: { formId: 'lst_lpd_protocol_form' }
+  });
+
+  function bindConditionalDropdown(config) {
+    var selectEl = document.getElementById(config.selectId);
+    var remarkEl = document.getElementById(config.remarkId);
+    var dialogWrapEl = config.dialogWrapId ? document.getElementById(config.dialogWrapId) : null;
+
+    if (!selectEl || !remarkEl) {
+      return;
+    }
+
+    function apply() {
+      var value = selectEl.value || '';
+      var rule = (config.rules || {})[value] || { remark: '', showDialog: false };
+      remarkEl.value = rule.remark || '';
+      if (dialogWrapEl) {
+        dialogWrapEl.classList.toggle('d-none', !rule.showDialog);
+      }
+    }
+
+    selectEl.addEventListener('change', apply);
+    apply();
+  }
+
+  function bindSatObservationRadio(config) {
+    var radios = document.querySelectorAll('input[name="' + config.radioName + '"]');
+    var dialogWrapEl = document.getElementById(config.dialogWrapId);
+    if (!radios.length || !dialogWrapEl) {
+      return;
+    }
+
+    function apply() {
+      var selected = document.querySelector('input[name="' + config.radioName + '"]:checked');
+      var value = selected ? selected.value : '';
+      dialogWrapEl.classList.toggle('d-none', value !== config.showOnValue);
+    }
+
+    radios.forEach(function (r) {
+      r.addEventListener('change', apply);
+    });
+    apply();
+  }
+
+  bindConditionalDropdown({
+    selectId: 'thc_3_obs',
+    remarkId: 'thc_3_rem',
+    dialogWrapId: 'thc_3_dialog_wrap',
+    rules: {
+      'Nil': { remark: 'SAT', showDialog: false },
+      'Observation': { remark: 'UNSAT', showDialog: true }
+    }
+  });
+
+  bindConditionalDropdown({
+    selectId: 'thc_4_obs',
+    remarkId: 'thc_4_rem',
+    dialogWrapId: 'thc_4_dialog_wrap',
+    rules: {
+      'Nil': { remark: 'SAT', showDialog: false },
+      'Noise Observed': { remark: 'UNSAT', showDialog: true }
+    }
+  });
+
+  bindConditionalDropdown({
+    selectId: 'thc_6_obs',
+    remarkId: 'thc_6_rem',
+    dialogWrapId: 'thc_6_dialog_wrap',
+    rules: {
+      'No Observation': { remark: 'SAT', showDialog: false },
+      'Corrosion': { remark: 'UNSAT', showDialog: true },
+      'Pitting': { remark: 'UNSAT', showDialog: true },
+      'Unpainted': { remark: 'UNSAT', showDialog: true },
+      'Others': { remark: 'UNSAT', showDialog: true }
+    }
+  });
+
+  bindConditionalDropdown({
+    selectId: 'thc_8_obs',
+    remarkId: 'thc_8_rem',
+    dialogWrapId: 'thc_8_dialog_wrap',
+    rules: {
+      'Charged': { remark: 'SAT', showDialog: false },
+      'Painted': { remark: 'UNSAT', showDialog: false },
+      'Choked': { remark: 'UNSAT', showDialog: false },
+      'Missing': { remark: 'UNSAT', showDialog: false },
+      'Others': { remark: 'UNSAT', showDialog: true }
+    }
+  });
+
+  bindConditionalDropdown({
+    selectId: 'thc_10_obs',
+    remarkId: 'thc_10_rem',
+    dialogWrapId: 'thc_10_dialog_wrap',
+    rules: {
+      '40-100% Filled': { remark: 'SAT', showDialog: false },
+      'Less than 40% Filled': { remark: 'SAT with observation', showDialog: true },
+      'Empty': { remark: 'UNSAT', showDialog: false }
+    }
+  });
+
+  bindConditionalDropdown({
+    selectId: 'thc_17_obs',
+    remarkId: 'thc_17_rem',
+    dialogWrapId: 'thc_17_dialog_wrap',
+    rules: {
+      'NA': { remark: 'NA', showDialog: false },
+      'Green': { remark: 'SAT', showDialog: false },
+      'Yellow': { remark: 'SAT with observation', showDialog: true },
+      'Red': { remark: 'UNSAT', showDialog: false }
+    }
+  });
+
+  bindSatObservationRadio({
+    radioName: 'thc_7_rem',
+    dialogWrapId: 'thc_7_dialog_wrap',
+    showOnValue: 'SAT_OBS'
+  });
+
+  [
+    { radioName: 'thc_19_rem', dialogWrapId: 'thc_19_dialog_wrap' },
+    { radioName: 'vr_15_rem', dialogWrapId: 'vr_15_dialog_wrap' },
+    { radioName: 'ch_15_rem', dialogWrapId: 'ch_15_dialog_wrap' },
+    { radioName: 'br_14_rem', dialogWrapId: 'br_14_dialog_wrap' },
+    { radioName: 'bd_14_rem', dialogWrapId: 'bd_14_dialog_wrap' },
+    { radioName: 'agpw_25_rem', dialogWrapId: 'agpw_25_dialog_wrap' },
+    { radioName: 'dw_25_rem', dialogWrapId: 'dw_25_dialog_wrap' }
+  ].forEach(function (cfg) {
+    bindSatObservationRadio({
+      radioName: cfg.radioName,
+      dialogWrapId: cfg.dialogWrapId,
+      showOnValue: 'SAT_OBS'
+    });
+  });
+
+  [
+    { selectId: 'vr_3_obs', remarkId: 'vr_3_rem', dialogWrapId: 'vr_3_dialog_wrap' },
+    { selectId: 'vr_4_obs', remarkId: 'vr_4_rem', dialogWrapId: 'vr_4_dialog_wrap' },
+    { selectId: 'vr_5_obs', remarkId: 'vr_5_rem', dialogWrapId: 'vr_5_dialog_wrap' },
+    { selectId: 'vr_6_obs', remarkId: 'vr_6_rem', dialogWrapId: 'vr_6_dialog_wrap' },
+    { selectId: 'ch_3_obs', remarkId: 'ch_3_rem', dialogWrapId: 'ch_3_dialog_wrap' },
+    { selectId: 'ch_4_obs', remarkId: 'ch_4_rem', dialogWrapId: 'ch_4_dialog_wrap' },
+    { selectId: 'ch_5_obs', remarkId: 'ch_5_rem', dialogWrapId: 'ch_5_dialog_wrap' },
+    { selectId: 'vr_7_obs', remarkId: 'vr_7_rem', dialogWrapId: 'vr_7_dialog_wrap' },
+    { selectId: 'vr_8_obs', remarkId: 'vr_8_rem', dialogWrapId: 'vr_8_dialog_wrap' },
+    { selectId: 'vr_9_obs', remarkId: 'vr_9_rem', dialogWrapId: 'vr_9_dialog_wrap' },
+    { selectId: 'vr_10_obs', remarkId: 'vr_10_rem', dialogWrapId: 'vr_10_dialog_wrap' },
+    { selectId: 'vr_11_obs', remarkId: 'vr_11_rem', dialogWrapId: 'vr_11_dialog_wrap' },
+    { selectId: 'vr_12_obs', remarkId: 'vr_12_rem', dialogWrapId: 'vr_12_dialog_wrap' },
+    { selectId: 'vr_13_obs', remarkId: 'vr_13_rem', dialogWrapId: 'vr_13_dialog_wrap' },
+    { selectId: 'ch_6_obs', remarkId: 'ch_6_rem', dialogWrapId: 'ch_6_dialog_wrap' },
+    { selectId: 'ch_7_obs', remarkId: 'ch_7_rem', dialogWrapId: 'ch_7_dialog_wrap' },
+    { selectId: 'ch_8_obs', remarkId: 'ch_8_rem', dialogWrapId: 'ch_8_dialog_wrap' },
+    { selectId: 'ch_9_obs', remarkId: 'ch_9_rem', dialogWrapId: 'ch_9_dialog_wrap' },
+    { selectId: 'ch_10_obs', remarkId: 'ch_10_rem', dialogWrapId: 'ch_10_dialog_wrap' },
+    { selectId: 'ch_11_obs', remarkId: 'ch_11_rem', dialogWrapId: 'ch_11_dialog_wrap' },
+    { selectId: 'ch_12_obs', remarkId: 'ch_12_rem', dialogWrapId: 'ch_12_dialog_wrap' },
+    { selectId: 'ch_13_cond', remarkId: 'ch_13_rem', dialogWrapId: 'ch_13_dialog_wrap' },
+    { selectId: 'br_3_obs', remarkId: 'br_3_rem', dialogWrapId: 'br_3_dialog_wrap' },
+    { selectId: 'br_4_obs', remarkId: 'br_4_rem', dialogWrapId: 'br_4_dialog_wrap' },
+    { selectId: 'br_5_obs', remarkId: 'br_5_rem', dialogWrapId: 'br_5_dialog_wrap' },
+    { selectId: 'br_6_obs', remarkId: 'br_6_rem', dialogWrapId: 'br_6_dialog_wrap' },
+    { selectId: 'br_7_obs', remarkId: 'br_7_rem', dialogWrapId: 'br_7_dialog_wrap' },
+    { selectId: 'br_8_obs', remarkId: 'br_8_rem', dialogWrapId: 'br_8_dialog_wrap' },
+    { selectId: 'br_9_obs', remarkId: 'br_9_rem', dialogWrapId: 'br_9_dialog_wrap' },
+    { selectId: 'br_10_obs', remarkId: 'br_10_rem', dialogWrapId: 'br_10_dialog_wrap' },
+    { selectId: 'br_11_obs', remarkId: 'br_11_rem', dialogWrapId: 'br_11_dialog_wrap' },
+    { selectId: 'br_12_cond', remarkId: 'br_12_rem', dialogWrapId: 'br_12_dialog_wrap' },
+    { selectId: 'bd_3_obs', remarkId: 'bd_3_rem', dialogWrapId: 'bd_3_dialog_wrap' },
+    { selectId: 'bd_4_obs', remarkId: 'bd_4_rem', dialogWrapId: 'bd_4_dialog_wrap' },
+    { selectId: 'bd_5_obs', remarkId: 'bd_5_rem', dialogWrapId: 'bd_5_dialog_wrap' },
+    { selectId: 'bd_6_obs', remarkId: 'bd_6_rem', dialogWrapId: 'bd_6_dialog_wrap' },
+    { selectId: 'bd_7_obs', remarkId: 'bd_7_rem', dialogWrapId: 'bd_7_dialog_wrap' },
+    { selectId: 'bd_8_obs', remarkId: 'bd_8_rem', dialogWrapId: 'bd_8_dialog_wrap' },
+    { selectId: 'bd_9_obs', remarkId: 'bd_9_rem', dialogWrapId: 'bd_9_dialog_wrap' },
+    { selectId: 'bd_10_obs', remarkId: 'bd_10_rem', dialogWrapId: 'bd_10_dialog_wrap' },
+    { selectId: 'bd_11_obs', remarkId: 'bd_11_rem', dialogWrapId: 'bd_11_dialog_wrap' },
+    { selectId: 'bd_12_cond', remarkId: 'bd_12_rem', dialogWrapId: 'bd_12_dialog_wrap' },
+    { selectId: 'agpw_8_obs', remarkId: 'agpw_8_rem', dialogWrapId: 'agpw_8_dialog_wrap' },
+    { selectId: 'agpw_9_obs', remarkId: 'agpw_9_rem', dialogWrapId: 'agpw_9_dialog_wrap' },
+    { selectId: 'agpw_10_obs', remarkId: 'agpw_10_rem', dialogWrapId: 'agpw_10_dialog_wrap' },
+    { selectId: 'agpw_12_obs', remarkId: 'agpw_12_rem', dialogWrapId: 'agpw_12_dialog_wrap' },
+    { selectId: 'agpw_13_obs', remarkId: 'agpw_13_rem', dialogWrapId: 'agpw_13_dialog_wrap' }
+  ].forEach(function (cfg) {
+    bindConditionalDropdown({
+      selectId: cfg.selectId,
+      remarkId: cfg.remarkId,
+      dialogWrapId: cfg.dialogWrapId,
+      rules: {
+        'Nil': { remark: 'SAT', showDialog: false },
+        'Observation': { remark: 'SAT with obs / UNSAT', showDialog: true }
+      }
+    });
+  });
+
+  [
+    { selectId: 'dw_8_obs', remarkId: 'dw_8_rem', dialogWrapId: 'dw_8_dialog_wrap' },
+    { selectId: 'dw_9_obs', remarkId: 'dw_9_rem', dialogWrapId: 'dw_9_dialog_wrap' },
+    { selectId: 'dw_10_obs', remarkId: 'dw_10_rem', dialogWrapId: 'dw_10_dialog_wrap' },
+    { selectId: 'dw_12_obs', remarkId: 'dw_12_rem', dialogWrapId: 'dw_12_dialog_wrap' },
+    { selectId: 'dw_13_obs', remarkId: 'dw_13_rem', dialogWrapId: 'dw_13_dialog_wrap' }
+  ].forEach(function (cfg) {
+    bindConditionalDropdown({
+      selectId: cfg.selectId,
+      remarkId: cfg.remarkId,
+      dialogWrapId: cfg.dialogWrapId,
+      rules: {
+        'Nil': { remark: 'SAT', showDialog: false },
+        'Observation': { remark: 'SAT with observation', showDialog: true }
+      }
+    });
+  });
+
+  bindConditionalDropdown({
+    selectId: 'agpw_11_obs',
+    remarkId: 'agpw_11_rem',
+    dialogWrapId: 'agpw_11_dialog_wrap',
+    rules: {
+      'Charged': { remark: 'SAT', showDialog: false },
+      'Painted': { remark: 'UNSAT', showDialog: false },
+      'Choked': { remark: 'UNSAT', showDialog: false },
+      'Missing': { remark: 'UNSAT', showDialog: false },
+      'Others': { remark: 'UNSAT', showDialog: true }
+    }
+  });
+
+  bindConditionalDropdown({
+    selectId: 'agpw_14_obs',
+    remarkId: 'agpw_14_rem',
+    dialogWrapId: 'agpw_14_dialog_wrap',
+    rules: {
+      'SAT': { remark: 'SAT', showDialog: false },
+      'SAT with observation': { remark: 'SAT with observation', showDialog: true },
+      'UNSAT': { remark: 'UNSAT', showDialog: false },
+      'NA': { remark: 'NA', showDialog: false }
+    }
+  });
+
+  bindConditionalDropdown({
+    selectId: 'agpw_17_obs',
+    remarkId: 'agpw_17_rem',
+    dialogWrapId: 'agpw_17_dialog_wrap',
+    rules: {
+      '40-100% filled': { remark: 'SAT', showDialog: false },
+      'Less than 40% filled': { remark: 'SAT with observation', showDialog: true },
+      'Empty': { remark: 'UNSAT', showDialog: false }
+    }
+  });
+
+  bindConditionalDropdown({
+    selectId: 'agpw_23_obs',
+    remarkId: 'agpw_23_rem',
+    dialogWrapId: 'agpw_23_dialog_wrap',
+    rules: {
+      'NA': { remark: 'NA', showDialog: false },
+      'Green': { remark: 'SAT', showDialog: false },
+      'Yellow': { remark: 'SAT with observation', showDialog: true },
+      'Red': { remark: 'UNSAT', showDialog: false }
+    }
+  });
+
+  bindConditionalDropdown({
+    selectId: 'dw_11_obs',
+    remarkId: 'dw_11_rem',
+    dialogWrapId: 'dw_11_dialog_wrap',
+    rules: {
+      'Charged': { remark: 'SAT', showDialog: false },
+      'Painted': { remark: 'UNSAT', showDialog: false },
+      'Choked': { remark: 'UNSAT', showDialog: false },
+      'Missing': { remark: 'UNSAT', showDialog: false },
+      'Others': { remark: 'UNSAT', showDialog: true }
+    }
+  });
+
+  bindConditionalDropdown({
+    selectId: 'dw_14_obs',
+    remarkId: 'dw_14_rem',
+    dialogWrapId: 'dw_14_dialog_wrap',
+    rules: {
+      'SAT': { remark: 'SAT', showDialog: false },
+      'SAT with observation': { remark: 'SAT with observation', showDialog: true },
+      'UNSAT': { remark: 'UNSAT', showDialog: false },
+      'NA': { remark: 'NA', showDialog: false }
+    }
+  });
+
+  bindConditionalDropdown({
+    selectId: 'dw_17_obs',
+    remarkId: 'dw_17_rem',
+    dialogWrapId: 'dw_17_dialog_wrap',
+    rules: {
+      '40-100% filled': { remark: 'SAT', showDialog: false },
+      'Less than 40% filled': { remark: 'SAT with observation', showDialog: true },
+      'Empty': { remark: 'UNSAT', showDialog: false }
+    }
+  });
+
+  bindConditionalDropdown({
+    selectId: 'dw_23_obs',
+    remarkId: 'dw_23_rem',
+    dialogWrapId: 'dw_23_dialog_wrap',
+    rules: {
+      'NA': { remark: 'NA', showDialog: false },
+      'Green': { remark: 'SAT', showDialog: false },
+      'Yellow': { remark: 'SAT with observation', showDialog: true },
+      'Red': { remark: 'UNSAT', showDialog: false }
+    }
+  });
+});
+</script>
+{% endblock js %}

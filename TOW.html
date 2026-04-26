@@ -1,0 +1,584 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+{% endblock css %}
+
+{% block content %}
+<div class="container-fluid" style="background-color: transparent;">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet light bordered">
+                <div class="portlet-title">
+                    <div class="caption font-green">
+                        <span class="caption-subject bold">TOW WORTHINESS – IN SUBMARINES</span>
+                    </div>
+                </div>
+
+                <div class="portlet-body form mt-2 mb-4">
+                    <form method="post" id="tow_submarine_form">
+                        {% csrf_token %}
+                        <div class="form-body">
+
+                            <!-- ══════════════════════════════════════
+                                HEADER INFORMATION
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <div class="row g-3">
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <select class="form-control" name="sub_class" required>
+                                                <option value="">--Select--</option>
+                                                <option value="Kilo Class">Kilo Class</option>
+                                                <option value="Scorpene Class">Scorpène Class</option>
+                                                <option value="Shishumar Class">Shishumar Class</option>
+                                                <option value="Arihant Class">Arihant Class</option>
+                                                <option value="Foreign Visiting">Foreign Visiting</option>
+                                                {% for sub in sub_options %}
+                                                <option value="{{ sub.value }}">{{ sub.label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            <label class="form_control_1">Class of Submarine <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <select class="form-control" name="submarine" required>
+                                                <option value="">--Select--</option>
+                                                <option value="INS Sindhurakshak">INS Sindhurakshak</option>
+                                                <option value="INS Sindhushastra">INS Sindhushastra</option>
+                                                <option value="INS Chakra">INS Chakra</option>
+                                                <option value="INS Arihant">INS Arihant</option>
+                                                <option value="INS Kalvari">INS Kalvari</option>
+                                                <option value="INS Khanderi">INS Khanderi</option>
+                                                <option value="INS Karanj">INS Karanj</option>
+                                                <option value="INS Vela">INS Vela</option>
+                                                {% for sub in sub_options %}
+                                                <option value="{{ sub.value }}">{{ sub.label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            <label class="form_control_1">Submarine <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <input type="date" class="form-control" name="date_trials" required>
+                                            <label class="form_control_1">Date of Conduct of Trials <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <select class="form-control" name="place_trials" required>
+                                                <option value="">--Select--</option>
+                                                <option value="Mumbai">Mumbai</option>
+                                                <option value="Visakhapatnam">Visakhapatnam</option>
+                                                <option value="Kochi">Kochi</option>
+                                                <option value="Karwar">Karwar</option>
+                                                <option value="Sri Vijayapuram">Sri Vijayapuram</option>
+                                                <option value="Porbandar">Porbandar</option>
+                                                <option value="Okha">Okha</option>
+                                                {% for sub in sub_options %}
+                                                <option value="{{ sub.value }}">{{ sub.label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            <label class="form_control_1">Place of Conduct of Trials <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label class="form-label">Authority for Conduct of Trials</label>
+                                        <textarea class="form-control wrstg-scroll-textarea" name="authority_text" rows="1" placeholder=" "></textarea>
+                                        <input type="date" class="form-control mb-1" name="authority_date">
+                                        <input type="file" class="form-control" name="authority_pdf" accept="application/pdf">
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                CHECKLIST
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">Check List</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl" id="tow_checklist_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser No</th>
+                                                <th style="width:40%;">Checks (a)</th>
+                                                <th colspan="3" style="text-align: center;" style="width:35%;">Observations (b)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- 1. Visual Inspection -->
+                                            <tr>
+                                                <td class="serial-no">1</td>
+                                                <td>Visual Inspection of Internal U/W Compartments</td>
+                                                <td colspan="3" style="text-align: center;">
+                                                    <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#visual_inspection_modal">
+                                                        Detailed Report
+                                                    </button>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 2. Chalk Test -->
+                                            <tr>
+                                                <td class="serial-no">2</td>
+                                                <td>Chalk Test WT/GT Doors, Hatches, Port Holes/Scuttles</td>
+                                               
+                                                <td colspan="2">
+                                                    
+                                                    <select class="form-control mb-1" name="chalk_test_type">
+                                                        <option value="">--Select--</option>
+                                                        <option value="WT/GT Door">WT/GT Door</option>
+                                                        <option value="WT Hatches">WT Hatches</option>
+                                                        <option value="EEH/EES">EEH/EES</option>
+                                                        <option value="Port Holes/Scuttles">Port Holes/Scuttles</option>
+                                                    </select></td>
+                                                   <td> <textarea class="form-control wrstg-scroll-textarea" name="chalk_test_obs" rows="1" placeholder="Describe observation..."></textarea>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 3. Towing Arrangements -->
+                                            <tr>
+                                                <td class="serial-no">3</td>
+                                                <td>Towing Arrangements </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="towing_obs[]" rows="1" placeholder="Describe..."></textarea></td>
+                                                
+                                                <td>
+                                                    <div id="towing_arrangements_container">
+                                                        <div class="towing-item mb-2">
+                                                            <input type="number" class="form-control mb-1" name="towing_qty[]" placeholder="Qty (nos)" min="0">
+                                                            
+                                                        </div>
+                                                    </div>
+                                                    
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="towing_obs[]" rows="1" placeholder="Describe observation..."></textarea></td>
+                                            </tr>
+
+                                            <!-- 4. Weather Deck Fittings -->
+                                            <tr>
+                                                <td class="serial-no">4</td>
+                                                <td>Weather Deck Fittings 
+                                                    
+                                                </td>
+                                                <td> <textarea class="form-control wrstg-scroll-textarea" name="weather_obs[]" rows="1" placeholder="Describe observation..."></textarea>
+
+                                                <td>
+                                                    <div id="weather_deck_container">
+                                                        <div class="weather-item mb-2">
+                                                            <input type="number" class="form-control mb-1" name="weather_qty[]" placeholder="Qty (nos)" min="0">
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="weather_obs[]" rows="1" placeholder="Describe observation..."></textarea>
+
+                                            </tr>
+
+                                            <!-- 5. Vacuum Test -->
+                                            <tr>
+                                                <td class="serial-no">5</td>
+                                                <td>Vacuum Test Conducted on</td>
+                                                <td colspan="3" style="width: 1%;">
+                                                <input type="date" class="form-control" name="vacuum_test_date" style="width: 400px; display: inline-block;">
+                                            </td>
+
+                                            </tr>
+
+                                            <!-- 6. Loose Items -->
+                                            <tr>
+                                                <td class="serial-no">6</td>
+                                                <td>Loose Items on Weather Deck and Internal Compartments</td>
+                                                <td colspan="3">
+                                            <div class="d-flex align-items-center">
+                                            
+                                                <textarea class="form-control wrstg-scroll-textarea me-2" name="loose_items_obs" rows="1" placeholder="Describe observation..."></textarea>
+                                                
+                                                
+                                                <button type="button" class="btn btn-sm btn-success text-nowrap" onclick="addLooseItems()">+Add</button>
+                                            </div>
+                                        </td>
+
+                                            </tr>
+
+                                            <!-- 7. Tank Manhole Covers -->
+                                            <tr>
+                                                <td class="serial-no">7</td>
+                                                <td>Securing of Tank Manhole Covers</td>
+                                                <td colspan="3">
+                                                <div class="d-flex align-items-center">
+                                                    <textarea class="form-control wrstg-scroll-textarea me-2" name="manhole_covers_obs" rows="1" placeholder="Describe observation..."></textarea>
+                                                    <button type="button" class="btn btn-sm btn-success text-nowrap" onclick="addManholeCover()">+Add</button>
+                                                </div>
+                                            </td>
+
+                                            </tr>
+
+                                            <!-- 8. Casing Area -->
+                                            <tr>
+                                                <td  class="serial-no">8</td>
+                                                <td>Casing Area (Fwd, Aft and Pressure Hull)</td>
+                                                <td colspan="3">
+                                                    <textarea class="form-control wrstg-scroll-textarea" name="casing_area_obs" rows="1" placeholder="Describe observation..."></textarea>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 9. Stability Data -->
+                                            <tr>
+                                                <td class="serial-no">9</td>
+                                                <td>Stability Data</td>
+                                               <td colspan="3">
+                                                <div class="d-flex align-items-center">
+                                                    <textarea class="form-control wrstg-scroll-textarea me-2" name="stability_obs" rows="1" placeholder="Describe observation..."></textarea>
+                                                    <button type="button" class="btn btn-sm btn-success text-nowrap" onclick="addStabilityData()">+Add</button>
+                                                </div>
+                                            </td>
+
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                ENCLOSURE – VISUAL INSPECTION OF CASING
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">Enclosure – Visual Inspection of Casing</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser No</th>
+                                                <th style="width:35%;">Compartment/Location/Equipment (a)</th>
+                                                <th style="width:35%;">Observations (b)</th>
+                                                <th>Remarks (c)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Visual Inspection of Casing Section -->
+                                            <tr>
+                                                <td colspan="4" class="sub-section-header">Visual Inspection of Casing</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">1</td>
+                                                <td>Locations
+                                                    <select class="form-control mt-2" name="casing_locations">
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="casing_obs_type" onchange="toggleCasingRemarks(this)">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <div id="casing_remarks_container">
+                                                       
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- Internal Underwater Compartment Section -->
+                                            <tr>
+                                                <td colspan="4" class="sub-section-header">Internal Underwater Compartment</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">2</td>
+                                                <td>Compartment Name
+                                                    <button type="button" class="btn btn-sm btn-success ms-2" onclick="addInternalCompartment()">+Add</button>
+                                                    <div id="internal_comp_container" class="mt-2"></div>
+                                                </td>
+                                                <td>
+                                                    <div id="internal_obs_container">
+                                                        <select class="form-control mb-1" name="int_comp_obs_type[]" onchange="toggleIntCompRemarks(this)">
+                                                            <option value="">--Select--</option>
+                                                            <option value="Nil">Nil</option>
+                                                            <option value="Observation">Observation</option>
+                                                        </select>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div id="internal_remarks_container">
+                                                       
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- External Underwater Compartment Section -->
+                                            <tr>
+                                                <td colspan="4" class="sub-section-header">External Underwater Compartment</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">3</td>
+                                                <td>Compartment Name
+                                                    <button type="button" class="btn btn-sm btn-success ms-2" onclick="addExternalCompartment()">+Add</button>
+                                                    <div id="external_comp_container" class="mt-2"></div>
+                                                </td>
+                                                <td>
+                                                    <div id="external_obs_container">
+                                                        <select class="form-control mb-1" name="ext_comp_obs_type[]" onchange="toggleExtCompRemarks(this)">
+                                                            <option value="">--Select--</option>
+                                                            <option value="Nil">Nil</option>
+                                                            <option value="Observation">Observation</option>
+                                                        </select>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div id="external_remarks_container">
+                                                        
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <div class="d-flex justify-content-center mt-4 gap-2">
+                                <button type="submit" class="btn btn-success px-4">Save</button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .sub-section-header {
+        background-color: #d4edda;
+        font-weight: 600;
+        font-size: 12px;
+        padding: 5px 10px;
+        letter-spacing: 0.03em;
+        border-top: 1px solid #b8dacc;
+    }
+    .custom_tbl {
+        table-layout: fixed;
+        width: 100%;
+    }
+    .custom_tbl td,
+    .custom_tbl th {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        white-space: normal;
+    }
+</style>
+
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+
+<script>
+    /* ── Helper: Toggle Observation Box ── */
+    function toggleObsBox(select, boxId) {
+        var box = document.getElementById(boxId);
+        if (!box) return;
+        box.style.display = (select.value === 'Observation') ? 'block' : 'none';
+    }
+
+    /* ── Casing Area: Remarks based on Observation type ── */
+    function toggleCasingRemarks(select) {
+        var container = document.getElementById('casing_remarks_container');
+        if (!container) return;
+        
+        if (select.value === 'Nil') {
+            container.innerHTML = '<span class="text-muted">—</span>';
+        } else if (select.value === 'Observation') {
+            container.innerHTML = '<textarea class="form-control wrstg-scroll-textarea" name="casing_remarks_txt" rows="1" placeholder="Describe observation..."></textarea>';
+        } else {
+            container.innerHTML = '<span class="text-muted">—</span>';
+        }
+    }
+
+    /* ── Internal Compartment: Remarks based on Observation type ── */
+    function toggleIntCompRemarks(select) {
+        var container = document.getElementById('internal_remarks_container');
+        if (!container) return;
+        
+        if (select.value === 'Nil') {
+            container.innerHTML = '<span class="text-muted">—</span>';
+        } else if (select.value === 'Observation') {
+            container.innerHTML = '<textarea class="form-control wrstg-scroll-textarea" name="int_comp_remarks_txt[]" rows="1" placeholder="Describe observation..."></textarea>';
+        } else {
+            container.innerHTML = '<span class="text-muted">—</span>';
+        }
+    }
+
+    /* ── External Compartment: Remarks based on Observation type ── */
+    function toggleExtCompRemarks(select) {
+        var container = document.getElementById('external_remarks_container');
+        if (!container) return;
+        
+        if (select.value === 'Nil') {
+            container.innerHTML = '<span class="text-muted">—</span>';
+        } else if (select.value === 'Observation') {
+            container.innerHTML = '<textarea class="form-control wrstg-scroll-textarea" name="ext_comp_remarks_txt[]" rows="1" placeholder="Describe observation..."></textarea>';
+        } else {
+            container.innerHTML = '<span class="text-muted">—</span>';
+        }
+    }
+
+    /* ── Add Towing Arrangement ── */
+    function addTowingArrangement() {
+        var container = document.getElementById('towing_arrangements_container');
+        var newItem = document.createElement('div');
+        newItem.className = 'towing-item mb-2';
+        newItem.innerHTML = `
+            <input type="number" class="form-control mb-1" name="towing_qty[]" placeholder="Qty (nos)" min="0">
+            <textarea class="form-control wrstg-scroll-textarea mb-1" name="towing_obs[]" rows="1" placeholder="Describe observation..."></textarea>
+            <button type="button" class="btn btn-sm btn-danger" onclick="this.parentElement.remove()">Remove</button>
+        `;
+        container.appendChild(newItem);
+    }
+
+    /* ── Add Weather Deck Fitting ── */
+    function addWeatherDeckFitting() {
+        var container = document.getElementById('weather_deck_container');
+        var newItem = document.createElement('div');
+        newItem.className = 'weather-item mb-2';
+        newItem.innerHTML = `
+            <input type="number" class="form-control mb-1" name="weather_qty[]" placeholder="Qty (nos)" min="0">
+            <textarea class="form-control wrstg-scroll-textarea mb-1" name="weather_obs[]" rows="1" placeholder="Describe observation..."></textarea>
+            <button type="button" class="btn btn-sm btn-danger" onclick="this.parentElement.remove()">Remove</button>
+        `;
+        container.appendChild(newItem);
+    }
+
+    /* ── Add Loose Items ── */
+    function addLooseItems() {
+        alert('Add Loose Items details in the main textarea above');
+    }
+
+    /* ── Add Manhole Cover ── */
+    function addManholeCover() {
+        alert('Add Manhole Cover details in the main textarea above');
+    }
+
+    /* ── Add Stability Data ── */
+    function addStabilityData() {
+        alert('Add Stability Data details in the main textarea above');
+    }
+
+    /* ── Add Internal Compartment ── */
+    function addInternalCompartment() {
+        var container = document.getElementById('internal_comp_container');
+        var newItem = document.createElement('div');
+        newItem.className = 'mb-2';
+        newItem.innerHTML = `
+            <select class="form-control mb-1" name="int_compartment[]">
+                <option value="">--Select Compartment--</option>
+                <option value="Fwd Compartment">Fwd Compartment</option>
+                <option value="Mid Compartment">Mid Compartment</option>
+                <option value="Aft Compartment">Aft Compartment</option>
+                <option value="Engine Room">Engine Room</option>
+                <option value="Other">Other</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-danger mt-1" onclick="removeIntCompartment(this)">Remove</button>
+        `;
+        container.appendChild(newItem);
+
+        // Add corresponding observation field
+        var obsContainer = document.getElementById('internal_obs_container');
+        var obsItem = document.createElement('div');
+        obsItem.className = 'mb-2';
+        obsItem.innerHTML = `
+            <select class="form-control mb-1" name="int_comp_obs_type[]" onchange="toggleIntCompRemarks(this)">
+                <option value="">--Select--</option>
+                <option value="Nil">Nil</option>
+                <option value="Observation">Observation</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-danger mt-1" onclick="removeIntObs(this)">Remove</button>
+        `;
+        obsContainer.appendChild(obsItem);
+
+        // Add corresponding remarks field
+        var remarksContainer = document.getElementById('internal_remarks_container');
+        var remarksItem = document.createElement('div');
+        remarksItem.className = 'mb-2';
+        remarksItem.innerHTML = `
+            <span class="text-muted">—</span>
+            <button type="button" class="btn btn-sm btn-danger mt-1" onclick="removeIntRemarks(this)">Remove</button>
+        `;
+        remarksContainer.appendChild(remarksItem);
+    }
+
+    function removeIntCompartment(btn) {
+        btn.parentElement.remove();
+    }
+
+    function removeIntObs(btn) {
+        btn.parentElement.remove();
+    }
+
+    function removeIntRemarks(btn) {
+        btn.parentElement.remove();
+    }
+
+    /* ── Add External Compartment ── */
+    function addExternalCompartment() {
+        var container = document.getElementById('external_comp_container');
+        var newItem = document.createElement('div');
+        newItem.className = 'mb-2';
+        newItem.innerHTML = `
+            <select class="form-control mb-1" name="ext_compartment[]">
+                <option value="">--Select Compartment--</option>
+                <option value="Main Ballast Tank">Main Ballast Tank</option>
+                <option value="Trim Tank">Trim Tank</option>
+                <option value="Compensating Tank">Compensating Tank</option>
+                <option value="Other">Other</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-danger mt-1" onclick="removeExtCompartment(this)">Remove</button>
+        `;
+        container.appendChild(newItem);
+
+        // Add corresponding observation field
+        var obsContainer = document.getElementById('external_obs_container');
+        var obsItem = document.createElement('div');
+        obsItem.className = 'mb-2';
+        obsItem.innerHTML = `
+            <select class="form-control mb-1" name="ext_comp_obs_type[]" onchange="toggleExtCompRemarks(this)">
+                <option value="">--Select--</option>
+                <option value="Nil">Nil</option>
+                <option value="Observation">Observation</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-danger mt-1" onclick="removeExtObs(this)">Remove</button>
+        `;
+        obsContainer.appendChild(obsItem);
+
+        // Add corresponding remarks field
+        var remarksContainer = document.getElementById('external_remarks_container');
+        var remarksItem = document.createElement('div');
+        remarksItem.className = 'mb-2';
+        remarksItem.innerHTML = `
+            <span class="text-muted">—</span>
+            <button type="button" class="btn btn-sm btn-danger mt-1" onclick="removeExtRemarks(this)">Remove</button>
+        `;
+        remarksContainer.appendChild(remarksItem);
+    }
+
+    function removeExtCompartment(btn) {
+        btn.parentElement.remove();
+    }
+
+    function removeExtObs(btn) {
+        btn.parentElement.remove();
+    }
+
+    function removeExtRemarks(btn) {
+        btn.parentElement.remove();
+    }
+</script>
+
+{% endblock js %}

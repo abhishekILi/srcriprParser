@@ -1,0 +1,632 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+<style>
+  .lst-table {
+    table-layout: fixed;
+    width: 100%;
+    min-width: 1200px;
+  }
+  .lst-table th,
+  .lst-table td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    vertical-align: top;
+    font-size: 14px;
+    line-height: 1.35;
+    padding: 6px;
+  }
+  .lst-table input,
+  .lst-table textarea,
+  .lst-table select {
+    width: 100%;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .lst-table textarea {
+    resize: vertical;
+    min-height: 60px;
+  }
+  .lst-table .serial-no { width: 6%;  text-align: center; font-weight: 700; }
+  .lst-table .param-col  { width: 18%; }
+  .lst-table .check-col  { width: 22%; }
+  .lst-table .obs-col    { width: 30%; }
+  .lst-table .remarks-col{ width: 24%; }
+  .lst-table input::placeholder,
+  .lst-table textarea::placeholder { color: #5f6b7a; opacity: 1; }
+  .subhead-row td { background: #eef5ff; font-weight: 700; font-size: 15px; }
+  .dialogue-box-wrap { margin-top: 6px; }
+  .dialogue-box-wrap.d-none { display: none; }
+  /* Dynamic rows */
+  .dynamic-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-bottom: 6px;
+  }
+  .dynamic-row textarea,
+  .dynamic-row input { flex: 1; }
+  .dynamic-row .btn-remove { flex-shrink: 0; margin-top: 2px; }
+  /* Nozzle table inside Ser 5 */
+  .nozzle-inner-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .nozzle-inner-table th,
+  .nozzle-inner-table td {
+    border: 1px solid #ccc;
+    padding: 4px 6px;
+    vertical-align: middle;
+    text-align: center;
+  }
+  .nozzle-inner-table thead th { background: #d9e8ff; font-weight: 700; }
+  .nozzle-inner-table input { text-align: center; }
+</style>
+{% endblock css %}
+
+{% block content %}
+
+<div class="container-fluid" style="background-color: transparent;">
+  <div class="row">
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{% url 'ITTTM:home' %}">ITTTM</a></li>
+          <li class="breadcrumb-item active" aria-current="page">HITU</li>
+          <li class="breadcrumb-item active" aria-current="page">Prewetting System Trials</li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="col-md-12">
+      <div class="portlet light bordered">
+        <div class="portlet-title">
+          <div class="caption font-green">
+            <span class="caption-subject bold">
+              PREWETTING SYSTEM TRIALS – HARBOUR CHECKS / SEA CHECKS
+            </span>
+          </div>
+        </div>
+
+        <div class="portlet-body form mt-2 mb-4">
+          <form method="post" id="prewet_protocol_form" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- ═══════════ HEADER META ═══════════ -->
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">Trial Details</legend>
+
+              <div class="row mb-3">
+
+                <!-- Class of Ship -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Class of Ship</label>
+                  <select class="form-select" id="meta_class" name="meta_class">
+                    <option value="">-- Select Class --</option>
+                    {# Linked with CMMS #}
+                  </select>
+                </div>
+
+                <!-- Ship -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Ship</label>
+                  <select class="form-select" id="meta_ship" name="meta_ship">
+                    <option value="">-- Select Ship --</option>
+                    {# Linked with CMMS #}
+                  </select>
+                  
+                </div>
+
+                <!-- Date of Conduct of Trials -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Date of Conduct of Trials</label>
+                  <input type="date" class="form-control" id="meta_date" name="meta_date">
+                </div>
+
+              </div><!-- /row -->
+
+              <div class="row mb-3">
+
+                <!-- Place of Conduct of Trials -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Place of Conduct of Trials</label>
+                  <select class="form-select" id="meta_place" name="meta_place">
+                    <option value="">-- Select Place --</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Visakhapatnam">Visakhapatnam</option>
+                    <option value="Kochi">Kochi</option>
+                    <option value="Karwar">Karwar</option>
+                    <option value="Sri Vijayapuram">Sri Vijayapuram</option>
+                    <option value="Porbandar">Porbandar</option>
+                    <option value="Okha">Okha</option>
+                  </select>
+                </div>
+
+                <!-- Occasion for Conduct of Trials -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Occasion for Conduct of Trials</label>
+                  <select class="form-select" id="meta_occasion" name="meta_occasion">
+                    <option value="">-- Select Occasion --</option>
+                    <option value="Pre-Refit Trials">Pre-Refit Trials</option>
+                    <option value="End of Refit Trials">End of Refit Trials</option>
+                    <option value="Surprise Checks">Surprise Checks</option>
+                  </select>
+                </div>
+
+                <!-- Authority for Conduct of Trials -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Authority for Conduct of Trials</label>
+                  <textarea class="form-control wrstg-scroll-textarea" name="pc_remarks_3" rows="1" placeholder=" "></textarea>
+                  <input type="date" class="form-control mb-1"
+                         id="meta_authority_date" name="meta_authority_date">
+                  <input type="file" class="form-control"
+                         id="meta_authority_pdf" name="meta_authority_pdf"
+                         accept="application/pdf">
+                  
+                </div>
+
+              </div><!-- /row -->
+            </fieldset>
+            <!-- ═══════════ END HEADER META ═══════════ -->
+
+            <!-- ═══════════ MAIN TABLE ═══════════ -->
+            <fieldset class="custom-fieldset">
+              {% comment %} <legend class="legend-custom text-uppercase">Prewetting System Inspection Parameters</legend> {% endcomment %}
+
+              <div class="table-responsive">
+                <table class="custom_tbl lst-table" id="prewet_tbl_main">
+                  <thead class="table-dark-head">
+                    <tr>
+                      <th class="serial-no">Ser No.</th>
+                      <th class="param-col">Parameters<br><small>a.</small></th>
+                      <th class="check-col">Checks<br><small>b.</small></th>
+                      <th class="obs-col">Observation<br><small>c.</small></th>
+                      <th class="remarks-col">Remarks<br><small>d.</small></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+
+                    <!-- ══ Operational Status ══ -->
+                    <tr class="subhead-row">
+                      <td colspan="5">Operational Status</td>
+                    </tr>
+
+                    <!-- Ser 1 – Remote mode -->
+                    <tr>
+                      <td class="serial-no">1</td>
+                      <td>Remote mode</td>
+                      <td>Check if system can be operated remotely from DCHQ / Ops Room</td>
+                      <td>
+                        <select class="form-select" id="prewet_1_obs" name="prewet_1_obs">
+                          <option value="">-- Select --</option>
+                          <option value="Offered">Offered</option>
+                          <option value="Not Offered">Not Offered</option>
+                        </select>
+                      </td>
+                      <td>
+                        <select class="form-select" id="prewet_1_rem" name="prewet_1_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 2 – Local Mode / Manual mode -->
+                    <tr>
+                      <td class="serial-no">2</td>
+                      <td>Local Mode / Manual mode</td>
+                      <td>Check operation of system locally</td>
+                      <td>
+                        <select class="form-select" id="prewet_2_obs" name="prewet_2_obs">
+                          <option value="">-- Select --</option>
+                          <option value="Offered">Offered</option>
+                          <option value="Not Offered">Not Offered</option>
+                        </select>
+                      </td>
+                      <td>
+                        <select class="form-select" id="prewet_2_rem" name="prewet_2_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- ══ Machinery Status ══ -->
+                    <tr class="subhead-row">
+                      <td colspan="5">Machinery Status</td>
+                    </tr>
+
+                    <!-- Ser 3 – Number of Fireman running -->
+                    <tr>
+                      <td class="serial-no">3</td>
+                      <td>Number of Fireman running</td>
+                      <td>Functioning of Firemain</td>
+                      <td>
+                        <!-- Alphanumeric + Add option → textarea rows -->
+                        <div id="prewet_3_obs_wrap">
+                          <div class="dynamic-row prewet-3-row">
+                            <textarea class="form-control" name="prewet_3_obs[]" rows="2"
+                              placeholder="Enter details "></textarea>
+                            <button type="button"
+                              class="btn btn-sm btn-danger btn-remove prewet-3-remove-btn"
+                              style="white-space:nowrap;">&#10005;</button>
+                          </div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-secondary mt-1"
+                          id="prewet_3_add_btn">+ Add</button>
+                      </td>
+                      <td>
+                        <select class="form-select" id="prewet_3_rem" name="prewet_3_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 4 – Fire-main pressure -->
+                    <tr>
+                      <td class="serial-no">4</td>
+                      <td>Fire-main pressure</td>
+                      <td>Checks for operating pressure from DCHQ</td>
+                      <td>
+                        <div class="input-group">
+                          <input type="number" step="0.01" class="form-control"
+                            id="prewet_4_obs" name="prewet_4_obs"
+                            placeholder="Numeric value">
+                          <span class="input-group-text">Bar</span>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" id="prewet_4_rem" name="prewet_4_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- ══ System Checks ══ -->
+                    <tr class="subhead-row">
+                      <td colspan="5">System Checks</td>
+                    </tr>
+
+                    <!-- Ser 5 – Nozzle checks
+                         Observation: 3-column sub-table
+                         Columns: Zone No | No of Nozzles | No of Nozzles Jammed/Defective
+                         Each row is addable/removable -->
+                    <tr>
+                      <td class="serial-no">5</td>
+                      <td>Nozzle checks</td>
+                      <td>Check for chokes, defects, No. of nozzles in the section</td>
+                      <td colspan="2">
+                        <!-- Inner sub-table -->
+                        <table class="nozzle-inner-table" id="prewet_5_table">
+                          <thead>
+                            <tr>
+                              <th>Zone No</th>
+                              <th>No of Nozzles</th>
+                              <th>No of Nozzles Jammed / Defective</th>
+                              <th style="width:40px;"></th>
+                            </tr>
+                          </thead>
+                          <tbody id="prewet_5_tbody">
+                            <tr class="prewet-5-row">
+                              <td>
+                                <input type="text" class="form-control"
+                                  name="prewet_5_zone[]"
+                                  placeholder="Zone No">
+                              </td>
+                              <td>
+                                <input type="number" min="0" class="form-control"
+                                  name="prewet_5_total[]"
+                                  placeholder="Numeric">
+                              </td>
+                              <td>
+                                <input type="number" min="0" class="form-control"
+                                  name="prewet_5_defective[]"
+                                  placeholder="Numeric">
+                              </td>
+                              <td>
+                                <button type="button"
+                                  class="btn btn-sm btn-danger prewet-5-remove-btn"
+                                  style="white-space:nowrap;">&#10005;</button>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                        <button type="button" class="btn btn-sm btn-outline-secondary mt-2"
+                          id="prewet_5_add_btn">+ Add Zone</button>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 6 – Spared area checks -->
+                    <tr>
+                      <td class="serial-no">6</td>
+                      <td>Spared area checks</td>
+                      <td>Checks for proper area coverage</td>
+                      <td>
+                        <!-- Zone Number – Alphanumeric + Add Option -->
+                        <div id="prewet_6_obs_wrap">
+                          <div class="dynamic-row prewet-6-row">
+                            <textarea class="form-control" name="prewet_6_obs[]" rows="2"
+                              placeholder="Zone Number – enter details "></textarea>
+                            <button type="button"
+                              class="btn btn-sm btn-danger btn-remove prewet-6-remove-btn"
+                              style="white-space:nowrap;">&#10005;</button>
+                          </div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-secondary mt-1"
+                          id="prewet_6_add_btn">+ Add</button>
+                      </td>
+                      <td>
+                        <select class="form-select" id="prewet_6_rem" name="prewet_6_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                          <option value="SAT_OBS">SAT with observations</option>
+                        </select>
+                        <!-- Dialogue box for SAT with observations -->
+                        <div class="dialogue-box-wrap d-none" id="prewet_6_dialog_wrap">
+                          <textarea class="form-control mt-1" name="prewet_6_dialog" rows="2"
+                            placeholder="Enter observation details"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 7 – Leakages -->
+                    <tr>
+                      <td class="serial-no">7</td>
+                      <td>Leakages</td>
+                      <td>Check for leakage from nozzles / unions / lines etc.</td>
+                      <td>
+                        <!-- Zone Number – Alphanumeric + Add Option -->
+                        <div id="prewet_7_obs_wrap">
+                          <div class="dynamic-row prewet-7-row">
+                            <textarea class="form-control" name="prewet_7_obs[]" rows="2"
+                              placeholder="Zone Number – enter details "></textarea>
+                            <button type="button"
+                              class="btn btn-sm btn-danger btn-remove prewet-7-remove-btn"
+                              style="white-space:nowrap;">&#10005;</button>
+                          </div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-secondary mt-1"
+                          id="prewet_7_add_btn">+ Add</button>
+                      </td>
+                      <td>
+                        <select class="form-select" id="prewet_7_rem" name="prewet_7_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                          <option value="SAT_OBS">SAT with observations</option>
+                        </select>
+                        <!-- Dialogue box for SAT with observations -->
+                        <div class="dialogue-box-wrap d-none" id="prewet_7_dialog_wrap">
+                          <textarea class="form-control mt-1" name="prewet_7_dialog" rows="2"
+                            placeholder="Enter observation details"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 8 – Mode of operation checks -->
+                    <tr>
+                      <td class="serial-no">8</td>
+                      <td>Mode of operation checks</td>
+                      <td>Checks for operational state in different modes</td>
+                      <td>
+                        <!-- Checked in: dropdown – Manual mode / Remote mode -->
+                        <label class="form-label mb-1" style="font-size:13px;">Checked in</label>
+                        <select class="form-select" id="prewet_8_obs" name="prewet_8_obs">
+                          <option value="">-- Select mode --</option>
+                          <option value="Manual mode">Manual mode</option>
+                          <option value="Remote mode">Remote mode</option>
+                        </select>
+                      </td>
+                      <td>
+                        <select class="form-select" id="prewet_8_rem" name="prewet_8_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                          <option value="SAT_OBS">SAT with observations</option>
+                        </select>
+                        <!-- Dialogue box for SAT with observations -->
+                        <div class="dialogue-box-wrap d-none" id="prewet_8_dialog_wrap">
+                          <textarea class="form-control mt-1" name="prewet_8_dialog" rows="2"
+                            placeholder="Enter observation details"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 9 – Overall Remarks -->
+                    <tr>
+                      <td class="serial-no">9</td>
+                      <td>Overall Remarks</td>
+                      <td colspan="3">
+                        <select class="form-select" id="prewet_9_rem" name="prewet_9_rem"
+                          style="max-width:320px;">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                          <option value="SAT_OBS">SAT with observations</option>
+                        </select>
+                        <!-- Dialogue box for SAT with observations -->
+                        <div class="dialogue-box-wrap d-none mt-2" id="prewet_9_dialog_wrap">
+                          <textarea class="form-control" name="prewet_9_dialog" rows="3"
+                            placeholder="Enter observation details"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+
+                  </tbody>
+                </table>
+              </div><!-- /.table-responsive -->
+            </fieldset>
+            <!-- ═══════════ END MAIN TABLE ═══════════ -->
+
+            <div class="d-flex justify-content-center mt-3">
+              <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+
+          </form>
+        </div><!-- /.portlet-body -->
+      </div><!-- /.portlet -->
+    </div><!-- /.col -->
+  </div><!-- /.row -->
+</div><!-- /.container-fluid -->
+
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ════════════════════════════════════════════════════
+     Helper – generic dynamic add / remove rows
+  ════════════════════════════════════════════════════ */
+  function bindDynamicRows(cfg) {
+    var addBtn = document.getElementById(cfg.addBtnId);
+    var wrap   = document.getElementById(cfg.wrapperId);
+    if (!addBtn || !wrap) return;
+
+    addBtn.addEventListener('click', function () {
+      var row = document.createElement('div');
+      row.className = cfg.rowClass;
+      row.innerHTML = cfg.newRowHTML;
+      wrap.appendChild(row);
+    });
+
+    wrap.addEventListener('click', function (e) {
+      if (e.target.classList.contains(cfg.removeBtnClass)) {
+        if (wrap.querySelectorAll('.' + cfg.rowClass).length > (cfg.minRows || 1)) {
+          e.target.closest('.' + cfg.rowClass).remove();
+        }
+      }
+    });
+  }
+
+  /* ════════════════════════════════════════════════════
+     Helper – show dialogue textarea when a SELECT has
+     a specific trigger value (e.g. 'SAT_OBS')
+  ════════════════════════════════════════════════════ */
+  function bindSelectDialog(selectId, dialogWrapId, triggerValue) {
+    var sel  = document.getElementById(selectId);
+    var wrap = document.getElementById(dialogWrapId);
+    if (!sel || !wrap) return;
+    function apply() {
+      wrap.classList.toggle('d-none', sel.value !== triggerValue);
+    }
+    sel.addEventListener('change', apply);
+    apply();
+  }
+
+  /* ════════════════════════════════════════════════════
+     Ser 3 – Number of Fireman running (textarea + Add)
+  ════════════════════════════════════════════════════ */
+  bindDynamicRows({
+    addBtnId:      'prewet_3_add_btn',
+    wrapperId:     'prewet_3_obs_wrap',
+    rowClass:      'prewet-3-row',
+    removeBtnClass:'prewet-3-remove-btn',
+    newRowHTML:
+      '<textarea class="form-control" name="prewet_3_obs[]" rows="2"' +
+      ' placeholder="Enter details "></textarea>' +
+      '<button type="button" class="btn btn-sm btn-danger btn-remove prewet-3-remove-btn"' +
+      ' style="white-space:nowrap;">&#10005;</button>',
+    minRows: 1
+  });
+
+  /* ════════════════════════════════════════════════════
+     Ser 5 – Nozzle checks: add / remove zone rows
+     (rows are <tr> inside a <tbody>, handled separately)
+  ════════════════════════════════════════════════════ */
+  (function () {
+    var addBtn = document.getElementById('prewet_5_add_btn');
+    var tbody  = document.getElementById('prewet_5_tbody');
+    if (!addBtn || !tbody) return;
+
+    addBtn.addEventListener('click', function () {
+      var tr = document.createElement('tr');
+      tr.className = 'prewet-5-row';
+      tr.innerHTML =
+        '<td><input type="text" class="form-control" name="prewet_5_zone[]"' +
+        ' placeholder="Zone No"></td>' +
+        '<td><input type="number" min="0" class="form-control" name="prewet_5_total[]"' +
+        ' placeholder="Numeric"></td>' +
+        '<td><input type="number" min="0" class="form-control" name="prewet_5_defective[]"' +
+        ' placeholder="Numeric"></td>' +
+        '<td><button type="button" class="btn btn-sm btn-danger prewet-5-remove-btn"' +
+        ' style="white-space:nowrap;">&#10005;</button></td>';
+      tbody.appendChild(tr);
+    });
+
+    tbody.addEventListener('click', function (e) {
+      if (e.target.classList.contains('prewet-5-remove-btn')) {
+        if (tbody.querySelectorAll('.prewet-5-row').length > 1) {
+          e.target.closest('.prewet-5-row').remove();
+        }
+      }
+    });
+  })();
+
+  /* ════════════════════════════════════════════════════
+     Ser 6 – Spared area checks (textarea + Add)
+  ════════════════════════════════════════════════════ */
+  bindDynamicRows({
+    addBtnId:      'prewet_6_add_btn',
+    wrapperId:     'prewet_6_obs_wrap',
+    rowClass:      'prewet-6-row',
+    removeBtnClass:'prewet-6-remove-btn',
+    newRowHTML:
+      '<textarea class="form-control" name="prewet_6_obs[]" rows="2"' +
+      ' placeholder="Zone Number – enter details "></textarea>' +
+      '<button type="button" class="btn btn-sm btn-danger btn-remove prewet-6-remove-btn"' +
+      ' style="white-space:nowrap;">&#10005;</button>',
+    minRows: 1
+  });
+
+  /* ════════════════════════════════════════════════════
+     Ser 7 – Leakages (textarea + Add)
+  ════════════════════════════════════════════════════ */
+  bindDynamicRows({
+    addBtnId:      'prewet_7_add_btn',
+    wrapperId:     'prewet_7_obs_wrap',
+    rowClass:      'prewet-7-row',
+    removeBtnClass:'prewet-7-remove-btn',
+    newRowHTML:
+      '<textarea class="form-control" name="prewet_7_obs[]" rows="2"' +
+      ' placeholder="Zone Number – enter details "></textarea>' +
+      '<button type="button" class="btn btn-sm btn-danger btn-remove prewet-7-remove-btn"' +
+      ' style="white-space:nowrap;">&#10005;</button>',
+    minRows: 1
+  });
+
+  /* ════════════════════════════════════════════════════
+     Dialogue boxes – SAT_OBS trigger
+     Ser 6, 7, 8, 9
+  ════════════════════════════════════════════════════ */
+  bindSelectDialog('prewet_6_rem', 'prewet_6_dialog_wrap', 'SAT_OBS');
+  bindSelectDialog('prewet_7_rem', 'prewet_7_dialog_wrap', 'SAT_OBS');
+  bindSelectDialog('prewet_8_rem', 'prewet_8_dialog_wrap', 'SAT_OBS');
+  bindSelectDialog('prewet_9_rem', 'prewet_9_dialog_wrap', 'SAT_OBS');
+
+  /* ════════════════════════════════════════════════════
+     WRSTGQuarterly common init
+  ════════════════════════════════════════════════════ */
+  if (typeof WRSTGQuarterly !== 'undefined') {
+    WRSTGQuarterly.init({
+      extraTableIds:      [],
+      visibilityBindings: [],
+      submitConfirmation: { formId: 'prewet_protocol_form' }
+    });
+  }
+
+});
+</script>
+{% endblock js %}

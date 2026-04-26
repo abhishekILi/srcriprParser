@@ -1,0 +1,2964 @@
+{
+  "formId": "rss_screen_closure",
+  "title": "RADAR SIGNATURE SUPPRESSION SCREEN CLOSURE (RSS SCREEN CLOSURE) — IN SHIPS",
+  "sourceFile": "rss_screen_closure.html",
+  "sections": [
+    {
+      "id": "trial_information",
+      "title": "Trial Information",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "select",
+          "name": "class_of_ship",
+          "label": "Class of Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Class of Ship --",
+              "value": ""
+            },
+            {
+              "label": "P15A",
+              "value": "P15A"
+            },
+            {
+              "label": "P17",
+              "value": "P17"
+            },
+            {
+              "label": "P17A",
+              "value": "P17A"
+            },
+            {
+              "label": "P28",
+              "value": "P28"
+            },
+            {
+              "label": "P75",
+              "value": "P75"
+            },
+            {
+              "label": "Foreign Ship (Enter below)",
+              "value": "foreign"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "input",
+          "name": "class_of_ship_foreign",
+          "label": "Foreign Ship Class Name",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "select",
+          "name": "ship",
+          "label": "Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Ship --",
+              "value": ""
+            },
+            {
+              "label": "INS Alpha",
+              "value": "INS_Alpha"
+            },
+            {
+              "label": "INS Bravo",
+              "value": "INS_Bravo"
+            },
+            {
+              "label": "INS Charlie",
+              "value": "INS_Charlie"
+            },
+            {
+              "label": "INS Delta",
+              "value": "INS_Delta"
+            },
+            {
+              "label": "Foreign Ship (Enter below)",
+              "value": "foreign"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "input",
+          "name": "ship_foreign",
+          "label": "Foreign Ship Name",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "date",
+          "name": "date_of_trial",
+          "label": "Date of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "select",
+          "name": "place_of_trial",
+          "label": "Place of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Place --",
+              "value": ""
+            },
+            {
+              "label": "Mumbai",
+              "value": "Mumbai"
+            },
+            {
+              "label": "Visakhapatnam",
+              "value": "Visakhapatnam"
+            },
+            {
+              "label": "Kochi",
+              "value": "Kochi"
+            },
+            {
+              "label": "Karwar",
+              "value": "Karwar"
+            },
+            {
+              "label": "Sri Vijayapuram",
+              "value": "Sri_Vijayapuram"
+            },
+            {
+              "label": "Porbandar",
+              "value": "Porbandar"
+            },
+            {
+              "label": "Okha",
+              "value": "Okha"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "textarea",
+          "name": "pc_remarks_3",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "rows": 1
+        },
+        {
+          "type": "date",
+          "name": "meta_authority_date",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "input",
+          "name": "meta_authority_pdf",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "rss_screen_closure_checks_part_1",
+      "title": "RSS Screen Closure — Checks (Rows 1-40)",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "rss_screen_closure_checks_matrix_1_part_1",
+          "sectionType": "matrixTable",
+          "title": "RSS Screen Closure — Checks (Rows 1-40)",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser No.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Parameters (a.)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Checks (b.)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observations (c.)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarks (d.)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Make",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_1_cell_3_s1_make",
+                  "key": "s1_make",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Make A",
+                      "value": "Make_A"
+                    },
+                    {
+                      "label": "Make B",
+                      "value": "Make_B"
+                    },
+                    {
+                      "label": "Make C",
+                      "value": "Make_C"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_1_cell_4_s1_obs",
+                  "key": "s1_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_1_cell_5_s1_remarks",
+                  "key": "s1_remarks",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Type",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_2_cell_3_rss_s2_type",
+                  "key": "rss_s2_type",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Type A",
+                      "value": "Type_A"
+                    },
+                    {
+                      "label": "Type B",
+                      "value": "Type_B"
+                    },
+                    {
+                      "label": "Type C",
+                      "value": "Type_C"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_2_cell_4_rss_s2_obs",
+                  "key": "rss_s2_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_2_cell_5_rss_s2_remarks",
+                  "key": "rss_s2_remarks",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Year of Manufacture",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_3_cell_3_s3_year_of_manufacture",
+                  "key": "s3_year_of_manufacture",
+                  "type": "date",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_3_cell_4_s3_obs",
+                  "key": "s3_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_3_cell_5_s3_remarks",
+                  "key": "s3_remarks",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "4",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Electrical Checks",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_4_cell_3_static",
+                  "type": "label",
+                  "value": "Inspect electrical system for serviceability",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_4_cell_4_s4_observation",
+                  "key": "s4_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_4_cell_5_s4_remarks",
+                  "key": "s4_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_5",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "5",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Limit Switch",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_5_cell_3_static",
+                  "type": "label",
+                  "value": "Functioning of limit switches",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_5_cell_4_s5_observation",
+                  "key": "s5_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Ops",
+                      "value": "Ops"
+                    },
+                    {
+                      "label": "Non Ops",
+                      "value": "Non_Ops"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_5_cell_5_s5_remarks",
+                  "key": "s5_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_6",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "6",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_6_cell_2_static",
+                  "type": "label",
+                  "value": "Oil Level in Gear Box",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_6_cell_3_static",
+                  "type": "label",
+                  "value": "Check oil level in gear box",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_6_cell_4_s6_observation",
+                  "key": "s6_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "40–100% filled",
+                      "value": "40_100"
+                    },
+                    {
+                      "label": "Less than 40% filled",
+                      "value": "Less_40"
+                    },
+                    {
+                      "label": "Empty",
+                      "value": "Empty"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_6_cell_5_s6_remarks",
+                  "key": "s6_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_7",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_7_cell_1_static",
+                  "type": "serial",
+                  "value": "7",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_7_cell_2_static",
+                  "type": "label",
+                  "value": "Type of Oil used in Gear Box",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_7_cell_3_s7_oil_type",
+                  "key": "s7_oil_type",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select Oil Type --",
+                      "value": ""
+                    },
+                    {
+                      "label": "OC300",
+                      "value": "OC300"
+                    },
+                    {
+                      "label": "SS320",
+                      "value": "SS320"
+                    },
+                    {
+                      "label": "Others / Equivalent Oil",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_7_cell_4_s7_correct",
+                  "key": "s7_correct",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Correct Type? --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_7_cell_5_s7_remarks",
+                  "key": "s7_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_8",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_8_cell_1_static",
+                  "type": "serial",
+                  "value": "8",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_8_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Foundations and Structure",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_8_cell_3_static",
+                  "type": "label",
+                  "value": "Corrosion / Pitting / Unpainted",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_8_cell_4_s8_observation",
+                  "key": "s8_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "No Observation",
+                      "value": "No_Observation"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_8_cell_5_s8_remarks",
+                  "key": "s8_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_9",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_9_cell_1_static",
+                  "type": "serial",
+                  "value": "9",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_9_cell_2_static",
+                  "type": "label",
+                  "value": "Greasing Points",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_9_cell_3_static",
+                  "type": "label",
+                  "value": "Condition of grease nipples – Charged / Painted / Choked",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_9_cell_4_s9_observation",
+                  "key": "s9_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Charged",
+                      "value": "Charged"
+                    },
+                    {
+                      "label": "Painted",
+                      "value": "Painted"
+                    },
+                    {
+                      "label": "Choked",
+                      "value": "Choked"
+                    },
+                    {
+                      "label": "Missing",
+                      "value": "Missing"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_9_cell_5_s9_remarks",
+                  "key": "s9_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_10",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_10_cell_1_static",
+                  "type": "serial",
+                  "value": "10",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_10_cell_2_static",
+                  "type": "label",
+                  "value": "Drive",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_10_cell_3_static",
+                  "type": "label",
+                  "value": "Check for abnormal noise",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_10_cell_4_s10_observation",
+                  "key": "s10_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Noise Observed",
+                      "value": "Noise_Observed"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_10_cell_5_s10_remarks",
+                  "key": "s10_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_11",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_11_cell_1_static",
+                  "type": "serial",
+                  "value": "11. Safety Checks — Visual",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_12",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_12_cell_1_static",
+                  "type": "serial",
+                  "value": "11.1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_12_cell_2_static",
+                  "type": "label",
+                  "value": "In Electrical operation, the RSS will not Open / Close with the Side lock engaged",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_12_cell_3_s11_1_observation",
+                  "key": "s11_1_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_12_cell_4_s11_1_remarks",
+                  "key": "s11_1_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_13",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_13_cell_1_static",
+                  "type": "serial",
+                  "value": "11.2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_13_cell_2_static",
+                  "type": "label",
+                  "value": "If RSS closure is in open condition, motor should not start for opening",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_13_cell_3_s11_2_observation",
+                  "key": "s11_2_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_13_cell_4_s11_2_remarks",
+                  "key": "s11_2_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_14",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_14_cell_1_static",
+                  "type": "serial",
+                  "value": "11.3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_14_cell_2_static",
+                  "type": "label",
+                  "value": "When the Emergency stop is pressed, the operation of the RSS Screen is stopped in Electrical mode",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_14_cell_3_s11_3_observation",
+                  "key": "s11_3_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_14_cell_4_s11_3_remarks",
+                  "key": "s11_3_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_15",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_15_cell_1_static",
+                  "type": "serial",
+                  "value": "11.4",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_15_cell_2_static",
+                  "type": "label",
+                  "value": "During Manual mode of operation, the RSS Screen can be freely operated by disengaging the clutches from motor with the help of handle",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_15_cell_3_s11_4_observation",
+                  "key": "s11_4_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_15_cell_4_s11_4_remarks",
+                  "key": "s11_4_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_16",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_16_cell_1_static",
+                  "type": "serial",
+                  "value": "12. Electric Mode (Opening Procedures)",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_17",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_17_cell_1_static",
+                  "type": "serial",
+                  "value": "12.1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_17_cell_2_static",
+                  "type": "label",
+                  "value": "Checks the Clutching of lever with gear box before the start",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_17_cell_3_s12_1_observation",
+                  "key": "s12_1_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_17_cell_4_s12_1_remarks",
+                  "key": "s12_1_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_18",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_18_cell_1_static",
+                  "type": "serial",
+                  "value": "12.2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_18_cell_2_static",
+                  "type": "label",
+                  "value": "Energize the Electrical Panel",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_18_cell_3_s12_2_observation",
+                  "key": "s12_2_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_18_cell_4_s12_2_remarks",
+                  "key": "s12_2_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_19",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_19_cell_1_static",
+                  "type": "serial",
+                  "value": "12.3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_19_cell_2_static",
+                  "type": "label",
+                  "value": "Disengage the Manual locks from the bottom of the screen",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_19_cell_3_s12_3_observation",
+                  "key": "s12_3_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_19_cell_4_s12_3_remarks",
+                  "key": "s12_3_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_20",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_20_cell_1_static",
+                  "type": "serial",
+                  "value": "12.4",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_20_cell_2_static",
+                  "type": "label",
+                  "value": "Select the Open / Off S1 switch & hold towards Left up and reach its limit positions",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_20_cell_3_s12_4_observation",
+                  "key": "s12_4_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_20_cell_4_s12_4_remarks",
+                  "key": "s12_4_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_21",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_21_cell_1_static",
+                  "type": "serial",
+                  "value": "12.5",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_21_cell_2_static",
+                  "type": "label",
+                  "value": "The limit switch will be active once the screen will lift to its final positions and motor will be cut off",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_21_cell_3_s12_5_observation",
+                  "key": "s12_5_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_21_cell_4_s12_5_remarks",
+                  "key": "s12_5_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_22",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_22_cell_1_static",
+                  "type": "serial",
+                  "value": "12.6",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_22_cell_2_static",
+                  "type": "label",
+                  "value": "Once the Motor cut-off screen will not move further from its final position",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_22_cell_3_s12_6_observation",
+                  "key": "s12_6_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_22_cell_4_s12_6_remarks",
+                  "key": "s12_6_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_23",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_23_cell_1_static",
+                  "type": "serial",
+                  "value": "13. Electric Mode (Closing Procedure)",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_24",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_24_cell_1_static",
+                  "type": "serial",
+                  "value": "13.1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_24_cell_2_static",
+                  "type": "label",
+                  "value": "Checks the clutching of lever with gear box before the start",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_24_cell_3_s13_1_observation",
+                  "key": "s13_1_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_24_cell_4_s13_1_remarks",
+                  "key": "s13_1_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_25",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_25_cell_1_static",
+                  "type": "serial",
+                  "value": "13.2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_25_cell_2_static",
+                  "type": "label",
+                  "value": "Energize the Electrical Panel",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_25_cell_3_s13_2_observation",
+                  "key": "s13_2_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_25_cell_4_s13_2_remarks",
+                  "key": "s13_2_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_26",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_26_cell_1_static",
+                  "type": "serial",
+                  "value": "13.3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_26_cell_2_static",
+                  "type": "label",
+                  "value": "Engage the Manual locks from the bottom of the screen",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_26_cell_3_s13_3_observation",
+                  "key": "s13_3_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_26_cell_4_s13_3_remarks",
+                  "key": "s13_3_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_27",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_27_cell_1_static",
+                  "type": "serial",
+                  "value": "13.4",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_27_cell_2_static",
+                  "type": "label",
+                  "value": "Select the Open / Off S1 switch & hold towards Right from control panel until the screen reached to closing position",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_27_cell_3_s13_4_observation",
+                  "key": "s13_4_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_27_cell_4_s13_4_remarks",
+                  "key": "s13_4_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_28",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_28_cell_1_static",
+                  "type": "serial",
+                  "value": "13.5",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_28_cell_2_static",
+                  "type": "label",
+                  "value": "The limit switch will be active once the screen will lower to its final positions and motor will be cut off",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_28_cell_3_s13_5_observation",
+                  "key": "s13_5_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_28_cell_4_s13_5_remarks",
+                  "key": "s13_5_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_29",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_29_cell_1_static",
+                  "type": "serial",
+                  "value": "13.6",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_29_cell_2_static",
+                  "type": "label",
+                  "value": "Once the Motor Cut-off screen will not move further from its final position",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_29_cell_3_s13_6_observation",
+                  "key": "s13_6_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_29_cell_4_s13_6_remarks",
+                  "key": "s13_6_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_30",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_30_cell_1_static",
+                  "type": "serial",
+                  "value": "13.7",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_30_cell_2_static",
+                  "type": "label",
+                  "value": "Engage the locks at bottom of the screen with manual locking lever",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_30_cell_3_s13_7_observation",
+                  "key": "s13_7_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_30_cell_4_s13_7_remarks",
+                  "key": "s13_7_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_31",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_31_cell_1_static",
+                  "type": "serial",
+                  "value": "14. Manual Mode (Opening Procedure)",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_32",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_32_cell_1_static",
+                  "type": "serial",
+                  "value": "14.1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_32_cell_2_static",
+                  "type": "label",
+                  "value": "Unlock the Latch from the top of the frame from both sides",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_32_cell_3_s14_1_observation",
+                  "key": "s14_1_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_32_cell_4_s14_1_remarks",
+                  "key": "s14_1_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_33",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_33_cell_1_static",
+                  "type": "serial",
+                  "value": "14.2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_33_cell_2_static",
+                  "type": "label",
+                  "value": "Operate the winch using the manual lever and rotate for downward movement of the screen",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_33_cell_3_s14_2_observation",
+                  "key": "s14_2_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_33_cell_4_s14_2_remarks",
+                  "key": "s14_2_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_34",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_34_cell_1_static",
+                  "type": "serial",
+                  "value": "14.3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_34_cell_2_static",
+                  "type": "label",
+                  "value": "Operate the winch until the screen reaches its maximum position towards the shipside",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_34_cell_3_s14_3_observation",
+                  "key": "s14_3_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_34_cell_4_s14_3_remarks",
+                  "key": "s14_3_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_35",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_35_cell_1_static",
+                  "type": "serial",
+                  "value": "15. Manual Mode (Closing Procedure)",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_36",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_36_cell_1_static",
+                  "type": "serial",
+                  "value": "15.1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_36_cell_2_static",
+                  "type": "label",
+                  "value": "Operate the winch using the manual lever and rotate for upward movement of the screen",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_36_cell_3_s15_1_observation",
+                  "key": "s15_1_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_36_cell_4_s15_1_remarks",
+                  "key": "s15_1_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_37",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_37_cell_1_static",
+                  "type": "serial",
+                  "value": "15.2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_37_cell_2_static",
+                  "type": "label",
+                  "value": "Operate the winch until the screen reaches its maximum position",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_37_cell_3_s15_2_observation",
+                  "key": "s15_2_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_37_cell_4_s15_2_remarks",
+                  "key": "s15_2_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_38",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_38_cell_1_static",
+                  "type": "serial",
+                  "value": "15.3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_38_cell_2_static",
+                  "type": "label",
+                  "value": "Lock the latches to secure the screen",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_38_cell_3_s15_3_observation",
+                  "key": "s15_3_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_38_cell_4_s15_3_remarks",
+                  "key": "s15_3_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_39",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_39_cell_1_static",
+                  "type": "serial",
+                  "value": "16. Operating Time (Electric and Manual Mode)",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_40",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_40_cell_1_static",
+                  "type": "serial",
+                  "value": "Ser",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_40_cell_2_static",
+                  "type": "label",
+                  "value": "Parameter",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_40_cell_3_static",
+                  "type": "label",
+                  "value": "Limit (Reference)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_40_cell_4_static",
+                  "type": "label",
+                  "value": "Observations (Select actual time)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_40_cell_5_static",
+                  "type": "label",
+                  "value": "Remarks (Auto-calculated)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "rss_screen_closure_checks_part_2",
+      "title": "RSS Screen Closure — Checks (Rows 41-46)",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "rss_screen_closure_checks_matrix_1_part_2",
+          "sectionType": "matrixTable",
+          "title": "RSS Screen Closure — Checks (Rows 41-46)",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser No.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Parameters (a.)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Checks (b.)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observations (c.)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarks (d.)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_41",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_41_cell_1_static",
+                  "type": "serial",
+                  "value": "16.1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_41_cell_2_static",
+                  "type": "label",
+                  "value": "Open Time (Electric Mode)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_41_cell_3_static",
+                  "type": "label",
+                  "value": "120 Sec",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_41_cell_4_s16_1_observation",
+                  "key": "s16_1_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Less than or equal to 120 Sec",
+                      "value": "lte"
+                    },
+                    {
+                      "label": "Greater than 120 Sec",
+                      "value": "gt"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_41_cell_5_s16_1_remarks",
+                  "key": "s16_1_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_42",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_42_cell_1_static",
+                  "type": "serial",
+                  "value": "16.2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_42_cell_2_static",
+                  "type": "label",
+                  "value": "Closing Time (Electric Mode)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_42_cell_3_static",
+                  "type": "label",
+                  "value": "120 Sec",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_42_cell_4_s16_2_observation",
+                  "key": "s16_2_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Less than or equal to 120 Sec",
+                      "value": "lte"
+                    },
+                    {
+                      "label": "Greater than 120 Sec",
+                      "value": "gt"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_42_cell_5_s16_2_remarks",
+                  "key": "s16_2_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_43",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_43_cell_1_static",
+                  "type": "serial",
+                  "value": "16.3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_43_cell_2_static",
+                  "type": "label",
+                  "value": "Open Time (Manual)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_43_cell_3_static",
+                  "type": "label",
+                  "value": "300 Sec",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_43_cell_4_s16_3_observation",
+                  "key": "s16_3_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Less than or equal to 300 Sec",
+                      "value": "lte"
+                    },
+                    {
+                      "label": "Greater than 300 Sec",
+                      "value": "gt"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_43_cell_5_s16_3_remarks",
+                  "key": "s16_3_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_44",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_44_cell_1_static",
+                  "type": "serial",
+                  "value": "16.4",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_44_cell_2_static",
+                  "type": "label",
+                  "value": "Closing Time (Manual)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_44_cell_3_static",
+                  "type": "label",
+                  "value": "300 Sec",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_44_cell_4_s16_4_observation",
+                  "key": "s16_4_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Less than or equal to 300 Sec",
+                      "value": "lte"
+                    },
+                    {
+                      "label": "Greater than 300 Sec",
+                      "value": "gt"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_44_cell_5_s16_4_remarks",
+                  "key": "s16_4_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_45",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_45_cell_1_static",
+                  "type": "serial",
+                  "value": "17",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_45_cell_2_static",
+                  "type": "label",
+                  "value": "Any Other Observations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_45_cell_3_static",
+                  "type": "label",
+                  "value": "Any additional observations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_45_cell_4_s17_other_obs",
+                  "key": "s17_other_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter any other observations (alphanumeric)...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_45_cell_5_s18_remarks",
+                  "key": "s18_remarks",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "rss_screen_closure_checks_matrix_1_row_46",
+              "cells": [
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_46_cell_1_static",
+                  "type": "serial",
+                  "value": "18",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_46_cell_2_static",
+                  "type": "label",
+                  "value": "Overall Remarks",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_46_cell_3_static",
+                  "type": "label",
+                  "value": "Overall assessment of RSS Screen Closure",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_46_cell_4_s18_overall",
+                  "key": "s18_overall",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with Observation",
+                      "value": "SAT_with_obs"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "rss_screen_closure_checks_matrix_1_row_46_cell_5_s18_remarks",
+                  "key": "s18_remarks",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    }
+  ]
+}

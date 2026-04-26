@@ -1,0 +1,424 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+<style>
+  /* ── Layout ─────────────────────────────────────────── */
+  .fw-table-wrap { overflow-x: auto; }
+
+  .lst-table {
+    table-layout: fixed;
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+  }
+
+  /* ── Cell base ──────────────────────────────────────── */
+  .lst-table th,
+  .lst-table td {
+    border: 1px solid #dee2e6;
+    padding: 7px 8px;
+    vertical-align: top;
+    font-size: 14px;
+    line-height: 1.4;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  /* ── Column widths ──────────────────────────────────── */
+  .col-ser    { width: 6%;  text-align: center; font-weight: 700; }
+  .col-param  { width: 28%; }
+  .col-obs    { width: 20%; }
+  .col-rem    { width: 28%; }
+  .col-action { width: 10%; text-align: center; vertical-align: middle; }
+
+  /* ── Thead ──────────────────────────────────────────── */
+  .lst-table thead th {
+    text-align: center;
+    vertical-align: middle;
+    background: #343a40;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* ── Subhead rows ───────────────────────────────────── */
+  .subhead-row td {
+    background: #eef5ff;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    border-left: none;
+    border-right: none;
+  }
+
+  /* ── Action cell ────────────────────────────────────── */
+  .action-section-cell {
+    border: 1px solid #dee2e6;
+    text-align: center;
+    vertical-align: middle;
+    background: #fff;
+  }
+
+  .action-controls {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* ── Form controls ──────────────────────────────────── */
+  .lst-table input,
+  .lst-table select,
+  .lst-table textarea {
+    width: 100%;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .lst-table textarea {
+    resize: vertical;
+    min-height: 60px;
+  }
+  .lst-table input::placeholder,
+  .lst-table textarea::placeholder { color: #5f6b7a; opacity: 1; }
+
+  /* ── Dialogue box ───────────────────────────────────── */
+  .dialogue-box-wrap { margin-top: 6px; }
+  .dialogue-box-wrap.d-none { display: none !important; }
+
+  /* ── Compartment list ───────────────────────────────── */
+  .comp-row {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .comp-row input { flex: 1; }
+</style>
+{% endblock css %}
+
+
+{% block content %}
+<div class="container-fluid" style="background-color: transparent;">
+  <div class="row">
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{% url 'ITTTM:home' %}">ITTTM</a></li>
+          <li class="breadcrumb-item active" aria-current="page">HITU</li>
+          <li class="breadcrumb-item active" aria-current="page">Float Worthiness – Ship</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="portlet light bordered">
+        <div class="portlet-title">
+          <div class="caption font-green">
+            <span class="caption-subject bold">FLOAT WORTHINESS – IN SHIPS</span>
+          </div>
+        </div>
+
+        <div class="portlet-body form mt-2 mb-4">
+          <form method="post" id="float_worthiness_form">
+            {% csrf_token %}
+
+            <!-- ── Header Fields ──────────────────────────────────── -->
+            <fieldset class="custom-fieldset">
+              <div class="row g-3">
+
+                <div class="col-md- col-12">
+                  <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                    <select class="form-control" name="class_of_ship">
+                      <option value="">--Select--</option>
+                      <option value="Foreign">Foreign Ship (Visiting)</option>
+                    </select>
+                    <label class="form_control_1">Class of Ship</label>
+                  </div>
+                </div>
+
+                <div class="col-md-6 col-12">
+                  <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                    <select class="form-control" name="ship">
+                      <option value="">--Select--</option>
+                      <option value="Foreign">Foreign Ship (Visiting)</option>
+                    </select>
+                    <label class="form_control_1">Ship</label>
+                  </div>
+                </div>
+
+                <div class="col-md-6 col-12">
+                  <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                    <input type="date" class="form-control" name="fw_meta_date">
+                    <label class="form_control_1">Date of Conduct of Trials</label>
+                  </div>
+                </div>
+
+                <div class="col-md-6 col-12">
+                  <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                    <select class="form-control" name="occasion_of_inspection">
+                      <option value="">--Select--</option>
+                      <option>Mumbai</option>
+                      <option>Visakhapatnam</option>
+                      <option>Kochi</option>
+                      <option>Karwar</option>
+                      <option>Sri Vijayapuram</option>
+                      <option>Porbandar</option>
+                      <option>Okha</option>
+                      <option>Other</option>
+                    </select>
+                    <label class="form_control_1">Place of Conduct of Trials</label>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Authority for Conduct of Trials
+                    </label>
+                    <!-- Alphanumeric dialogue -->
+                    <textarea class="form-control wrstg-scroll-textarea" name="pc_remarks_3" rows="1" placeholder=" "></textarea>
+                    <!-- DD/MM/YYYY calendar -->
+                    <input type="date" class="form-control mb-1" id="meta_authority_date" name="meta_authority_date">
+                    <!-- PDF attachment -->
+                    <input type="file" class="form-control" id="meta_authority_pdf" name="meta_authority_pdf" accept="application/pdf">
+                </div>
+
+              </div>
+            </fieldset>
+
+            <!-- ── Main Protocol Table ───────────────────────────── -->
+            <fieldset class="custom-fieldset mt-3">
+              <div class="fw-table-wrap">
+                <table class="custom_tbl lst-table" id="fw_tbl_main">
+                  <thead class="table-dark-head">
+                    <tr>
+                      <th class="col-ser">Ser. No.</th>
+                      <th class="col-param">Compartment / Location / Equipment<br>a.</th>
+                      <th class="col-obs">Observations<br>b.</th>
+                      <th class="col-rem">Remarks<br>c.</th>
+                      {% comment %} <th class="col-action">Action</th> {% endcomment %}
+                    </tr>
+                  </thead>
+                  <tbody id="fw_main_tbody">
+
+                    <!-- ═══ SECTION 1: Visual Inspection of Weather Deck ═══ -->
+                    <tr class="subhead-row" id="sec1_head">
+                      <td colspan="5">Visual Inspection of Weather Deck</td>
+                    </tr>
+
+                    <!-- Section 1 data rows wrapper (action cell rowspans these) -->
+                    <tr class="fw-data-row" data-section="1">
+                      <td class="col-ser">1</td>
+                      <td class="col-param">
+                        Locations
+                        <div class="mt-1">
+                          <select class="form-select form-select-sm" name="fw_1_location">
+                            <option value="">--Select--</option>
+                            <option>Foxle</option>
+                            <option>Catwalk</option>
+                            <option>Helo Deck</option>
+                            <option>Weather Deck</option>
+                            <option>Boat Deck</option>
+                            <option>Bridge Top</option>
+                            <option value="Other">Other locations</option>
+                          </select>
+                        </div>
+                      </td>
+                      <td class="col-obs">
+                        <select class="form-select fw-obs-select" name="fw_1_obs">
+                          <option value="">--Select--</option>
+                          <option>Nil</option>
+                          <option>Observation</option>
+                        </select>
+                      </td>
+                      <td class="col-rem">
+                        <div class="dialogue-box-wrap d-none fw-dialog-wrap">
+                          <textarea class="form-control" name="fw_1_dialog" placeholder="Enter observation details"></textarea>
+                        </div>
+                      </td>
+                      {% comment %} <!-- ACTION cell: rowspanned dynamically by JS for section 1 -->
+                      <td>
+                      </td> {% endcomment %}
+                    </tr>
+
+                    <!-- ═══ SECTION 2: Internal Underwater Hull ═══ -->
+                    <tr class="subhead-row" id="sec2_head">
+                      <td colspan="5">Internal Underwater Hull, Tanks and Compartment</td>
+                    </tr>
+
+                    <tr class="fw-data-row" data-section="2">
+                      <td class="col-ser">2</td>
+                      <td class="col-param">
+                        Compartment Name
+                      </td>
+                      <td class="col-obs">
+                        <select class="form-select fw-obs-select" name="fw_2_obs[]">
+                          <option value="">--Select--</option>
+                          <option>Nil</option>
+                          <option>Observation</option>
+                        </select>
+                      </td>
+                      <td class="col-rem">
+                        <div class="dialogue-box-wrap d-none fw-dialog-wrap">
+                          <textarea class="form-control" name="fw_2_dialog[]" placeholder="Enter observation details"></textarea>
+                        </div>
+                      </td>
+                      {% comment %} <!-- ACTION cell: rowspanned dynamically by JS for section 2 -->
+                      <td class="col-action action-section-cell" id="fw_sec2_action" rowspan="1">
+                        <div class="action-controls">
+                          <button type="button" class="btn-round btn-add"    onclick="addFwRow(2)">+</button>
+                          <button type="button" class="btn-round btn-remove" onclick="removeFwRow(2)">−</button>
+                        </div>
+                      </td>
+                    </tr> {% endcomment %}
+
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+            <div class="d-flex justify-content-center mt-4">
+              <button type="submit" class="btn btn-primary px-5">Submit</button>
+            </div>
+
+          </form>
+        </div><!-- /portlet-body -->
+      </div><!-- /portlet -->
+    </div>
+  </div>
+</div>
+{% endblock content %}
+
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ── Init WRSTGQuarterly ─────────────────────────────── */
+  WRSTGQuarterly.init({
+    extraTableIds: [],
+    visibilityBindings: [],
+    submitConfirmation: { formId: 'float_worthiness_form' }
+  });
+
+  /* ── Delegated obs → dialog toggle ──────────────────── */
+  document.getElementById('fw_main_tbody').addEventListener('change', function (e) {
+    if (!e.target.classList.contains('fw-obs-select')) return;
+    var row  = e.target.closest('tr.fw-data-row');
+    var wrap = row && row.querySelector('.fw-dialog-wrap');
+    if (wrap) wrap.classList.toggle('d-none', e.target.value !== 'Observation');
+  });
+
+  /* ══════════════════════════════════════════════════════
+     Section-aware row management
+     Each section has:
+       - a subhead <tr id="sec{N}_head">
+       - data rows  <tr class="fw-data-row" data-section="{N}">
+       - an action  <td id="fw_sec{N}_action">  (on the FIRST data row)
+     The action cell's rowspan = number of data rows in that section.
+  ══════════════════════════════════════════════════════ */
+
+  function getSectionRows(sectionId) {
+    return Array.from(
+      document.querySelectorAll('#fw_main_tbody tr.fw-data-row[data-section="' + sectionId + '"]')
+    );
+  }
+
+  function updateActionRowspan(sectionId) {
+    var rows       = getSectionRows(sectionId);
+    var actionCell = document.getElementById('fw_sec' + sectionId + '_action');
+    if (actionCell) actionCell.setAttribute('rowspan', Math.max(rows.length, 1));
+  }
+
+  function renumberSection(sectionId, globalOffset) {
+    getSectionRows(sectionId).forEach(function (row, i) {
+      var ser = row.querySelector('.col-ser');
+      if (ser) ser.textContent = globalOffset + i + 1;
+    });
+  }
+
+  function renumberAll() {
+    /* Renumber across all sections in DOM order */
+    var allRows = Array.from(
+      document.querySelectorAll('#fw_main_tbody tr.fw-data-row')
+    );
+    allRows.forEach(function (row, i) {
+      var ser = row.querySelector('.col-ser');
+      if (ser) ser.textContent = i + 1;
+    });
+  }
+
+  /* ── Build a new data row HTML for a given section ── */
+  function buildDataRow(sectionId, serNo) {
+    var tr = document.createElement('tr');
+    tr.className = 'fw-data-row';
+    tr.setAttribute('data-section', sectionId);
+    tr.innerHTML =
+      '<td class="col-ser">' + serNo + '</td>' +
+      '<td class="col-param">' +
+        '<input type="text" class="form-control" name="fw_compartment[]" placeholder="Compartment / Location / Equipment">' +
+      '</td>' +
+      '<td class="col-obs">' +
+        '<select class="form-select fw-obs-select" name="fw_obs[]">' +
+          '<option value="">--Select--</option>' +
+          '<option>Nil</option>' +
+          '<option>Observation</option>' +
+        '</select>' +
+      '</td>' +
+      '<td class="col-rem">' +
+        '<div class="dialogue-box-wrap d-none fw-dialog-wrap">' +
+          '<textarea class="form-control" name="fw_dialog[]" placeholder="Enter observation details"></textarea>' +
+        '</div>' +
+      '</td>';
+      /* NOTE: no action cell — it lives only on the first row as a rowspan */
+    return tr;
+  }
+
+  /* ── Add row to a section ────────────────────────────── */
+  window.addFwRow = function (sectionId) {
+    var tbody    = document.getElementById('fw_main_tbody');
+    var secRows  = getSectionRows(sectionId);
+    var lastRow  = secRows[secRows.length - 1];
+
+    /* Find the subhead of the NEXT section (to insert before it) or append */
+    var nextSecHead = null;
+    var allRows = Array.from(tbody.children);
+    var lastRowIdx = allRows.indexOf(lastRow);
+    for (var i = lastRowIdx + 1; i < allRows.length; i++) {
+      if (allRows[i].classList.contains('subhead-row')) { nextSecHead = allRows[i]; break; }
+    }
+
+    var newRow = buildDataRow(sectionId, secRows.length + 1);
+    if (nextSecHead) {
+      tbody.insertBefore(newRow, nextSecHead);
+    } else {
+      tbody.appendChild(newRow);
+    }
+
+    updateActionRowspan(sectionId);
+    renumberAll();
+  };
+
+  /* ── Remove last row from a section (min 1) ─────────── */
+  window.removeFwRow = function (sectionId) {
+    var secRows = getSectionRows(sectionId);
+    if (secRows.length <= 1) return;                   /* keep at least one */
+    var lastRow = secRows[secRows.length - 1];
+    lastRow.parentNode.removeChild(lastRow);
+    updateActionRowspan(sectionId);
+    renumberAll();
+  };
+
+  /* ── Init rowspans on load ───────────────────────────── */
+  updateActionRowspan(1);
+  updateActionRowspan(2);
+
+});
+</script>
+{% endblock js %}

@@ -1,0 +1,1322 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+{% endblock css %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{% url 'ITTTM:home' %}">ITTTM</a></li>
+          <li class="breadcrumb-item active" aria-current="page">ICCP Checks</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="portlet light bordered">
+        <div class="portlet-title">
+          <div class="caption font-green">
+            <span class="caption-subject bold">CHECKS OF ICCP SYSTEM</span>
+          </div>
+        </div>
+
+        <div class="portlet-body form mt-2 mb-4">
+          <form method="post" id="iccp_form">
+            {% csrf_token %}
+            <div class="form-body">
+
+              <!-- ══════════════════════════════════════════
+                   HEADER — Ship / Inspection Info
+              ══════════════════════════════════════════ -->
+              <fieldset class="custom-fieldset">
+                <legend class="legend-custom text-uppercase">Inspection Details</legend>
+                <div class="row g-3">
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="class_of_ship">
+                        <option value="">-- Select --</option>
+                        <option value="P15A">P15A</option>
+                        <option value="P17">P17</option>
+                        <option value="P17A">P17A</option>
+                        <option value="P28">P28</option>
+                        <option value="P75">P75</option>
+                      </select>
+                      <label class="form_control_1">Class of Ship</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="ship">
+                        <option value="">-- Select --</option>
+                        <option value="INS_A">INS Alpha</option>
+                        <option value="INS_B">INS Bravo</option>
+                        <option value="INS_C">INS Charlie</option>
+                        <option value="INS_D">INS Delta</option>
+                      </select>
+                      <label class="form_control_1">Ship</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="make">
+                        <option value="">-- Select --</option>
+                        <option value="Make_A">Make A</option>
+                        <option value="Make_B">Make B</option>
+                        <option value="Make_C">Make C</option>
+                      </select>
+                      <label class="form_control_1">Make</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <input type="date" class="form-control" name="date_of_inspection">
+                      <label class="form_control_1">Date of Inspection</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="occasion_of_inspection">
+                        <option value="">-- Select --</option>
+                        <option value="OHMI">OHMI</option>
+                        <option value="Surprise_Checks">Surprise Checks</option>
+                        <option value="Refit">Refit</option>
+                        <option value="Other">Any Other Occasion</option>
+                      </select>
+                      <label class="form_control_1">Occasion of Inspection</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <input type="text" class="form-control" name="occasion_other_details" placeholder=" ">
+                      <label class="form_control_1">Other Occasion Details (if any)</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="type_of_refit">
+                        <option value="">-- Select --</option>
+                        <option value="Ops_Docking">Ops-Docking</option>
+                        <option value="GRDD">GRDD</option>
+                        <option value="E-AMP">E-AMP</option>
+                        <option value="SR">SR</option>
+                        <option value="NR">NR</option>
+                        <option value="MR">MR</option>
+                        <option value="ERDD">ERDD</option>
+                        <option value="Others">Others</option>
+                      </select>
+                      <label class="form_control_1">Type of Refit <span class="help-block">(Last Refit details for OHMI/Surprise checks)</span></label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <input type="date" class="form-control" name="docking_date">
+                      <label class="form_control_1">Docking Date <span class="help-block">(Last Docking Date for OHMI/Surprise checks)</span></label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="berthed_at">
+                        <option value="">-- Select --</option>
+                        <option value="Jetty_1">Jetty 1 — Mumbai</option>
+                        <option value="Jetty_2">Jetty 2 — Visakhapatnam</option>
+                        <option value="Jetty_3">Jetty 3 — Karwar</option>
+                        <option value="Jetty_4">Jetty 4 — Kochi</option>
+                      </select>
+                      <label class="form_control_1">Berthed At</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="ship_alongside">
+                        <option value="">-- Select --</option>
+                        <option value="INS_A">INS Alpha</option>
+                        <option value="INS_B">INS Bravo</option>
+                        <option value="INS_C">INS Charlie</option>
+                        <option value="None">None</option>
+                      </select>
+                      <label class="form_control_1">Ship Alongside</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="type_of_anodes">
+                        <option value="">-- Select --</option>
+                        <option value="Type_A">Type A</option>
+                        <option value="Type_B">Type B</option>
+                        <option value="Type_C">Type C</option>
+                      </select>
+                      <label class="form_control_1">Type of Anodes</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="no_of_anodes">
+                        <option value="">-- Select --</option>
+                        <option value="2">2</option>
+                        <option value="4">4</option>
+                        <option value="6">6</option>
+                        <option value="8">8</option>
+                      </select>
+                      <label class="form_control_1">No. of Anodes</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="type_of_res">
+                        <option value="">-- Select --</option>
+                        <option value="Zinc_RE">Zinc RE</option>
+                        <option value="AgAgCl_RE">Ag-AgCl RE</option>
+                        <option value="Other_RE">Other RE</option>
+                      </select>
+                      <label class="form_control_1">Type of REs</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="no_of_res">
+                        <option value="">-- Select --</option>
+                        <option value="2">2</option>
+                        <option value="4">4</option>
+                        <option value="6">6</option>
+                        <option value="8">8</option>
+                      </select>
+                      <label class="form_control_1">No. of REs</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="portable_re">
+                        <option value="">-- Select --</option>
+                        <option value="Zinc_RE">Zinc RE</option>
+                        <option value="AgAgCl_RE">Ag-AgCl RE</option>
+                      </select>
+                      <label class="form_control_1">Portable RE</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <input type="date" class="form-control" name="date_last_diving_checks">
+                      <label class="form_control_1">Date of Last Diving Checks</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <input type="date" class="form-control" name="date_last_cleaning">
+                      <label class="form_control_1">Date of Last Cleaning of ICCP Anodes and REs</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <input type="date" class="form-control" name="calibration_portable_re">
+                      <label class="form_control_1">Calibration Details of Portable RE</label>
+                    </div>
+                  </div>
+
+                </div>
+              </fieldset>
+
+              <!-- ══════════════════════════════════════════
+                   TABLE 1: PRESET POTENTIAL VALUE (mV)
+                   RE (#) / Anode (*) — Locations & Fr Stn
+              ══════════════════════════════════════════ -->
+              <fieldset class="custom-fieldset">
+                <legend class="legend-custom text-uppercase">Preset Potential Value (mV)</legend>
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                      <!-- ── RE (#) section header ── -->
+                      <tr class="custom-header-row">
+                        <th>RE (#)</th>
+                        <th class="text-center">RE1</th>
+                        <th class="text-center">RE2</th>
+                        <th class="text-center">RE3</th>
+                        <th class="text-center">RE4</th>
+                        <th class="text-center">RE5</th>
+                        <th class="text-center">RE6</th>
+                        <th class="text-center">RE7</th>
+                        <th class="text-center">RE8</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- RE Locations row -->
+                      <tr>
+                        <td class="fixed-label-cell">Locations</td>
+                        <td>
+                          <select class="form-control" name="re_loc_1">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="re_loc_2">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="re_loc_3">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="re_loc_4">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="re_loc_5">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="re_loc_6">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="re_loc_7">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="re_loc_8">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                      </tr>
+                      <!-- RE Fr Stn row -->
+                      <tr>
+                        <td class="fixed-label-cell">Fr Stn</td>
+                        <td><input type="text" class="form-control" name="re_frstn_1" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="re_frstn_2" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="re_frstn_3" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="re_frstn_4" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="re_frstn_5" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="re_frstn_6" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="re_frstn_7" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="re_frstn_8" placeholder="AN"></td>
+                      </tr>
+
+                      <!-- ── Anode (*) section header row ── -->
+                      <tr class="section-header-row">
+                        <td colspan="9" class="section-header-row"><b>Anode (*)</b></td>
+                      </tr>
+                      <tr class="custom-header-row">
+                        <th>Anode (*)</th>
+                        <th class="text-center">A1</th>
+                        <th class="text-center">A2</th>
+                        <th class="text-center">A3</th>
+                        <th class="text-center">A4</th>
+                        <th class="text-center">A5</th>
+                        <th class="text-center">A6</th>
+                        <th class="text-center">A7</th>
+                        <th class="text-center">A8</th>
+                      </tr>
+                      <!-- Anode Locations row -->
+                      <tr>
+                        <td class="fixed-label-cell">Locations</td>
+                        <td>
+                          <select class="form-control" name="an_loc_1">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="an_loc_2">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="an_loc_3">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="an_loc_4">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="an_loc_5">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="an_loc_6">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="an_loc_7">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="an_loc_8">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                      </tr>
+                      <!-- Anode Fr Stn row -->
+                      <tr>
+                        <td class="fixed-label-cell">Fr Stn</td>
+                        <td><input type="text" class="form-control" name="an_frstn_1" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="an_frstn_2" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="an_frstn_3" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="an_frstn_4" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="an_frstn_5" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="an_frstn_6" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="an_frstn_7" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="an_frstn_8" placeholder="AN"></td>
+                      </tr>
+
+                      <!-- ── RE (#) Preset potential row ── -->
+                      <tr class="section-header-row">
+                        <td colspan="9" class="section-header-row"><b>RE (#) — Preset Potential Value (mV)</b></td>
+                      </tr>
+                      <tr class="custom-header-row">
+                        <th>RE (#)</th>
+                        <th class="text-center">RE1</th>
+                        <th class="text-center">RE2</th>
+                        <th class="text-center">RE3</th>
+                        <th class="text-center">RE4</th>
+                        <th class="text-center">RE5</th>
+                        <th class="text-center">RE6</th>
+                        <th class="text-center">RE7</th>
+                        <th class="text-center">RE8</th>
+                      </tr>
+                      <tr>
+                        <td class="fixed-label-cell">Locations</td>
+                        <td>
+                          <select class="form-control" name="pre_re_loc_1">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="pre_re_loc_2">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="pre_re_loc_3">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="pre_re_loc_4">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="pre_re_loc_5">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="pre_re_loc_6">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="pre_re_loc_7">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="pre_re_loc_8">
+                            <option value="">--</option>
+                            <option value="P">Port</option>
+                            <option value="S">Stbd</option>
+                            <option value="C">Centre</option>
+                          </select>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="fixed-label-cell">Fr Stn</td>
+                        <td><input type="text" class="form-control" name="pre_re_frstn_1" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="pre_re_frstn_2" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="pre_re_frstn_3" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="pre_re_frstn_4" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="pre_re_frstn_5" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="pre_re_frstn_6" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="pre_re_frstn_7" placeholder="AN"></td>
+                        <td><input type="text" class="form-control" name="pre_re_frstn_8" placeholder="AN"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </fieldset>
+
+              <!-- ══════════════════════════════════════════
+                   TABLE 2 — ALL CHECKS No.1 through No.11
+              ══════════════════════════════════════════ -->
+              <fieldset class="custom-fieldset">
+                <legend class="legend-custom text-uppercase">ICCP System Checks</legend>
+
+                <!-- ─────────────────────────────────────
+                     CHECK No.1
+                ───────────────────────────────────── -->
+                <div class="section-header">
+                  <span class="fw-bold text-uppercase">Check No. 1</span>
+                </div>
+                <p class="fixed-label-cell mb-2">ACU(s) in OFF position. Measure Hull potential with Portable RE.</p>
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th>Frame Stn</th>
+                        <th class="text-center">Port (mV)</th>
+                        <th class="text-center">Stbd (mV)</th>
+                        <th>Remarks</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for i in "12345678" %}
+                      <tr>
+                        <td class="fixed-label-cell">Pre-fed data (from above)</td>
+                        <td><input type="number" step="0.01" class="form-control" name="c1_port_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c1_stbd_{{ forloop.counter }}"></td>
+                        <td>
+                          <select class="form-control" name="c1_remarks_{{ forloop.counter }}">
+                            <option value="">-- Select --</option>
+                            <option value="Over protected">Over protected</option>
+                            <option value="Fully protected">Fully protected</option>
+                            <option value="Not protected">Not protected</option>
+                          </select>
+                        </td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- ─────────────────────────────────────
+                     CHECK No.2
+                ───────────────────────────────────── -->
+                <div class="section-header mt-3">
+                  <span class="fw-bold text-uppercase">Check No. 2</span>
+                </div>
+                <p class="fixed-label-cell mb-2">1. ACU(s) switched OFF.<br>2. Measure Hull potential on the terminals of REs on panel (mV)</p>
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th>RE</th>
+                        <th class="text-center">Measured Value (mV)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for re in "12345678" %}
+                      <tr>
+                        <td class="fixed-label-cell">RE{{ forloop.counter }} : Pre-fed data (from above)</td>
+                        <td><input type="number" step="0.01" class="form-control" name="c2_re_{{ forloop.counter }}"></td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- ─────────────────────────────────────
+                     CHECK No.3
+                ───────────────────────────────────── -->
+                <div class="section-header mt-3">
+                  <span class="fw-bold text-uppercase">Check No. 3</span>
+                </div>
+                <p class="fixed-label-cell mb-2">ACU(s) On in Auto mode. Measure Hull potential with Portable RE.</p>
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th>Frame Stn</th>
+                        <th class="text-center">Port (mV)</th>
+                        <th class="text-center">Stbd (mV)</th>
+                        <th>Remarks</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for i in "12345678" %}
+                      <tr>
+                        <td class="fixed-label-cell">Pre-fed data (from above)</td>
+                        <td><input type="number" step="0.01" class="form-control" name="c3_port_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c3_stbd_{{ forloop.counter }}"></td>
+                        <td>
+                          <select class="form-control" name="c3_remarks_{{ forloop.counter }}">
+                            <option value="">-- Select --</option>
+                            <option value="Over protected">Over protected</option>
+                            <option value="Fully protected">Fully protected</option>
+                            <option value="Not protected">Not protected</option>
+                          </select>
+                        </td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- ─────────────────────────────────────
+                     CHECK No.4
+                ───────────────────────────────────── -->
+                <div class="section-header mt-3">
+                  <span class="fw-bold text-uppercase">Check No. 4</span>
+                </div>
+                <p class="fixed-label-cell mb-2">Measure hull potential, Anode current and Anode voltage in Auto mode</p>
+
+                <!-- 4a: Terminal Reading -->
+                <p class="fw-bold mb-1">Terminal Reading</p>
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th colspan="4" class="text-center">Hull Potential (mV)</th>
+                        <th colspan="4" class="text-center">Anode Voltage (V)</th>
+                        <th colspan="4" class="text-center">Anode Current (Amps)</th>
+                      </tr>
+                      <tr class="custom-header-row">
+                        <th class="text-center">RE1</th><th class="text-center">RE2</th><th class="text-center">RE3</th><th class="text-center">RE4</th>
+                        <th class="text-center">A1</th><th class="text-center">A2</th><th class="text-center">A3</th><th class="text-center">A4</th>
+                        <th class="text-center">A1</th><th class="text-center">A2</th><th class="text-center">A3</th><th class="text-center">A4</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_hp_re1"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_hp_re2"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_hp_re3"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_hp_re4"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_av_a1"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_av_a2"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_av_a3"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_av_a4"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_ac_a1"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_ac_a2"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_ac_a3"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_ac_a4"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th colspan="4" class="text-center">Hull Potential (mV)</th>
+                        <th colspan="4" class="text-center">Anode Voltage (V)</th>
+                        <th colspan="4" class="text-center">Anode Current (Amps)</th>
+                      </tr>
+                      <tr class="custom-header-row">
+                        <th class="text-center">RE5</th><th class="text-center">RE6</th><th class="text-center">RE7</th><th class="text-center">RE8</th>
+                        <th class="text-center">A5</th><th class="text-center">A6</th><th class="text-center">A7</th><th class="text-center">A8</th>
+                        <th class="text-center">A5</th><th class="text-center">A6</th><th class="text-center">A7</th><th class="text-center">A8</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_hp_re5"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_hp_re6"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_hp_re7"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_hp_re8"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_av_a5"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_av_a6"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_av_a7"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_av_a8"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_ac_a5"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_ac_a6"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_ac_a7"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4t_ac_a8"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- 4b: Display Reading -->
+                <p class="fw-bold mb-1 mt-3">Display Reading</p>
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th colspan="4" class="text-center">Hull Potential (mV)</th>
+                        <th colspan="4" class="text-center">Anode Voltage (V)</th>
+                        <th colspan="4" class="text-center">Anode Current (Amps)</th>
+                      </tr>
+                      <tr class="custom-header-row">
+                        <th class="text-center">RE1</th><th class="text-center">RE2</th><th class="text-center">RE3</th><th class="text-center">RE4</th>
+                        <th class="text-center">A1</th><th class="text-center">A2</th><th class="text-center">A3</th><th class="text-center">A4</th>
+                        <th class="text-center">A1</th><th class="text-center">A2</th><th class="text-center">A3</th><th class="text-center">A4</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_hp_re1"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_hp_re2"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_hp_re3"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_hp_re4"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_av_a1"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_av_a2"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_av_a3"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_av_a4"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_ac_a1"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_ac_a2"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_ac_a3"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_ac_a4"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th colspan="4" class="text-center">Hull Potential (mV)</th>
+                        <th colspan="4" class="text-center">Anode Voltage (V)</th>
+                        <th colspan="4" class="text-center">Anode Current (Amps)</th>
+                      </tr>
+                      <tr class="custom-header-row">
+                        <th class="text-center">RE5</th><th class="text-center">RE6</th><th class="text-center">RE7</th><th class="text-center">RE8</th>
+                        <th class="text-center">A5</th><th class="text-center">A6</th><th class="text-center">A7</th><th class="text-center">A8</th>
+                        <th class="text-center">A5</th><th class="text-center">A6</th><th class="text-center">A7</th><th class="text-center">A8</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_hp_re5"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_hp_re6"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_hp_re7"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_hp_re8"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_av_a5"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_av_a6"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_av_a7"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_av_a8"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_ac_a5"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_ac_a6"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_ac_a7"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c4d_ac_a8"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- ─────────────────────────────────────
+                     CHECK No.5
+                ───────────────────────────────────── -->
+                <div class="section-header mt-3">
+                  <span class="fw-bold text-uppercase">Check No. 5</span>
+                </div>
+                <p class="fixed-label-cell mb-2">1. ACU(s) switched to manual mode. Currents set to Zero. ACU switched ON.<br>2. Measure and record Hull Potential as indicated by ICCP REs (mV)</p>
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th>RE</th>
+                        <th class="text-center">Measured Value (mV)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for re in "12345678" %}
+                      <tr>
+                        <td class="fixed-label-cell">RE{{ forloop.counter }} : Pre-fed data (from above)</td>
+                        <td><input type="number" step="0.01" class="form-control" name="c5_re_{{ forloop.counter }}"></td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- ─────────────────────────────────────
+                     CHECK No.6
+                ───────────────────────────────────── -->
+                <div class="section-header mt-3">
+                  <span class="fw-bold text-uppercase">Check No. 6</span>
+                </div>
+                <p class="fixed-label-cell mb-2">1. ACU(s) switched OFF.<br>2. Measure open circuit Voltage of Anodes with Hull (V)</p>
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th class="text-center">A1</th>
+                        <th class="text-center">A2</th>
+                        <th class="text-center">A3</th>
+                        <th class="text-center">A4</th>
+                        <th class="text-center">A5</th>
+                        <th class="text-center">A6</th>
+                        <th class="text-center">A7</th>
+                        <th class="text-center">A8</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><input type="number" step="0.01" class="form-control" name="c6_a1" placeholder="V"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c6_a2" placeholder="V"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c6_a3" placeholder="V"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c6_a4" placeholder="V"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c6_a5" placeholder="V"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c6_a6" placeholder="V"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c6_a7" placeholder="V"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c6_a8" placeholder="V"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- ─────────────────────────────────────
+                     CHECK No.7
+                ───────────────────────────────────── -->
+                <div class="section-header mt-3">
+                  <span class="fw-bold text-uppercase">Check No. 7 — ACU No.: 1</span>
+                </div>
+                <p class="fixed-label-cell mb-2">
+                  To check ICCP system functionality and to record amount of current required to be impressed to maintain the hull potential in the protected zone.<br>
+                  1. ACU-1 switched ON in manual mode. Other ACU(s) switched OFF.<br>
+                  2. Current to be impressed in increments of 01 or 02 Amps.<br>
+                  3. Check response to increase of impressed current by means of ICCP REs associated with ACU-1. Cross check with Portable REs.<br>
+                  4. Increase currents till hull potential starts to decrease (over-protected zone) OR till 220–250 mV (under-protected zone).
+                </p>
+
+                <!-- Check 7 — A1–A4 / RE1–RE4 sub-table -->
+                <p class="fw-bold mb-1">Manually impressed Currents and corresponding Anode Voltage &amp; Hull potential — A1 to A4 / RE1 to RE4</p>
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th rowspan="2" class="text-center">Voltage Impressed</th>
+                        <th colspan="2" class="text-center">A1</th>
+                        <th colspan="2" class="text-center">A2</th>
+                        <th colspan="2" class="text-center">A3</th>
+                        <th colspan="2" class="text-center">A4</th>
+                        <th class="text-center">RE1 (mV)</th>
+                        <th class="text-center">RE2 (mV)</th>
+                        <th class="text-center">RE3 (mV)</th>
+                        <th class="text-center">RE4 (mV)</th>
+                      </tr>
+                      <tr class="custom-header-row">
+                        <th class="text-center">Amp</th><th class="text-center">V</th>
+                        <th class="text-center">Amp</th><th class="text-center">V</th>
+                        <th class="text-center">Amp</th><th class="text-center">V</th>
+                        <th class="text-center">Amp</th><th class="text-center">V</th>
+                        <th class="text-center">mV</th>
+                        <th class="text-center">mV</th>
+                        <th class="text-center">mV</th>
+                        <th class="text-center">mV</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for row in "1234" %}
+                      <tr>
+                        <td><input type="number" step="0.01" class="form-control" name="c7a_vi_{{ forloop.counter }}" placeholder="ANSC"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7a_a1_amp_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7a_a1_v_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7a_a2_amp_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7a_a2_v_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7a_a3_amp_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7a_a3_v_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7a_a4_amp_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7a_a4_v_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7a_re1_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7a_re2_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7a_re3_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7a_re4_{{ forloop.counter }}"></td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Check 7 — A5–A8 / RE5–RE8 sub-table -->
+                <p class="fw-bold mb-1 mt-2">A5 to A8 / RE5 to RE8</p>
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th rowspan="2" class="text-center">Voltage Impressed</th>
+                        <th colspan="2" class="text-center">A5</th>
+                        <th colspan="2" class="text-center">A6</th>
+                        <th colspan="2" class="text-center">A7</th>
+                        <th colspan="2" class="text-center">A8</th>
+                        <th class="text-center">RE5 (mV)</th>
+                        <th class="text-center">RE6 (mV)</th>
+                        <th class="text-center">RE7 (mV)</th>
+                        <th class="text-center">RE8 (mV)</th>
+                      </tr>
+                      <tr class="custom-header-row">
+                        <th class="text-center">Amp</th><th class="text-center">V</th>
+                        <th class="text-center">Amp</th><th class="text-center">V</th>
+                        <th class="text-center">Amp</th><th class="text-center">V</th>
+                        <th class="text-center">Amp</th><th class="text-center">V</th>
+                        <th class="text-center">mV</th>
+                        <th class="text-center">mV</th>
+                        <th class="text-center">mV</th>
+                        <th class="text-center">mV</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for row in "1234" %}
+                      <tr>
+                        <td><input type="number" step="0.01" class="form-control" name="c7b_vi_{{ forloop.counter }}" placeholder="ANSC"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7b_a5_amp_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7b_a5_v_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7b_a6_amp_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7b_a6_v_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7b_a7_amp_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7b_a7_v_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7b_a8_amp_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7b_a8_v_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7b_re5_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7b_re6_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7b_re7_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c7b_re8_{{ forloop.counter }}"></td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- ─────────────────────────────────────
+                     CHECK No.8
+                ───────────────────────────────────── -->
+                <div class="section-header mt-3">
+                  <span class="fw-bold text-uppercase">Check No. 8 — ACU No.: 1</span>
+                </div>
+                <p class="fixed-label-cell mb-2">
+                  To check ICCP system functionality in 'auto' mode and to record amount of current impressed to maintain the hull potential iaw the set potential.<br>
+                  1. ACU1 switched ON in 'auto' mode. 2. Other ACUs to be switched OFF.<br>
+                  3. If hull potential with ACUs-OFF is in protected/over protected zone and lower than the preset potential, start the check with ACU at preset potential. Reduce hull potential in small increments till system starts to impress current.<br>
+                  4. If hull potential with ACUs-OFF is in under protected zone, start with preset potential set to 270mV (zinc RE) or -780mV (Ag-AgCl RE).<br>
+                  5. Reduce hull potential in small increments till one step lower than preset potential.
+                </p>
+
+                <!-- Check 8 — A1–A4 / RE1–RE4 -->
+                <p class="fw-bold mb-1">ICCP system response to modification of Preset potential — A1 to A4 / RE1 to RE4</p>
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th rowspan="2" class="text-center">Preset Potential (±mV)</th>
+                        <th colspan="2" class="text-center">A1</th>
+                        <th colspan="2" class="text-center">A2</th>
+                        <th colspan="2" class="text-center">A3</th>
+                        <th colspan="2" class="text-center">A4</th>
+                        <th class="text-center">RE1 (mV)</th>
+                        <th class="text-center">RE2 (mV)</th>
+                        <th class="text-center">RE3 (mV)</th>
+                        <th class="text-center">RE4 (mV)</th>
+                      </tr>
+                      <tr class="custom-header-row">
+                        <th class="text-center">Amp</th><th class="text-center">V</th>
+                        <th class="text-center">Amp</th><th class="text-center">V</th>
+                        <th class="text-center">Amp</th><th class="text-center">V</th>
+                        <th class="text-center">Amp</th><th class="text-center">V</th>
+                        <th class="text-center">mV</th>
+                        <th class="text-center">mV</th>
+                        <th class="text-center">mV</th>
+                        <th class="text-center">mV</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for row in "1234" %}
+                      <tr>
+                        <td><input type="number" step="0.01" class="form-control" name="c8a_pp_{{ forloop.counter }}" placeholder="ANSC"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8a_a1_amp_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8a_a1_v_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8a_a2_amp_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8a_a2_v_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8a_a3_amp_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8a_a3_v_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8a_a4_amp_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8a_a4_v_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8a_re1_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8a_re2_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8a_re3_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8a_re4_{{ forloop.counter }}"></td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Check 8 — A5–A8 / RE5–RE8 -->
+                <p class="fw-bold mb-1 mt-2">A5 to A8 / RE5 to RE8</p>
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th rowspan="2" class="text-center">Preset Potential (±mV)</th>
+                        <th colspan="2" class="text-center">A5</th>
+                        <th colspan="2" class="text-center">A6</th>
+                        <th colspan="2" class="text-center">A7</th>
+                        <th colspan="2" class="text-center">A8</th>
+                        <th class="text-center">RE5 (mV)</th>
+                        <th class="text-center">RE6 (mV)</th>
+                        <th class="text-center">RE7 (mV)</th>
+                        <th class="text-center">RE8 (mV)</th>
+                      </tr>
+                      <tr class="custom-header-row">
+                        <th class="text-center">Amp</th><th class="text-center">V</th>
+                        <th class="text-center">Amp</th><th class="text-center">V</th>
+                        <th class="text-center">Amp</th><th class="text-center">V</th>
+                        <th class="text-center">Amp</th><th class="text-center">V</th>
+                        <th class="text-center">mV</th>
+                        <th class="text-center">mV</th>
+                        <th class="text-center">mV</th>
+                        <th class="text-center">mV</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for row in "1234" %}
+                      <tr>
+                        <td><input type="number" step="0.01" class="form-control" name="c8b_pp_{{ forloop.counter }}" placeholder="ANSC"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8b_a5_amp_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8b_a5_v_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8b_a6_amp_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8b_a6_v_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8b_a7_amp_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8b_a7_v_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8b_a8_amp_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8b_a8_v_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8b_re5_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8b_re6_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8b_re7_{{ forloop.counter }}"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c8b_re8_{{ forloop.counter }}"></td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- ─────────────────────────────────────
+                     CHECK No.9
+                ───────────────────────────────────── -->
+                <div class="section-header mt-3">
+                  <span class="fw-bold text-uppercase">Check No. 9</span>
+                </div>
+                <p class="fixed-label-cell mb-2">Check continuity of fuses (SAT/UNSAT)</p>
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th class="text-center">A1</th>
+                        <th class="text-center">A2</th>
+                        <th class="text-center">A3</th>
+                        <th class="text-center">A4</th>
+                        <th class="text-center">A5</th>
+                        <th class="text-center">A6</th>
+                        <th class="text-center">A7</th>
+                        <th class="text-center">A8</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        {% for a in "12345678" %}
+                        <td>
+                          <select class="form-control" name="c9_a{{ forloop.counter }}">
+                            <option value="">--</option>
+                            <option value="SAT">SAT</option>
+                            <option value="UNSAT">UNSAT</option>
+                          </select>
+                        </td>
+                        {% endfor %}
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="row g-3 mt-1">
+                  <div class="col-md-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <input type="text" class="form-control" name="c9_additional" placeholder=" ">
+                      <label class="form_control_1">Manual feed — Anode data (if more than 8, alphanumeric)</label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ─────────────────────────────────────
+                     CHECK No.10
+                ───────────────────────────────────── -->
+                <div class="section-header mt-3">
+                  <span class="fw-bold text-uppercase">Check No. 10</span>
+                </div>
+                <p class="fixed-label-cell mb-2">Attach hull potential, Anode currents and voltages of previous day.</p>
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th colspan="4" class="text-center">Hull Potential (mV)</th>
+                        <th colspan="4" class="text-center">Anode Voltage (V)</th>
+                        <th colspan="4" class="text-center">Anode Current (Amps)</th>
+                      </tr>
+                      <tr class="custom-header-row">
+                        <th class="text-center">RE1</th>
+                        <th class="text-center">RE2</th>
+                        <th class="text-center">RE3</th>
+                        <th class="text-center">RE4</th>
+                        <th class="text-center">A1</th>
+                        <th class="text-center">A2</th>
+                        <th class="text-center">A3</th>
+                        <th class="text-center">A4</th>
+                        <th class="text-center">A1</th>
+                        <th class="text-center">A2</th>
+                        <th class="text-center">A3</th>
+                        <th class="text-center">A4</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="fixed-label-cell text-center">ANSC</td>
+                        <td class="fixed-label-cell text-center">ANSC</td>
+                        <td class="fixed-label-cell text-center">ANSC</td>
+                        <td class="fixed-label-cell text-center">ANSC</td>
+                        <td><input type="number" step="0.01" class="form-control" name="c10_av_a1"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c10_av_a2"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c10_av_a3"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c10_av_a4"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c10_ac_a1"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c10_ac_a2"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c10_ac_a3"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c10_ac_a4"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th colspan="4" class="text-center">Hull Potential (mV)</th>
+                        <th colspan="4" class="text-center">Anode Voltage (V)</th>
+                        <th colspan="4" class="text-center">Anode Current (Amps)</th>
+                      </tr>
+                      <tr class="custom-header-row">
+                        <th class="text-center">RE5</th>
+                        <th class="text-center">RE6</th>
+                        <th class="text-center">RE7</th>
+                        <th class="text-center">RE8</th>
+                        <th class="text-center">A5</th>
+                        <th class="text-center">A6</th>
+                        <th class="text-center">A7</th>
+                        <th class="text-center">A8</th>
+                        <th class="text-center">A5</th>
+                        <th class="text-center">A6</th>
+                        <th class="text-center">A7</th>
+                        <th class="text-center">A8</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="fixed-label-cell text-center">ANSC</td>
+                        <td class="fixed-label-cell text-center">ANSC</td>
+                        <td class="fixed-label-cell text-center">ANSC</td>
+                        <td class="fixed-label-cell text-center">ANSC</td>
+                        <td><input type="number" step="0.01" class="form-control" name="c10_av_a5"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c10_av_a6"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c10_av_a7"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c10_av_a8"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c10_ac_a5"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c10_ac_a6"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c10_ac_a7"></td>
+                        <td><input type="number" step="0.01" class="form-control" name="c10_ac_a8"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- ─────────────────────────────────────
+                     CHECK No.11
+                ───────────────────────────────────── -->
+                <div class="section-header mt-3">
+                  <span class="fw-bold text-uppercase">Check No. 11</span>
+                </div>
+                <p class="fixed-label-cell mb-2">Inspection of Cofferdams</p>
+                <div class="row g-3">
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="c11_cofferdam_status" id="c11_cofferdam_status">
+                        <option value="">-- Select --</option>
+                        <option value="Closed">Closed</option>
+                        <option value="Open">Open</option>
+                      </select>
+                      <label class="form_control_1">Cofferdam Status</label>
+                    </div>
+                  </div>
+
+                  <!-- Shown only when Open is selected -->
+                  <div class="col-md-4 col-12 hidden-section" id="c11_open_section">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="c11_open_result" id="c11_open_result">
+                        <option value="">-- Select --</option>
+                        <option value="SAT">SAT</option>
+                        <option value="SAT_with_Observation">SAT with Observation</option>
+                        <option value="UNSAT">UNSAT</option>
+                      </select>
+                      <label class="form_control_1">Result (if Open)</label>
+                    </div>
+                  </div>
+
+                  <!-- Shown only when SAT with Observation is selected -->
+                  <div class="col-md-8 col-12 hidden-section" id="c11_observation_section">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <textarea class="form-control wrstg-scroll-textarea" name="c11_observation_details" rows="3" placeholder=" "></textarea>
+                      <label class="form_control_1">Observation Details</label>
+                    </div>
+                  </div>
+                </div>
+
+              </fieldset>
+
+              <!-- Submit -->
+              <div class="d-flex justify-content-center mt-4 gap-2">
+                <button type="submit" class="btn btn-success px-4">Save</button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* ── Check 11: Cofferdam visibility toggles ── */
+    const cofferdamStatus = document.getElementById('c11_cofferdam_status');
+    const openSection     = document.getElementById('c11_open_section');
+    const openResult      = document.getElementById('c11_open_result');
+    const obsSection      = document.getElementById('c11_observation_section');
+
+    if (cofferdamStatus) {
+        cofferdamStatus.addEventListener('change', function () {
+            if (this.value === 'Open') {
+                openSection.classList.remove('hidden-section');
+                openSection.classList.add('visible-section');
+            } else {
+                openSection.classList.add('hidden-section');
+                openSection.classList.remove('visible-section');
+                obsSection.classList.add('hidden-section');
+                obsSection.classList.remove('visible-section');
+            }
+        });
+    }
+
+    if (openResult) {
+        openResult.addEventListener('change', function () {
+            if (this.value === 'SAT_with_Observation') {
+                obsSection.classList.remove('hidden-section');
+                obsSection.classList.add('visible-section');
+            } else {
+                obsSection.classList.add('hidden-section');
+                obsSection.classList.remove('visible-section');
+            }
+        });
+    }
+
+    /* ── WRSTGQuarterly init ── */
+    if (window.WRSTGQuarterly) {
+        WRSTGQuarterly.init({
+            formId: 'iccp_form',
+            sections: [],
+            extraTableIds: [],
+            visibilityBindings: [],
+            submitConfirmation: {
+                formId: 'iccp_form',
+                title: 'Submit ICCP Checks?',
+                text: 'Once submitted, it cannot be edited.',
+                confirmButtonText: 'Yes, submit',
+                cancelButtonText: 'Cancel',
+            }
+        });
+    }
+});
+</script>
+{% endblock js %}

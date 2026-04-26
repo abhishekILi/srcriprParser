@@ -1,0 +1,437 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+<style>
+	.fw-table {
+		table-layout: fixed;
+		width: 100%;
+		min-width: 1150px;
+	}
+	.fw-table th,
+	.fw-table td {
+		white-space: normal;
+		overflow-wrap: anywhere;
+		word-break: break-word;
+		vertical-align: top;
+		font-size: 14px;
+		line-height: 1.35;
+		padding: 6px;
+	}
+	.fw-table input,
+	.fw-table textarea,
+	.fw-table select {
+		width: 100%;
+		font-size: 13px;
+		line-height: 1.3;
+	}
+	.fw-table .serial-no {
+		width: 7%;
+		text-align: center;
+		font-weight: 700;
+	}
+	.fw-table .comp-col { width: 34%; }
+	.fw-table .obs-col { width: 28%; }
+	.fw-table .rem-col { width: 31%; }
+	.section-row td {
+		background: #eef5ff;
+		font-weight: 700;
+	}
+	.readonly-remarks {
+		background: var(--matcdf-disabled);
+		cursor: not-allowed;
+	}
+	.dialogue-box-wrap {
+		margin-top: 6px;
+	}
+	.dialogue-box-wrap.d-none,
+	.d-none {
+		display: none;
+	}
+	.meta-grid label {
+		font-weight: 600;
+		margin-bottom: 4px;
+	}
+</style>
+{% endblock css %}
+
+{% block content %}
+<div class="container-fluid" style="background-color: transparent;">
+	<div class="row">
+		<div class="col-md-12">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="{% url 'ITTTM:home' %}">ITTTM</a></li>
+					<li class="breadcrumb-item active" aria-current="page">HITU</li>
+					<li class="breadcrumb-item active" aria-current="page">Float Worthiness</li>
+				</ol>
+			</nav>
+		</div>
+
+		<div class="col-md-12">
+			<div class="portlet light bordered">
+				<div class="portlet-title">
+					<div class="caption font-green">
+						<span class="caption-subject bold text-uppercase">Float Worthiness — In Submarines</span>
+					</div>
+				</div>
+
+				<div class="portlet-body form mt-2 mb-4">
+					<form method="post" id="float_worthiness_form" enctype="multipart/form-data">
+						{% csrf_token %}
+
+						<fieldset class="custom-fieldset">
+							<legend class="legend-custom text-uppercase">Trial Information</legend>
+							<div class="row g-3 meta-grid">
+								<div class="col-md-4">
+									<label class="form-label">Class of Submarine</label>
+									<select class="form-select" id="fw_class" name="fw_class">
+										<option value="">--Select--</option>
+										<option value="CMMS_LINKED">CMMS Linked Class</option>
+										<option value="FOREIGN">Foreign Visiting Class</option>
+									</select>
+									<input type="text" class="form-control mt-2 d-none" id="fw_class_foreign" name="fw_class_foreign" placeholder="Enter foreign class">
+								</div>
+
+								<div class="col-md-4">
+									<label class="form-label">Submarine</label>
+									<select class="form-select" id="fw_submarine" name="fw_submarine">
+										<option value="">--Select--</option>
+										<option value="CMMS_LINKED">CMMS Linked Submarine</option>
+										<option value="FOREIGN">Foreign Visiting Submarine</option>
+									</select>
+									<input type="text" class="form-control mt-2 d-none" id="fw_submarine_foreign" name="fw_submarine_foreign" placeholder="Enter foreign submarine name">
+								</div>
+
+								<div class="col-md-4">
+									<label class="form-label">Date of Conduct of Trials</label>
+									<input type="date" class="form-control" id="fw_trial_date" name="fw_trial_date">
+								</div>
+
+								<div class="col-md-4">
+									<label class="form-label">Place of Conduct of Trials</label>
+									<select class="form-select" id="fw_trial_place" name="fw_trial_place">
+										<option value="">--Select--</option>
+										<option value="Mumbai">Mumbai</option>
+										<option value="Visakhapatnam">Visakhapatnam</option>
+										<option value="Kochi">Kochi</option>
+										<option value="Karwar">Karwar</option>
+										<option value="Sri Vijayapuram">Sri Vijayapuram</option>
+										<option value="Porbandar">Porbandar</option>
+										<option value="Okha">Okha</option>
+									</select>
+								</div>
+
+								<div class="col-md-8">
+									<label class="form-label">Authority for Conduct of Trials</label>
+									<input type="text" class="form-control" id="fw_authority_text" name="fw_authority_text" placeholder="Alphanumeric details">
+									<div class="row g-2 mt-1">
+										<div class="col-md-4"><input type="date" class="form-control" id="fw_authority_date" name="fw_authority_date"></div>
+										<div class="col-md-8"><input type="file" class="form-control" id="fw_authority_doc" name="fw_authority_doc" accept="application/pdf"></div>
+									</div>
+								</div>
+							</div>
+						</fieldset>
+
+						<fieldset class="custom-fieldset">
+							<legend class="legend-custom text-uppercase">Float Worthiness Checks</legend>
+							<div class="table-responsive">
+								<table class="custom_tbl fw-table" id="fw_table">
+									<thead class="table-dark-head">
+										<tr>
+											<th class="serial-no">Ser No.</th>
+											<th class="comp-col">Compartment / Location / Equipment (a.)</th>
+											<th class="obs-col">Observations (b.)</th>
+											<th class="rem-col">Remarks (c.)</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr class="section-row"><td colspan="4">Visual Inspection of Casing Locations</td></tr>
+										<tr>
+											<td class="serial-no">1</td>
+											<td>
+												<select class="form-select" id="fw_1_location" name="fw_1_location">
+													<option value="">--Select Location--</option>
+													<option value="Casing Hatch Area">Casing Hatch Area</option>
+													<option value="Forward Casing">Forward Casing</option>
+													<option value="Aft Casing">Aft Casing</option>
+												</select>
+											</td>
+											<td>
+												<select class="form-select" id="fw_1_obs" name="fw_1_obs">
+													<option value="">--Select--</option>
+													<option value="Nil">Nil</option>
+													<option value="Observation">Observation</option>
+												</select>
+											</td>
+											<td>
+												<input class="form-control readonly-remarks observation-remarks" id="fw_1_rem" name="fw_1_rem" readonly>
+											</td>
+										</tr>
+
+										<tr class="section-row"><td colspan="4">Internal Underwater Compartment</td></tr>
+										<tr class="fw-internal-row">
+											<td class="serial-no">2</td>
+											<td>
+												<select class="form-select internal-compartment" name="fw_2_compartment[]">
+													<option value="">--Select Compartment--</option>
+													<option value="Internal Compartment 1">Internal Compartment 1</option>
+													<option value="Internal Compartment 2">Internal Compartment 2</option>
+													<option value="Internal Compartment 3">Internal Compartment 3</option>
+												</select>
+												<div class="mt-2">
+													<button type="button" class="add-btn btn-round btn-add fw-internal-add-btn">+</button>
+												</div>
+											</td>
+											<td>
+												<select class="form-select internal-obs" name="fw_2_obs[]">
+													<option value="">--Select--</option>
+													<option value="Nil">Nil</option>
+													<option value="Observation">Observation</option>
+												</select>
+											</td>
+											<td>
+												<input class="form-control readonly-remarks internal-rem observation-remarks" name="fw_2_rem[]" readonly>
+											</td>
+										</tr>
+
+										<tr class="section-row"><td colspan="4">External Underwater Compartment</td></tr>
+										<tr class="fw-external-row">
+											<td class="serial-no">3</td>
+											<td>
+												<select class="form-select external-compartment" name="fw_3_compartment[]">
+													<option value="">--Select Compartment--</option>
+													<option value="External Compartment 1">External Compartment 1</option>
+													<option value="External Compartment 2">External Compartment 2</option>
+													<option value="External Compartment 3">External Compartment 3</option>
+												</select>
+												<div class="mt-2">
+													<button type="button" class="add-btn btn-round btn-add fw-external-add-btn">+</button>
+												</div>
+											</td>
+											<td>
+												<select class="form-select external-obs" name="fw_3_obs[]">
+													<option value="">--Select--</option>
+													<option value="Nil">Nil</option>
+													<option value="Observation">Observation</option>
+												</select>
+											</td>
+											<td>
+												<input class="form-control readonly-remarks external-rem observation-remarks" name="fw_3_rem[]" readonly>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</fieldset>
+
+						<div class="d-flex justify-content-center mt-3">
+							<button type="submit" class="btn btn-primary">Submit</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+	WRSTGQuarterly.init({
+		extraTableIds: [],
+		visibilityBindings: [],
+		submitConfirmation: { formId: 'float_worthiness_form' }
+	});
+
+	function bindConditionalDropdown(config) {
+		var selectEl = document.getElementById(config.selectId);
+		var remarkEl = document.getElementById(config.remarkId);
+		var dialogWrapEl = config.dialogWrapId ? document.getElementById(config.dialogWrapId) : null;
+
+		if (!selectEl || !remarkEl) return;
+
+		function apply() {
+			var value = selectEl.value || '';
+			var rule = (config.rules || {})[value] || { editable: false };
+			remarkEl.readOnly = !rule.editable;
+			remarkEl.value = '';
+			remarkEl.classList.toggle('readonly-remarks', !rule.editable);
+		}
+
+		selectEl.addEventListener('change', apply);
+		apply();
+	}
+
+	function bindForeignSelect(selectId, inputId) {
+		var selectEl = document.getElementById(selectId);
+		var inputEl = document.getElementById(inputId);
+		if (!selectEl || !inputEl) return;
+
+		function apply() {
+			var show = selectEl.value === 'FOREIGN';
+			inputEl.classList.toggle('d-none', !show);
+			if (!show) inputEl.value = '';
+		}
+
+		selectEl.addEventListener('change', apply);
+		apply();
+	}
+
+	[
+		{ selectId: 'fw_1_obs', remarkId: 'fw_1_rem' }
+	].forEach(function (cfg) {
+		bindConditionalDropdown({
+			selectId: cfg.selectId,
+			remarkId: cfg.remarkId,
+			rules: {
+				'Nil': { editable: false },
+				'Observation': { editable: true }
+			}
+		});
+	});
+
+	function applyObsRule(rowEl, obsSelector, remSelector, dialogWrapSelector) {
+		if (!rowEl) return;
+		var obsEl = rowEl.querySelector(obsSelector);
+		var remEl = rowEl.querySelector(remSelector);
+		if (!obsEl || !remEl) return;
+
+		var value = obsEl.value || '';
+		if (value === 'Observation') {
+			remEl.readOnly = false;
+			remEl.classList.remove('readonly-remarks');
+		} else {
+			remEl.readOnly = true;
+			remEl.classList.add('readonly-remarks');
+			remEl.value = '';
+		}
+	}
+
+	function renumberSerials() {
+		var table = document.getElementById('fw_table');
+		if (!table) return;
+		var rows = table.querySelectorAll('tbody tr');
+		var serial = 1;
+		rows.forEach(function (row) {
+			if (row.classList.contains('section-row')) return;
+			var cell = row.querySelector('.serial-no');
+			if (!cell) return;
+			cell.textContent = serial;
+			serial += 1;
+		});
+	}
+
+	function getGroupRows(groupClass) {
+		var table = document.getElementById('fw_table');
+		if (!table) return [];
+		return Array.from(table.querySelectorAll('tbody tr.' + groupClass));
+	}
+
+	function syncGroupButtons(groupClass, addCls, removeCls) {
+		var rows = getGroupRows(groupClass);
+		rows.forEach(function (row, idx) {
+			var btn = row.querySelector('.' + addCls + ', .' + removeCls);
+			if (!btn) return;
+			if (idx === rows.length - 1) {
+				btn.className = 'add-btn btn-round btn-add ' + addCls;
+				btn.textContent = '+';
+			} else {
+				btn.className = 'btn-remove btn-round ' + removeCls;
+				btn.textContent = '-';
+			}
+		});
+	}
+
+	function addGroupRow(groupClass, obsSelector, remSelector) {
+		var rows = getGroupRows(groupClass);
+		if (!rows.length) return;
+		var lastRow = rows[rows.length - 1];
+		var newRow = lastRow.cloneNode(true);
+
+		var fields = newRow.querySelectorAll('input, select, textarea');
+		fields.forEach(function (field) {
+			if (field.tagName === 'SELECT') {
+				field.selectedIndex = 0;
+			} else {
+				field.value = '';
+			}
+		});
+
+		var rem = newRow.querySelector(remSelector);
+		if (rem) {
+			rem.value = '';
+			rem.readOnly = true;
+			rem.classList.add('readonly-remarks');
+		}
+
+		lastRow.insertAdjacentElement('afterend', newRow);
+		applyObsRule(newRow, obsSelector, remSelector);
+		renumberSerials();
+		syncGroupButtons('fw-internal-row', 'fw-internal-add-btn', 'fw-internal-remove-btn');
+		syncGroupButtons('fw-external-row', 'fw-external-add-btn', 'fw-external-remove-btn');
+	}
+
+	function removeGroupRow(btnEl, groupClass) {
+		var rows = getGroupRows(groupClass);
+		if (rows.length <= 1) return;
+		var row = btnEl.closest('tr');
+		if (!row) return;
+		row.remove();
+		renumberSerials();
+		syncGroupButtons('fw-internal-row', 'fw-internal-add-btn', 'fw-internal-remove-btn');
+		syncGroupButtons('fw-external-row', 'fw-external-add-btn', 'fw-external-remove-btn');
+	}
+
+	var tableEl = document.getElementById('fw_table');
+	if (tableEl) {
+		tableEl.addEventListener('click', function (e) {
+			if (e.target.closest('.fw-internal-add-btn')) {
+				e.preventDefault();
+				addGroupRow('fw-internal-row', '.internal-obs', '.internal-rem');
+				return;
+			}
+			if (e.target.closest('.fw-internal-remove-btn')) {
+				e.preventDefault();
+				removeGroupRow(e.target.closest('.fw-internal-remove-btn'), 'fw-internal-row');
+				return;
+			}
+			if (e.target.closest('.fw-external-add-btn')) {
+				e.preventDefault();
+				addGroupRow('fw-external-row', '.external-obs', '.external-rem');
+				return;
+			}
+			if (e.target.closest('.fw-external-remove-btn')) {
+				e.preventDefault();
+				removeGroupRow(e.target.closest('.fw-external-remove-btn'), 'fw-external-row');
+			}
+		});
+
+		tableEl.addEventListener('change', function (e) {
+			if (e.target.classList.contains('internal-obs')) {
+				applyObsRule(e.target.closest('tr'), '.internal-obs', '.internal-rem');
+			}
+			if (e.target.classList.contains('external-obs')) {
+				applyObsRule(e.target.closest('tr'), '.external-obs', '.external-rem');
+			}
+		});
+	}
+
+	getGroupRows('fw-internal-row').forEach(function (row) {
+		applyObsRule(row, '.internal-obs', '.internal-rem');
+	});
+	getGroupRows('fw-external-row').forEach(function (row) {
+		applyObsRule(row, '.external-obs', '.external-rem');
+	});
+	syncGroupButtons('fw-internal-row', 'fw-internal-add-btn', 'fw-internal-remove-btn');
+	syncGroupButtons('fw-external-row', 'fw-external-add-btn', 'fw-external-remove-btn');
+	renumberSerials();
+
+	bindForeignSelect('fw_class', 'fw_class_foreign');
+	bindForeignSelect('fw_submarine', 'fw_submarine_foreign');
+});
+</script>
+{% endblock js %}

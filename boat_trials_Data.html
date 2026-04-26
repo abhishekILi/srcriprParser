@@ -1,0 +1,3050 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<style>
+    .custom-fieldset {
+        border: 1px solid #d9d9d9;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+    }
+
+    .custom-fieldset legend {
+        float: none;
+        width: auto;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 0 8px;
+        margin-bottom: 0;
+        color: #333;
+    }
+
+    .form-control {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 13px;
+        padding: 5px 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        background-color: #fff;
+        color: #333;
+        font-family: inherit;
+    }
+
+    select.form-control {
+        height: 34px;
+        cursor: pointer;
+    }
+
+    textarea.form-control {
+        min-height: 55px;
+        resize: vertical;
+        background-color: #fff !important;
+    }
+
+    input[type="date"].form-control {
+        height: 34px;
+    }
+
+    .form-control:focus,
+    select.form-control:focus,
+    textarea.form-control:focus,
+    input.form-control:focus {
+        outline: none;
+        border: 1px solid #aaa;
+        box-shadow: none;
+    }
+
+    /* Address */
+    .address-wrap input.form-control {
+        margin-bottom: 6px;
+    }
+
+    .address-wrap input.form-control:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Info table */
+    .info-tbl {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #ddd;
+        margin-top: 10px;
+    }
+
+    .info-tbl td {
+        border: 1px solid #ddd;
+        padding: 9px 12px;
+        vertical-align: middle;
+    }
+
+    .info-tbl td:first-child {
+        width: 30%;
+        font-weight: 500;
+        color: #333;
+    }
+
+    .info-tbl td:last-child {
+        width: 70%;
+    }
+
+    /* Two-col info table */
+    .info-tbl2 {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #ddd;
+        margin-bottom: 12px;
+    }
+
+    .info-tbl2 td {
+        border: 1px solid #ddd;
+        padding: 8px 12px;
+        vertical-align: middle;
+        font-size: 13px;
+    }
+
+    .info-tbl2 td:nth-child(odd) {
+        width: 20%;
+        font-weight: 500;
+        color: #333;
+        ;
+    }
+
+    .info-tbl2 td:nth-child(even) {
+        width: 30%;
+    }
+
+    /* Sub-component table */
+    .sub-tbl {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #ddd;
+        margin-top: 10px;
+    }
+
+    .sub-tbl th,
+    .sub-tbl td {
+        border: 1px solid #ddd;
+        padding: 8px 10px;
+        vertical-align: top;
+        font-size: 13px;
+    }
+
+    .sub-tbl thead th {
+        background-color: var(--matcdf-tblheader, #1f2937);
+        color: #fff;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .sub-tbl td:first-child {
+        width: 6%;
+        text-align: center;
+        font-weight: 600;
+        vertical-align: middle;
+    }
+
+    .sub-tbl td:nth-child(2) {
+        width: 40%;
+    }
+
+    .sub-tbl td:nth-child(3) {
+        width: 25%;
+    }
+
+    .sub-tbl td:nth-child(4) {
+        width: 29%;
+    }
+
+    /* Speed trial table */
+    .speed-tbl {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #ddd;
+        margin-top: 8px;
+    }
+
+    .speed-tbl th,
+    .speed-tbl td {
+        border: 1px solid #ddd;
+        padding: 6px 8px;
+        font-size: 12px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .speed-tbl thead th {
+        background-color: var(--matcdf-tblheader, #1f2937);
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .speed-tbl .form-control {
+        font-size: 12px;
+        padding: 4px 6px;
+    }
+
+    select.form-control.sm {
+        height: 30px;
+        font-size: 12px;
+    }
+
+    /* Section headers */
+    .sec-head {
+        background-color: #e4e4e4;
+        font-weight: 700;
+        text-align: center;
+        padding: 7px 10px;
+        font-size: 13px;
+    }
+
+    .sub-head {
+        background-color: #f2f2f2;
+        font-weight: 600;
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    /* Toggle box */
+    .toggle-box {
+        display: none;
+        margin-top: 6px;
+    }
+
+    .toggle-box textarea.form-control {
+        border: 1px solid #ddd !important;
+    }
+
+    /* Average speed display */
+    .avg-speed-box {
+        margin-top: 8px;
+        padding: 8px 12px;
+        background-color: #f0f7ff;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 13px;
+    }
+
+    .avg-speed-val {
+        font-weight: 700;
+        font-size: 15px;
+        color: #1f2937;
+    }
+
+    /* Signature table */
+    .sig-tbl {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #ddd;
+        margin-top: 10px;
+    }
+
+    .sig-tbl th {
+        border: 1px solid #ddd;
+        padding: 10px 12px;
+        text-align: center;
+        background-color: var(--matcdf-tblheader, #1f2937);
+        color: #fff;
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+    .sig-tbl td {
+        border: 1px solid #ddd;
+        padding: 8px 10px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .sig-tbl .form-control {
+        text-align: center;
+    }
+</style>
+{% endblock css %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet light bordered">
+
+                <div class="portlet-title">
+                    <div class="caption font-green">
+                        <span class="caption-subject bold">
+                            SHIP BORNE BOAT — HARBOUR CHECKS / SEA CHECKS
+                        </span>
+                    </div>
+                </div>
+
+                <div class="portlet-body form">
+                    <form method="post" id="boat_form">
+                        {% csrf_token %}
+                        <fieldset class="custom-fieldset">
+                            <div class="row g-3">
+
+                                <div class="col-md-4 col-12">
+                                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                        <select class="form-control" name="class_of_ship">
+                                            <option value="">--Select--</option>
+                                            <option value="Foreign">Foreign Ship (Visiting)</option>
+                                        </select>
+                                        <label class="form_control_1">Class of Ship</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 col-12">
+                                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                        <select class="form-control" name="ship">
+                                            <option value="">--Select--</option>
+                                            <option value="Foreign">Foreign Ship (Visiting)</option>
+                                        </select>
+                                        <label class="form_control_1">Ship</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 col-12">
+                                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                        <input type="date" class="form-control" name="fw_meta_date">
+                                        <label class="form_control_1">Date of Conduct of Trials</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 col-12">
+                                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                        <select class="form-control" name="occasion_of_inspection">
+                                            <option value="">--Select--</option>
+                                            <option>Mumbai</option>
+                                            <option>Visakhapatnam</option>
+                                            <option>Kochi</option>
+                                            <option>Karwar</option>
+                                            <option>Sri Vijayapuram</option>
+                                            <option>Porbandar</option>
+                                            <option>Okha</option>
+                                            <option>Other</option>
+                                        </select>
+                                        <label class="form_control_1">Place of Conduct of Trials</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-12">
+                                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                        <input type="date" class="form-control" name="fw_meta_date">
+                                        <label class="form_control_1">Occasion for conduct of Trials</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 col-12">
+                                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                        <select class="form-control" name="occasion_of_inspection">
+                                            <option value="">--Select--</option>
+                                            <option>Pre-Refit Trials</option>
+                                            <option>End of Refit Trials</option>
+                                            <option>Surprise Checks</option>
+
+                                        </select>
+                                        <label class="form_control_1">Place of Conduct of Trials</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 col-12">
+                                    <div class="form-group mt-2 mb-2">
+                                        <label class="form_control_1">
+                                            Authority for Conduct of Trials
+                                        </label>
+                                        <!-- Alphanumeric dialogue -->
+                                        <textarea class="form-control wrstg-scroll-textarea" name="pc_remarks_3"
+                                            rows="1" placeholder=" "
+                                            style="background:transparent !important; min-height:34px;"></textarea>
+                                        <!-- DD/MM/YYYY calendar -->
+                                        <input type="date" class="form-control mb-1" id="meta_authority_date"
+                                            name="meta_authority_date">
+                                        <!-- PDF attachment -->
+                                        <input type="file" class="form-control" id="meta_authority_pdf"
+                                            name="meta_authority_pdf" accept="application/pdf">
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+
+                        <!-- ===== SECTION 1: GENERAL INSPECTION & DOCUMENTATION ===== -->
+
+                        <fieldset class="custom-fieldset">
+                            <legend class="text-uppercase">1. General Inspection and Documentation Checks</legend>
+                            <table class="info-tbl" style="margin-top:10px;">
+
+                                <tr>
+                                    <td>1.1 Boat log book iaw Appendix 'C' of NO 03/18</td>
+                                    <td>
+                                        <select class="form-control" name="logbook_status">
+                                            <option value="">-- Select --</option>
+                                            <option>Held &amp; Updated</option>
+                                            <option>Held &amp; Not Updated</option>
+                                            <option>Not Held</option>
+                                        </select>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>1.2 Records of inspection and maintenance of boat and lifting arrangements
+                                        iaw NO 03/18</td>
+                                    <td>
+                                        <select class="form-control" name="maint_records"
+                                            onchange="toggleBox(this,'maint_box')">
+                                            <option value="">-- Select --</option>
+                                            <option value="SAT">SAT</option>
+                                            <option value="UNSAT">UNSAT</option>
+                                        </select>
+                                        <div id="maint_box" class="toggle-box">
+                                            <textarea class="form-control" name="maint_records_obs"
+                                                placeholder="Enter observations..."></textarea>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>1.3 Record of weighing of boat iaw NO 03/18</td>
+                                    <td>
+                                        <select class="form-control" name="weighing_record"
+                                            onchange="toggleBox(this,'weigh_box')">
+                                            <option value="">-- Select --</option>
+                                            <option value="SAT">SAT</option>
+                                            <option value="UNSAT">UNSAT</option>
+                                        </select>
+                                        <div id="weigh_box" class="toggle-box">
+                                            <input class="form-control" name="boat_weight"
+                                                placeholder="Enter present weight of boat (kg/tonnes)"
+                                                style="margin-top:5px;">
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>1.4 Boat log book folder scrutinised iaw Part II of Appendix 'C' of NO 03/18
+                                    </td>
+                                    <td>
+                                        <select class="form-control" name="logbook_folder"
+                                            onchange="toggleBox(this,'folder_box')">
+                                            <option value="">-- Select --</option>
+                                            <option value="SAT">SAT</option>
+                                            <option value="UNSAT">UNSAT</option>
+                                        </select>
+                                        <div id="folder_box" class="toggle-box">
+                                            <textarea class="form-control" name="logbook_folder_obs"
+                                                placeholder="Enter observations..."></textarea>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            </table>
+                        </fieldset>
+
+                        <!-- ===== SECTION 2: LOWERING / HOISTING TEST ===== -->
+                        <fieldset class="custom-fieldset">
+                            <legend class="text-uppercase">2. Lowering / Hoisting Test</legend>
+
+                            <table class="info-tbl2" style="margin-top:10px;">
+                                <tr>
+                                    <td>Place</td>
+                                    <td><input class="form-control" name="lh_place" placeholder="Enter place"></td>
+                                    <td>Date</td>
+                                    <td><input type="date" class="form-control" name="lh_date"></td>
+                                </tr>
+                                <tr>
+                                    <td>Boat Type</td>
+                                    <td>
+                                        <select class="form-control" name="lh_boat_type">
+                                            <option value="">-- Select --</option>
+                                            <option>CRRC</option>
+                                            <option>RHIB</option>
+                                            <option>FRP Boat</option>
+                                            <option>Dinghy</option>
+                                            <option>Other</option>
+                                        </select>
+                                    </td>
+                                    <td>Boat Regn No</td>
+                                    <td><input class="form-control" name="lh_boat_regn"
+                                            placeholder="Enter registration no."></td>
+                                </tr>
+                                <tr>
+                                    <td>Ship Representative</td>
+                                    <td>
+                                        <select class="form-control" name="lh_ship_rep">
+                                            <option value="">-- Select --</option>
+                                            <option>Boat Officer</option>
+                                            <option>HMO</option>
+                                        </select>
+                                    </td>
+                                    <td>Trial Teams</td>
+                                    <td>
+                                        <select class="form-control" name="hc_boat_type">
+                                            <option value="">-- Select --</option>
+                                            <option>HITU(V)</option>
+                                            <option>MTU(V)</option>
+                                            <option>ETMU(V)</option>
+                                            
+                                        </select>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Documentation -->
+                            <div style="margin-top:14px;">
+                                <div class="sub-head" style="margin-bottom:10px;">Documentation</div>
+
+                                <table class="info-tbl">
+                                    <tr>
+                                        <td>4.1 Availability of in-date load test certificate for Davit</td>
+                                        <td>
+                                            <select class="form-control" name="davit_cert"
+                                                onchange="toggleBox(this,'davit_box')">
+                                                <option value="">-- Select --</option>
+                                                <option value="SAT">SAT</option>
+                                                <option value="UNSAT">UNSAT</option>
+                                            </select>
+                                            <div id="davit_box" class="toggle-box">
+                                                <input type="date" class="form-control" name="davit_cert_date"
+                                                    placeholder="Date as per certificate" style="margin-bottom:5px;">
+                                                <input type="file" name="davit_cert_doc"
+                                                    style="width:100%;border:1px solid #ddd;border-radius:4px;padding:4px;font-size:12px;box-sizing:border-box;">
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>4.2 Availability of in-date test certificate for ARH</td>
+                                        <td>
+                                            <select class="form-control" name="arh_cert"
+                                                onchange="toggleBox(this,'arh_box')">
+                                                <option value="">-- Select --</option>
+                                                <option value="SAT">SAT</option>
+                                                <option value="UNSAT">UNSAT</option>
+                                            </select>
+                                            <div id="arh_box" class="toggle-box">
+                                                <input type="date" class="form-control" name="arh_cert_date"
+                                                    placeholder="Date as per certificate" style="margin-bottom:5px;">
+                                                <input type="file" name="arh_cert_doc"
+                                                    style="width:100%;border:1px solid #ddd;border-radius:4px;padding:4px;font-size:12px;box-sizing:border-box;">
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>4.3 Lifting sling load test report and visual inspection of lifting
+                                            eyes/hooks</td>
+                                        <td>
+                                            <select class="form-control" name="sling_report"
+                                                onchange="toggleBox(this,'sling_box')">
+                                                <option value="">-- Select --</option>
+                                                <option value="SAT">SAT</option>
+                                                <option value="SAT with obs">SAT with obs</option>
+                                                <option value="UNSAT">UNSAT</option>
+                                            </select>
+                                            <div id="sling_box" class="toggle-box">
+                                                <input type="file" name="sling_doc"
+                                                    style="width:100%;border:1px solid #ddd;border-radius:4px;padding:4px;font-size:12px;box-sizing:border-box;">
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <!-- General Inspection post hoisting -->
+                            <div style="margin-top:14px;">
+                                <div class="sub-head" style="margin-bottom:10px;">General Inspection Post Hoisting
+                                    of Boat</div>
+                                <table class="info-tbl">
+                                    <tr>
+                                        <td>5.1 Condition of hull, appendages and rubber collar</td>
+                                        <td>
+                                            <select class="form-control" name="hull_cond"
+                                                onchange="toggleBox(this,'hull_box')">
+                                                <option value="">-- Select --</option>
+                                                <option value="SAT">SAT</option>
+                                                <option value="SAT with obs">SAT with obs</option>
+                                                <option value="UNSAT">UNSAT</option>
+                                            </select>
+                                            <div id="hull_box" class="toggle-box">
+                                                <textarea class="form-control" name="hull_cond_obs"></textarea>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>5.2 Condition of paint</td>
+                                        <td>
+                                            <select class="form-control" name="paint_cond"
+                                                onchange="toggleBox(this,'paint_box')">
+                                                <option value="">-- Select --</option>
+                                                <option value="SAT">SAT</option>
+                                                <option value="SAT with obs">SAT with obs</option>
+                                                <option value="UNSAT">UNSAT</option>
+                                            </select>
+                                            <div id="paint_box" class="toggle-box">
+                                                <textarea class="form-control" name="paint_cond_obs"></textarea>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>5.3 Condition of Hull fittings</td>
+                                        <td>
+                                            <select class="form-control" name="hull_fittings"
+                                                onchange="toggleBox(this,'hullfit_box')">
+                                                <option value="">-- Select --</option>
+                                                <option value="SAT">SAT</option>
+                                                <option value="SAT with obs">SAT with obs</option>
+                                                <option value="UNSAT">UNSAT</option>
+                                            </select>
+                                            <div id="hullfit_box" class="toggle-box">
+                                                <textarea class="form-control" name="hull_fittings_obs"></textarea>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>5.4 Condition of lifting arrangement fitted on boat. Inspect records of
+                                            survey of metallic fitting for lifting arrangement</td>
+                                        <td>
+                                            <select class="form-control" name="lift_arr"
+                                                onchange="toggleBox(this,'liftarr_box')">
+                                                <option value="">-- Select --</option>
+                                                <option value="SAT">SAT</option>
+                                                <option value="SAT with obs">SAT with obs</option>
+                                                <option value="UNSAT">UNSAT</option>
+                                            </select>
+                                            <div id="liftarr_box" class="toggle-box">
+                                                <textarea class="form-control" name="lift_arr_obs"></textarea>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>5.5 Inspect record of lifting slings / FSWR</td>
+                                        <td>
+                                            <select class="form-control" name="fswr_record"
+                                                onchange="toggleBox(this,'fswr_box')">
+                                                <option value="">-- Select --</option>
+                                                <option value="SAT">SAT</option>
+                                                <option value="SAT with obs">SAT with obs</option>
+                                                <option value="UNSAT">UNSAT</option>
+                                            </select>
+                                            <div id="fswr_box" class="toggle-box">
+                                                <textarea class="form-control" name="fswr_record_obs"></textarea>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <!-- Webbing Sling Inspection -->
+                            <div style="margin-top:14px;">
+                                <div class="sub-head" style="margin-bottom:10px;">Inspection of Webbing Sling</div>
+                                <table class="info-tbl">
+                                    <tr>
+                                        <td>6.1 Visual Survey of webbing sling</td>
+                                        <td>
+                                            <select class="form-control" name="webbing_survey"
+                                                onchange="toggleBox(this,'webbing_box')">
+                                                <option value="">-- Select --</option>
+                                                <option value="SAT">SAT</option>
+                                                <option value="SAT with obs">SAT with obs</option>
+                                                <option value="UNSAT">UNSAT</option>
+                                            </select>
+                                            <div id="webbing_box" class="toggle-box">
+                                                <textarea class="form-control" name="webbing_survey_obs"></textarea>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>6.2 Year of manufacturing</td>
+                                        <td><input type="date" class="form-control" name="webbing_mfg_year"></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </fieldset>
+
+                        <!-- ===== SECTION 3: HARBOUR CHECKS ===== -->
+                        <fieldset class="custom-fieldset">
+                            <legend class="text-uppercase">3. Harbour Checks</legend>
+
+                            <table class="info-tbl2" style="margin-top:10px;">
+                                <tr>
+                                    <td>Place</td>
+                                    <td><input class="form-control" name="hc_place" placeholder="Enter place"></td>
+                                    <td>Date</td>
+                                    <td><input type="date" class="form-control" name="hc_date"></td>
+                                </tr>
+                                <tr>
+                                    <td>Boat Type</td>
+                                    <td>
+                                        <select class="form-control" name="hc_boat_type">
+                                            <option value="">-- Select --</option>
+                                            <option>CRRC</option>
+                                            <option>RHIB</option>
+                                            <option>FRP Boat</option>
+                                            <option>Dinghy</option>
+                                            <option>Other</option>
+                                        </select>
+                                    </td>
+                                    <td>Boat Regn No</td>
+                                    <td><input class="form-control" name="hc_boat_regn"
+                                            placeholder="Enter registration no."></td>
+                                </tr>
+                                <tr>
+                                    <td>Ship Representative</td>
+                                    <td>
+                                        <select class="form-control" name="hc_ship_rep">
+                                            <option value="">-- Select --</option>
+                                            <option>Boat Officer</option>
+                                            <option>HMO</option>
+                                        </select>
+                                    </td>
+                                    <td>Trial Teams</td>
+                                    <td>
+                                        <select class="form-control" name="hc_boat_type">
+                                            <option value="">-- Select --</option>
+                                            <option>HITU(V)</option>
+                                            <option>MTU(V)</option>
+                                            <option>ETMU(V)</option>
+                                            
+                                        </select>
+                                    </td>
+                                    
+                                    
+                                </tr>
+                            </table>
+
+                            <!-- General Inspection -->
+                            <div style="margin-top:14px;">
+                                <div class="sub-head" style="margin-bottom:10px;">General Inspection</div>
+                                <table class="info-tbl">
+                                    <tr>
+                                        <td>Condition of hull, appendages and rubber collar</td>
+                                        <td>
+                                            <select class="form-control" name="hc_hull_cond"
+                                                onchange="toggleBox(this,'hchull_box')">
+                                                <option value="">-- Select --</option>
+                                                <option value="SAT">SAT</option>
+                                                <option value="SAT with obs">SAT with obs</option>
+                                                <option value="UNSAT">UNSAT</option>
+                                            </select>
+                                            <div id="hchull_box" class="toggle-box">
+                                                <textarea class="form-control" name="hc_hull_cond_obs"></textarea>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <!-- Machinery Fitted -->
+                            <div style="margin-top:14px;">
+                                <div class="sub-head" style="margin-bottom:10px;">Machinery Fitted</div>
+                                <table class="info-tbl">
+                                    <tr>
+                                        <td>Main Engines — Make and Power</td>
+                                        <td><input class="form-control" name="main_engine"
+                                                placeholder="Enter make and power"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Drive Units — Make and Serial No</td>
+                                        <td><input class="form-control" name="drive_units"
+                                                placeholder="Enter make and serial no."></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Transom Shield — Make and Serial No</td>
+                                        <td><input class="form-control" name="transom_shield"
+                                                placeholder="Enter make and serial no."></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Bilge Pump — Make and Capacity</td>
+                                        <td><input class="form-control" name="bilge_pump1"
+                                                placeholder="Enter make and capacity"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Bilge Pump (2nd) — Make and Capacity</td>
+                                        <td><input class="form-control" name="bilge_pump2"
+                                                placeholder="Enter make and capacity"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Batteries — Make and Model</td>
+                                        <td><input class="form-control" name="batteries"
+                                                placeholder="Enter make and model"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>DG Set — Make and Model</td>
+                                        <td><input class="form-control" name="dg_set"
+                                                placeholder="Enter make and model"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Additional Equipment</td>
+                                        <td><textarea class="form-control" name="machinery_additional"></textarea>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <!-- Sub-Component Checks -->
+                            <div style="margin-top:14px;">
+                                <div class="sub-head" style="margin-bottom:10px;">4. Sub-Component Checks</div>
+                                <table class="sub-tbl">
+                                    <thead>
+                                        <tr>
+                                            <th>Ser No</th>
+                                            <th>Sub-Components</th>
+                                            <th>SAT / UNSAT</th>
+                                            <th>Remarks / Observations</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        <!-- 1 -->
+                                        <tr>
+                                            <td>1.</td>
+                                            <td>Main Engine functional trials</td>
+                                            <td>
+                                                <select class="form-control" name="sc_1">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_1"
+                                                    onchange="toggleBox(this,'sc_txt_1')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_1" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_1"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 2 -->
+                                        <tr>
+                                            <td>2.</td>
+                                            <td>Steering system including propeller and rudder — functional checks
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_2">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_2"
+                                                    onchange="toggleBox(this,'sc_txt_2')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_2" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_2"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 2b -->
+                                        <tr>
+                                            <td></td>
+                                            <td>Main Engine gauges &amp; alarms</td>
+                                            <td>
+                                                <select class="form-control" name="sc_2b">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_2b"
+                                                    onchange="toggleBox(this,'sc_txt_2b')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_2b" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_2b"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 3 -->
+                                        <tr>
+                                            <td>3.</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+
+                                        <!-- 4 -->
+                                        <tr>
+                                            <td>4.</td>
+                                            <td>
+                                                Battery:<br>
+                                                4.1 Terminal voltage (Pre and Post starting operation)<br>
+                                                4.2 Specific Gravity<br>
+                                                4.3 Electrolyte levels
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_4">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_4"
+                                                    onchange="toggleBox(this,'sc_txt_4')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_4" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_4"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 5 -->
+                                        <tr>
+                                            <td>5.</td>
+                                            <td>Battery charging mechanism including integrity of connectors /
+                                                battery charging sockets and associated switches</td>
+                                            <td>
+                                                <select class="form-control" name="sc_5">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_5"
+                                                    onchange="toggleBox(this,'sc_txt_5')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_5" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_5"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 6 -->
+                                        <tr>
+                                            <td>6.</td>
+                                            <td>Fuel system including tanks and associated piping</td>
+                                            <td>
+                                                <select class="form-control" name="sc_6">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_6"
+                                                    onchange="toggleBox(this,'sc_txt_6')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_6" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_6"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 7 -->
+                                        <tr>
+                                            <td>7.</td>
+                                            <td>Bilge Pump (Motor driven)</td>
+                                            <td>
+                                                <select class="form-control" name="sc_7">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_7"
+                                                    onchange="toggleBox(this,'sc_txt_7')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_7" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_7"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 8 -->
+                                        <tr>
+                                            <td>8.</td>
+                                            <td>Engine Cabinet &amp; Securing clips</td>
+                                            <td>
+                                                <select class="form-control" name="sc_8">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_8"
+                                                    onchange="toggleBox(this,'sc_txt_8')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_8" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_8"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 9 -->
+                                        <tr>
+                                            <td>9.</td>
+                                            <td>Bilge Pump (Hand operated)</td>
+                                            <td>
+                                                <select class="form-control" name="sc_9">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_9"
+                                                    onchange="toggleBox(this,'sc_txt_9')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_9" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_9"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 10 -->
+                                        <tr>
+                                            <td>10.</td>
+                                            <td>Status of Bilges</td>
+                                            <td>
+                                                <select class="form-control" name="sc_10">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_10"
+                                                    onchange="toggleBox(this,'sc_txt_10')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_10" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_10"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 11 -->
+                                        <tr>
+                                            <td>11.</td>
+                                            <td>Lights</td>
+                                            <td>
+                                                <select class="form-control" name="sc_11">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_11"
+                                                    onchange="toggleBox(this,'sc_txt_11')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_11" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_11"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 12 -->
+                                        <tr>
+                                            <td>12.</td>
+                                            <td>Horn</td>
+                                            <td>
+                                                <select class="form-control" name="sc_12">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_12"
+                                                    onchange="toggleBox(this,'sc_txt_12')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_12" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_12"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 13 -->
+                                        <tr>
+                                            <td>13.</td>
+                                            <td>Mast Light</td>
+                                            <td>
+                                                <select class="form-control" name="sc_13">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_13"
+                                                    onchange="toggleBox(this,'sc_txt_13')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_13" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_13"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 14 -->
+                                        <tr>
+                                            <td>14.</td>
+                                            <td>Side Light Port</td>
+                                            <td>
+                                                <select class="form-control" name="sc_14">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_14"
+                                                    onchange="toggleBox(this,'sc_txt_14')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_14" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_14"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 15 -->
+                                        <tr>
+                                            <td>15.</td>
+                                            <td>Side Light Stbd</td>
+                                            <td>
+                                                <select class="form-control" name="sc_15">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_15"
+                                                    onchange="toggleBox(this,'sc_txt_15')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_15" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_15"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 16 -->
+                                        <tr>
+                                            <td>16.</td>
+                                            <td>NUC Lights</td>
+                                            <td>
+                                                <select class="form-control" name="sc_16">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_16"
+                                                    onchange="toggleBox(this,'sc_txt_16')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_16" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_16"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 17 -->
+                                        <tr>
+                                            <td>17.</td>
+                                            <td>Search Light</td>
+                                            <td>
+                                                <select class="form-control" name="sc_17">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_17"
+                                                    onchange="toggleBox(this,'sc_txt_17')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_17" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_17"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 18 -->
+                                        <tr>
+                                            <td>18.</td>
+                                            <td>Fire &amp; Smoke Detector</td>
+                                            <td>
+                                                <select class="form-control" name="sc_18">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_18"
+                                                    onchange="toggleBox(this,'sc_txt_18')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_18" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_18"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 19 -->
+                                        <tr>
+                                            <td>19.</td>
+                                            <td>Navigation and Communication System</td>
+                                            <td>
+                                                <select class="form-control" name="sc_19">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_19"
+                                                    onchange="toggleBox(this,'sc_txt_19')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_19" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_19"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                        <!-- 20 -->
+                                        <tr>
+                                            <td>20.</td>
+                                            <td>Control System / Wiring including proper cleaning, sealing,
+                                                insulation, continuity</td>
+                                            <td>
+                                                <select class="form-control" name="sc_20">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                    <option>Not Applicable</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-control" name="sc_rem_20"
+                                                    onchange="toggleBox(this,'sc_txt_20')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with obs</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="sc_txt_20" class="toggle-box"><textarea class="form-control"
+                                                        name="sc_txt_val_20"></textarea></div>
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Result of Harbour Checks -->
+                            <div style="margin-top:14px;">
+                                <div class="sub-head" style="margin-bottom:10px;">Result of Harbour Checks</div>
+                                <select class="form-control" name="harbour_result" style="max-width:400px;"
+                                    onchange="toggleBox(this,'harbour_obs_box')">
+                                    <option value="">-- Select --</option>
+                                    <option value="SAT">SAT</option>
+                                    <option value="SAT with obs">SAT with Observations</option>
+                                    <option value="UNSAT">UNSAT</option>
+                                </select>
+                                <div id="harbour_obs_box" class="toggle-box" style="max-width:600px;">
+                                    <textarea class="form-control" name="harbour_result_obs"
+                                        placeholder="Enter observations..."></textarea>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- ===== SECTION: SEA TRIALS ===== -->
+                        <fieldset class="custom-fieldset">
+                            <legend class="text-uppercase">SHIP BORNE BOAT — SEA TRIALS</legend>
+
+                            <table class="info-tbl2" style="margin-top:10px;">
+                                <tr>
+                                    <td>Place</td>
+                                    <td><input class="form-control" name="sea_place" placeholder="Enter place"></td>
+                                    <td>Date</td>
+                                    <td><input type="date" class="form-control" name="sea_date"></td>
+                                </tr>
+                                <tr>
+                                    <td>Wind (knots)</td>
+                                    <td><input class="form-control" name="sea_wind"
+                                            placeholder="Enter wind speed in knots"></td>
+                                    <td>Sea State</td>
+                                    <td>
+                                        <select class="form-control" name="sea_state">
+                                            <option value="">-- Select --</option>
+                                            <option>Calm sea</option>
+                                            <option>SS 1</option>
+                                            <option>SS 2</option>
+                                            <option>SS 3</option>
+                                            <option>SS 4</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Boat Type</td>
+                                    <td>
+                                        <select class="form-control" name="sea_boat_type">
+                                            <option value="">-- Select --</option>
+                                            <option>CRRC</option>
+                                            <option>RHIB</option>
+                                            <option>FRP Boat</option>
+                                            <option>Dinghy</option>
+                                            <option>Other</option>
+                                        </select>
+                                    </td>
+                                    <td>Boat Regn No</td>
+                                    <td><input class="form-control" name="sea_boat_regn"
+                                            placeholder="Enter registration no."></td>
+                                </tr>
+                                <tr>
+                                    <td>Distance</td>
+                                    <td><input class="form-control" name="sea_distance" placeholder="Enter distance">
+                                    </td>
+                                    <td>Ship Representative</td>
+                                    <td>
+                                        <select class="form-control" name="sea_ship_rep">
+                                            <option value="">-- Select --</option>
+                                            <option>Boat Officer</option>
+                                            <option>HMO</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Trial Teams</td>
+                                    <td>
+                                        <select class="form-control" name="sea_ship_rep">
+                                            <option value="">-- Select --</option>
+                                            <option>HITU(V)</option>
+                                            <option>MTU(V)</option>
+                                            <option>ETMU(V)</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- LIGHT LOAD CONDITION -->
+                            <div style="margin-top:16px;">
+                                <div class="sec-head" style="margin-bottom:10px;">1. Light Load Condition</div>
+                                <p style="font-size:12px;color:#555;margin-bottom:12px;">Three to four crew, fuel
+                                    tank half filled (50%) and all basic equipment (ropes, anchor, paddles, signal
+                                    flags, torches, communication set, boat hooks, etc.)</p>
+
+                                <!-- Light Load 50% Power -->
+                                <div style="margin-bottom:18px;">
+                                    <div class="sub-head" style="margin-bottom:8px;">1.1. 50% Power</div>
+                                    <table class="speed-tbl">
+                                        <thead>
+                                            <tr>
+                                                <th rowspan="2">Ser No</th>
+                                                <th rowspan="2">Run</th>
+                                                <th rowspan="2">Engine Speed (RPM)</th>
+                                                <th colspan="2">Parameters</th>
+                                                <th rowspan="2">Speed by GPS (Knots)</th>
+                                            </tr>
+                                            <tr>
+                                                <th>Coolant Temp (°F/°C)</th>
+                                                <th>LO Pressure (bar)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>Up</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>Down</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>Up</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>4</td>
+                                                <td>Down</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <tr>
+                                        <td><b>Select Speed</b></td>
+                                        <td>
+                                            <select class="form-control" onchange="addSpeed(this)">
+                                                <option value="">-- Select Speed --</option>
+                                                <option value="1">Speed 1</option>
+                                                <option value="2">Speed 2</option>
+                                                <option value="3">Speed 3</option>
+                                                <option value="4">Speed 4</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Input box yaha show hoga -->
+                                    <tr>
+                                        <td colspan="2">
+                                            <div id="speedInputs"></div>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Average -->
+                                    <tr>
+                                        <td><b>Average Speed</b></td>
+                                        <td>
+                                            <input type="text" id="avg" class="form-control" readonly
+                                                placeholder="Auto calculated">
+                                        </td>
+                                    </tr>
+                                </div>
+
+                                <!-- Light Load 85% Power -->
+                                <div style="margin-bottom:18px;">
+                                    <div class="sub-head" style="margin-bottom:8px;">1.2. 85% Power</div>
+                                    <table class="speed-tbl">
+                                        <thead>
+                                            <tr>
+                                                <th rowspan="2">Ser No</th>
+                                                <th rowspan="2">Run</th>
+                                                <th rowspan="2">Engine Speed (RPM)</th>
+                                                <th colspan="2">Parameters</th>
+                                                <th rowspan="2">Speed by GPS (Knots)</th>
+                                            </tr>
+                                            <tr>
+                                                <th>Coolant Temp (°F/°C)</th>
+                                                <th>LO Pressure (bar)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>Up</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>Down</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>Up</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>4</td>
+                                                <td>Down</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <tr>
+                                        <td><b>Select Speed</b></td>
+                                        <td>
+                                            <select class="form-control" onchange="addSpeed(this)">
+                                                <option value="">-- Select Speed --</option>
+                                                <option value="1">Speed 1</option>
+                                                <option value="2">Speed 2</option>
+                                                <option value="3">Speed 3</option>
+                                                <option value="4">Speed 4</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Input box yaha show hoga -->
+                                    <tr>
+                                        <td colspan="2">
+                                            <div id="speedInputs"></div>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Average -->
+                                    <tr>
+                                        <td><b>Average Speed</b></td>
+                                        <td>
+                                            <input type="text" id="avg" class="form-control" readonly
+                                                placeholder="Auto calculated">
+                                        </td>
+                                    </tr>
+                                </div>
+                                <!-- Light Load 100% Power -->
+                                <div style="margin-bottom:18px;">
+                                    <div class="sub-head" style="margin-bottom:8px;">1.3. 100% Power</div>
+                                    <table class="speed-tbl">
+                                        <thead>
+                                            <tr>
+                                                <th rowspan="2">Ser No</th>
+                                                <th rowspan="2">Run</th>
+                                                <th rowspan="2">Engine Speed (RPM)</th>
+                                                <th colspan="2">Parameters</th>
+                                                <th rowspan="2">Speed by GPS (Knots)</th>
+                                            </tr>
+                                            <tr>
+                                                <th>Coolant Temp (°F/°C)</th>
+                                                <th>LO Pressure (bar)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>Up</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>Down</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>Up</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>4</td>
+                                                <td>Down</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <tr>
+                                        <td><b>Select Speed</b></td>
+                                        <td>
+                                            <select class="form-control" onchange="addSpeed(this)">
+                                                <option value="">-- Select Speed --</option>
+                                                <option value="1">Speed 1</option>
+                                                <option value="2">Speed 2</option>
+                                                <option value="3">Speed 3</option>
+                                                <option value="4">Speed 4</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Input box yaha show hoga -->
+                                    <tr>
+                                        <td colspan="2">
+                                            <div id="speedInputs"></div>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Average -->
+                                    <tr>
+                                        <td><b>Average Speed</b></td>
+                                        <td>
+                                            <input type="text" id="avg" class="form-control" readonly
+                                                placeholder="Auto calculated">
+                                        </td>
+                                    </tr>
+                                </div>
+
+
+
+                                <div style="margin-top:10px;">
+
+
+                                    <label style="font-size:13px;font-weight:500;">Remarks (Light Load):</label>
+                                    <p style="font-size:12px;color:#555;margin:5px 0;">On running the boat at full
+                                        throttle, it was observed that the engine achieved a maximum <strong
+                                            id="ll_max_up">—</strong> upstream &amp; <strong id="ll_max_down">—</strong>
+                                        downstream at sea. The speed trials were
+                                        carried out at 50% and 100% power by taking four runs at each speed (two
+                                        runs in each direction). The speed during each run was measured by GPS and
+                                        recorded.</p>
+                                    <select class="form-control" name="ll_result" style="max-width:350px;"
+                                        onchange="toggleBox(this,'ll_result_box')">
+                                        <option value="">-- Overall Result --</option>
+                                        <option>SAT</option>
+                                        <option>SAT with obs</option>
+                                        <option>UNSAT</option>
+                                    </select>
+                                    <div id="ll_result_box" class="toggle-box">
+                                        <textarea class="form-control" name="ll_result_obs"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FULL LOAD CONDITION -->
+                            <div style="margin-top:20px;">
+                                <div class="sec-head" style="margin-bottom:10px;">2. Full Load Condition</div>
+                                <p style="font-size:12px;color:#555;margin-bottom:12px;">Trials at full load
+                                    displacement with 100% fuel, 09 men onboard including crew and all basic
+                                    equipment.</p>
+
+                                <!-- Full Load 50% Power -->
+                                <div style="margin-bottom:18px;">
+                                    <div class="sub-head" style="margin-bottom:8px;">2.1 50% Power</div>
+                                    <table class="speed-tbl">
+                                        <thead>
+                                            <tr>
+                                                <th rowspan="2">Ser No</th>
+                                                <th rowspan="2">Run</th>
+                                                <th rowspan="2">Engine Speed (RPM)</th>
+                                                <th colspan="2">Parameters</th>
+                                                <th rowspan="2">Speed by GPS (Knots)</th>
+                                            </tr>
+                                            <tr>
+                                                <th>Coolant Temp (°F/°C)</th>
+                                                <th>LO Pressure (bar)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>Up</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>Down</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>Up</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>4</td>
+                                                <td>Down</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <tr>
+                                        <td><b>Select Speed</b></td>
+                                        <td>
+                                            <select class="form-control" onchange="addSpeed(this)">
+                                                <option value="">-- Select Speed --</option>
+                                                <option value="1">Speed 1</option>
+                                                <option value="2">Speed 2</option>
+                                                <option value="3">Speed 3</option>
+                                                <option value="4">Speed 4</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Input box yaha show hoga -->
+                                    <tr>
+                                        <td colspan="2">
+                                            <div id="speedInputs"></div>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Average -->
+                                    <tr>
+                                        <td><b>Average Speed</b></td>
+                                        <td>
+                                            <input type="text" id="avg" class="form-control" readonly
+                                                placeholder="Auto calculated">
+                                        </td>
+                                    </tr>
+                                </div>
+
+
+
+                                <!-- Full Load 85% Power -->
+                                <div style="margin-bottom:18px;">
+                                    <div class="sub-head" style="margin-bottom:8px;">2.2. 85% Power</div>
+                                    <table class="speed-tbl">
+                                        <thead>
+                                            <tr>
+                                                <th rowspan="2">Ser No</th>
+                                                <th rowspan="2">Run</th>
+                                                <th rowspan="2">Engine Speed (RPM)</th>
+                                                <th colspan="2">Parameters</th>
+                                                <th rowspan="2">Speed by GPS (Knots)</th>
+                                            </tr>
+                                            <tr>
+                                                <th>Coolant Temp (°F/°C)</th>
+                                                <th>LO Pressure (bar)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>Up</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>Down</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>Up</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>4</td>
+                                                <td>Down</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <tr>
+                                        <td><b>Select Speed</b></td>
+                                        <td>
+                                            <select class="form-control" onchange="addSpeed(this)">
+                                                <option value="">-- Select Speed --</option>
+                                                <option value="1">Speed 1</option>
+                                                <option value="2">Speed 2</option>
+                                                <option value="3">Speed 3</option>
+                                                <option value="4">Speed 4</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Input box yaha show hoga -->
+                                    <tr>
+                                        <td colspan="2">
+                                            <div id="speedInputs"></div>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Average -->
+                                    <tr>
+                                        <td><b>Average Speed</b></td>
+                                        <td>
+                                            <input type="text" id="avg" class="form-control" readonly
+                                                placeholder="Auto calculated">
+                                        </td>
+                                    </tr>
+                                </div>
+
+
+
+                                <!-- Full Load 100% Power -->
+                                <div style="margin-bottom:18px;">
+                                    <div class="sub-head" style="margin-bottom:8px;">2.3. 100% Power</div>
+                                    <table class="speed-tbl">
+                                        <thead>
+                                            <tr>
+                                                <th rowspan="2">Ser No</th>
+                                                <th rowspan="2">Run</th>
+                                                <th rowspan="2">Engine Speed (RPM)</th>
+                                                <th colspan="2">Parameters</th>
+                                                <th rowspan="2">Speed by GPS (Knots)</th>
+                                            </tr>
+                                            <tr>
+                                                <th>Coolant Temp (°F/°C)</th>
+                                                <th>LO Pressure (bar)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>Up</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>Down</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>Up</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>4</td>
+                                                <td>Down</td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="final_sea"
+                                                        onchange="toggleBox(this,'fs_box')">
+                                                        <option value="">-- Select --</option>
+
+                                                        <option>Enter numerical value</option>
+
+                                                    </select>
+
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <tr>
+                                        <td><b>Select Speed</b></td>
+                                        <td>
+                                            <select class="form-control" onchange="addSpeed(this)">
+                                                <option value="">-- Select Speed --</option>
+                                                <option value="1">Speed 1</option>
+                                                <option value="2">Speed 2</option>
+                                                <option value="3">Speed 3</option>
+                                                <option value="4">Speed 4</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Input box yaha show hoga -->
+                                    <tr>
+                                        <td colspan="2">
+                                            <div id="speedInputs"></div>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Average -->
+                                    <tr>
+                                        <td><b>Average Speed</b></td>
+                                        <td>
+                                            <input type="text" id="avg" class="form-control" readonly
+                                                placeholder="Auto calculated">
+                                        </td>
+                                    </tr>
+                                </div>
+
+
+
+                                <!-- Full Load Remarks -->
+                                <div style="margin-top:10px;">
+                                    <label style="font-size:13px;font-weight:500;">Remarks (Full Load):</label>
+                                    <p style="font-size:12px;color:#555;margin:5px 0;">On running the boat at full
+                                        throttle, it was observed that the engine achieved a maximum <strong
+                                            id="fl_max_up">—</strong> upstream &amp; <strong id="fl_max_down">—</strong>
+                                        downstream at sea.</p>
+                                    Speed in full load condition achieved:
+                                    <input class="form-control" name="fl_speed_achieved"
+                                        placeholder="Enter speed in knots" style="max-width:200px;margin-top:5px;">
+                                    <select class="form-control" name="fl_result"
+                                        style="max-width:350px;margin-top:8px;"
+                                        onchange="toggleBox(this,'fl_result_box')">
+                                        <option value="">-- Overall Result --</option>
+                                        <option>SAT</option>
+                                        <option>SAT with obs</option>
+                                        <option>UNSAT</option>
+                                    </select>
+                                    <div id="fl_result_box" class="toggle-box">
+                                        <textarea class="form-control" name="fl_result_obs"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Operational Checks Nav/Comm -->
+                            <div style="margin-top:20px;">
+                                <div class="sub-head" style="margin-bottom:10px;">3. Operational Checks of
+                                    Navigation and Communication Equipment</div>
+                                <select class="form-control" name="nav_comm_check" style="max-width:400px;"
+                                    onchange="toggleBox(this,'nav_comm_box')">
+                                    <option value="">-- Select --</option>
+                                    <option>SAT</option>
+                                    <option>SAT with Observations</option>
+                                    <option>UNSAT</option>
+                                </select>
+                                <div id="nav_comm_box" class="toggle-box" style="max-width:600px;">
+                                    <textarea class="form-control" name="nav_comm_obs"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Overall Trials Report -->
+                            <div style="margin-top:20px;">
+                                <div class="sub-head" style="margin-bottom:10px;">4. Overall Trials Report</div>
+                                <select class="form-control" name="overall_result" style="max-width:400px;"
+                                    onchange="toggleBox(this,'overall_box')">
+                                    <option value="">-- Select --</option>
+                                    <option>SAT</option>
+                                    <option>SAT with obs</option>
+                                    <option>UNSAT</option>
+                                </select>
+                                <div id="overall_box" class="toggle-box" style="max-width:600px;">
+                                    <div style="font-size:13px;margin-bottom:6px;">
+                                        Maximum speed achieved: <input class="form-control" name="max_speed_achieved"
+                                            placeholder="Enter value (knots)" style="display:inline-block;width:180px;">
+                                        &nbsp; as against (NCD 4003/PDI): <input type="file" name="doc_weigh"
+                                            style="width:100%;border:1px solid #ddd;border-radius:4px;padding:4px;font-size:12px;box-sizing:border-box;">
+                                    </div>
+                                    <!-- <input type="file" name="ref_doc"
+                                            style="width:100%;border:1px solid #ddd;border-radius:4px;padding:4px;font-size:12px;box-sizing:border-box;margin-top:6px;"> -->
+                                </div>
+
+                                <div style="margin-top:12px;">
+                                    <table class="info-tbl">
+                                        <tr>
+                                            <td>Harbour Checks</td>
+                                            <td>
+                                                <select class="form-control" name="final_harbour"
+                                                    onchange="toggleBox(this,'fh_box')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with Observations</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="fh_box" class="toggle-box"><textarea class="form-control"
+                                                        name="final_harbour_obs"></textarea></div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Sea Checks</td>
+                                            <td>
+                                                <select class="form-control" name="final_sea"
+                                                    onchange="toggleBox(this,'fs_box')">
+                                                    <option value="">-- Select --</option>
+                                                    <option>SAT</option>
+                                                    <option>SAT with Observations</option>
+                                                    <option>UNSAT</option>
+                                                </select>
+                                                <div id="fs_box" class="toggle-box"><textarea class="form-control"
+                                                        name="final_sea_obs"></textarea></div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Document Uploads -->
+                            <div style="margin-top:16px;">
+                                <div class="sub-head" style="margin-bottom:10px;">Document Uploads</div>
+                                <table class="info-tbl">
+                                    <tr>
+                                        <td>PDI</td>
+                                        <td><input type="file" name="doc_pdi"
+                                                style="width:100%;border:1px solid #ddd;border-radius:4px;padding:4px;font-size:12px;box-sizing:border-box;">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Weigh Report</td>
+                                        <td><input type="file" name="doc_weigh"
+                                                style="width:100%;border:1px solid #ddd;border-radius:4px;padding:4px;font-size:12px;box-sizing:border-box;">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Load Test Certificates</td>
+                                        <td><input type="file" name="doc_load"
+                                                style="width:100%;border:1px solid #ddd;border-radius:4px;padding:4px;font-size:12px;box-sizing:border-box;">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>ARH Certificates</td>
+                                        <td><input type="file" name="doc_arh"
+                                                style="width:100%;border:1px solid #ddd;border-radius:4px;padding:4px;font-size:12px;box-sizing:border-box;">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>BHS</td>
+                                        <td><input type="file" name="doc_bhs"
+                                                style="width:100%;border:1px solid #ddd;border-radius:4px;padding:4px;font-size:12px;box-sizing:border-box;">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Webbing Slings Certificate</td>
+                                        <td><input type="file" name="doc_webbing"
+                                                style="width:100%;border:1px solid #ddd;border-radius:4px;padding:4px;font-size:12px;box-sizing:border-box;">
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </fieldset>
+
+
+
+                        <div style="text-align:center; margin-top:10px;">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+{% endblock content %}
+
+{% block js %}
+<script>
+    function toggleBox(select, id) {
+        var box = document.getElementById(id);
+        if (box) {
+            var v = select.value;
+            box.style.display = (v === 'UNSAT' || v === 'SAT with obs' || v === 'SAT with Observations' || v === 'Not Held' || v === 'Held & Not Updated') ? 'block' : 'none';
+        }
+    }
+
+    function calcAvg(prefix) {
+        var total = 0, count = 0;
+        for (var i = 1; i <= 4; i++) {
+            var el = document.querySelector('[name="' + prefix + '_speed_' + i + '"]');
+            if (el && el.value !== '') {
+                var v = parseFloat(el.value);
+                if (!isNaN(v)) { total += v; count++; }
+            }
+        }
+        var avgEl = document.getElementById(prefix + '_avg');
+        var sumEl = document.getElementById(prefix + '_sum');
+        if (avgEl) avgEl.textContent = count === 4 ? (total / 4).toFixed(2) : '—';
+        if (sumEl) sumEl.textContent = count > 0 ? total.toFixed(2) : '—';
+    }
+
+    let speeds = {};
+
+    function addSpeed(select) {
+
+        let val = select.value;
+        if (!val) return;
+
+        let container = document.getElementById("speedInputs");
+
+        // agar already exist hai to dobara mat banao
+        if (document.getElementById("speed" + val)) return;
+
+        let div = document.createElement("div");
+        div.style.marginBottom = "5px";
+
+        div.innerHTML = `
+    <label>Speed ${val}</label>
+    <input type="number" id="speed${val}" class="form-control"
+      oninput="updateSpeed(${val})">
+  `;
+
+        container.appendChild(div);
+    }
+
+    function updateSpeed(num) {
+
+        let value = parseFloat(document.getElementById("speed" + num).value) || 0;
+        speeds[num] = value;
+
+        calcAvg();
+    }
+
+    function calcAvg() {
+
+        let values = Object.values(speeds);
+
+        if (values.length === 0) {
+            document.getElementById("avg").value = "";
+            return;
+        }
+
+        let sum = values.reduce((a, b) => a + b, 0);
+        let avg = sum / values.length;
+
+        document.getElementById("avg").value = avg.toFixed(2) + " Knots";
+    }
+
+</script>
+{% endblock js %}

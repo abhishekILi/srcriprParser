@@ -1,0 +1,5373 @@
+{
+  "formId": "submarine_ohmi",
+  "title": "ONBOARD HULL MAINTENANCE INSPECTION (OHMI) – IN SUBMARINE",
+  "sourceFile": "Submarine_OHMI.html",
+  "sections": [
+    {
+      "id": "section_1",
+      "title": "Section 1",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "select",
+          "name": "sub_class",
+          "label": "Class of Submarine *",
+          "required": true,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Kilo Class",
+              "value": "Kilo Class"
+            },
+            {
+              "label": "Scorpène Class",
+              "value": "Scorpene Class"
+            },
+            {
+              "label": "Shishumar Class",
+              "value": "Shishumar Class"
+            },
+            {
+              "label": "Arihant Class",
+              "value": "Arihant Class"
+            },
+            {
+              "label": "Foreign Visiting",
+              "value": "Foreign Visiting"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "select",
+          "name": "submarine",
+          "label": "Submarine *",
+          "required": true,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "INS Sindhurakshak",
+              "value": "INS Sindhurakshak"
+            },
+            {
+              "label": "INS Sindhushastra",
+              "value": "INS Sindhushastra"
+            },
+            {
+              "label": "INS Chakra",
+              "value": "INS Chakra"
+            },
+            {
+              "label": "INS Arihant",
+              "value": "INS Arihant"
+            },
+            {
+              "label": "INS Kalvari",
+              "value": "INS Kalvari"
+            },
+            {
+              "label": "INS Khanderi",
+              "value": "INS Khanderi"
+            },
+            {
+              "label": "INS Karanj",
+              "value": "INS Karanj"
+            },
+            {
+              "label": "INS Vela",
+              "value": "INS Vela"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "date",
+          "name": "date_trials",
+          "label": "Date of Conduct of Trials *",
+          "required": true,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "select",
+          "name": "place_trials",
+          "label": "Place of Conduct of Trials *",
+          "required": true,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Mumbai",
+              "value": "Mumbai"
+            },
+            {
+              "label": "Visakhapatnam",
+              "value": "Visakhapatnam"
+            },
+            {
+              "label": "Kochi",
+              "value": "Kochi"
+            },
+            {
+              "label": "Karwar",
+              "value": "Karwar"
+            },
+            {
+              "label": "Sri Vijayapuram",
+              "value": "Sri Vijayapuram"
+            },
+            {
+              "label": "Porbandar",
+              "value": "Porbandar"
+            },
+            {
+              "label": "Okha",
+              "value": "Okha"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "textarea",
+          "name": "authority_text",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "rows": 1
+        },
+        {
+          "type": "date",
+          "name": "authority_date",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "input",
+          "name": "authority_pdf",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "check_list_part_1",
+      "title": "CHECK LIST (Rows 1-40)",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "check_list_matrix_1_part_1",
+          "sectionType": "matrixTable",
+          "title": "CHECK LIST (Rows 1-40)",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Equipment / System (a)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Description of Inspection (b)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observations (c)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarks (d)",
+                "colspan": 2,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "check_list_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "1",
+                  "colspan": 1,
+                  "rowspan": 8,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "WT / GT Integrity",
+                  "colspan": 1,
+                  "rowspan": 8,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_1_cell_3_static",
+                  "type": "label",
+                  "value": "a.Date of last vacuum test undertaken (Not to exceed 27 months)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_1_cell_4_vac_test_date",
+                  "key": "vac_test_date",
+                  "type": "date",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_1_cell_5_vac_test_status",
+                  "key": "vac_test_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "b.Load Test Certificate",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_2_cell_2_load_cert_pdf",
+                  "key": "load_cert_pdf",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_2_cell_3_static",
+                  "type": "label",
+                  "value": "—",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "c.Vacuum achieved upto 20 mm (Numeric value in mm)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_3_cell_2_vac_value_mm",
+                  "key": "vac_value_mm",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Value in mm",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_3_cell_3_vac_value_status",
+                  "key": "vac_value_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "d.Leakages / defects observed if any",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_4_cell_2_leakages",
+                  "key": "leakages",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_4_cell_3_leakages_status",
+                  "key": "leakages_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_5",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "e.Structural defects on doors / hatches / flap",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_5_cell_2_struct_defects",
+                  "key": "struct_defects",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_5_cell_3_struct_defects_status",
+                  "key": "struct_defects_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_6",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "f.Condition of rubber seals",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_6_cell_2_rubber_seals",
+                  "key": "rubber_seals",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_6_cell_3_rubber_seals_status",
+                  "key": "rubber_seals_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_7",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_7_cell_1_static",
+                  "type": "serial",
+                  "value": "g.Condition of Joints / surfaces of assembly hatch and soft patch",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_7_cell_2_joints_cond",
+                  "key": "joints_cond",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_7_cell_3_joints_cond_status",
+                  "key": "joints_cond_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_8",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_8_cell_1_static",
+                  "type": "serial",
+                  "value": "h.Tightness test for all compartments and conning tower",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_8_cell_2_tightness_test",
+                  "key": "tightness_test",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_8_cell_3_tightness_test_status",
+                  "key": "tightness_test_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_9",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_9_cell_1_static",
+                  "type": "serial",
+                  "value": "2",
+                  "colspan": 1,
+                  "rowspan": 6,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_9_cell_2_static",
+                  "type": "label",
+                  "value": "Books & Records",
+                  "colspan": 1,
+                  "rowspan": 6,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_9_cell_3_static",
+                  "type": "label",
+                  "value": "a.Hull Maintenance",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_9_cell_4_book_hull",
+                  "key": "book_hull",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Held and Updated",
+                      "value": "Held and updated"
+                    },
+                    {
+                      "label": "Held Not Updated",
+                      "value": "Held not updated"
+                    },
+                    {
+                      "label": "Not Held",
+                      "value": "Not held"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_9_cell_5_book_hull_status",
+                  "key": "book_hull_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_10",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_10_cell_1_static",
+                  "type": "serial",
+                  "value": "b.Weight Monitoring",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_10_cell_2_book_weight",
+                  "key": "book_weight",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Held and Updated",
+                      "value": "Held and updated"
+                    },
+                    {
+                      "label": "Held Not Updated",
+                      "value": "Held not updated"
+                    },
+                    {
+                      "label": "Not Held",
+                      "value": "Not held"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_10_cell_3_book_weight_status",
+                  "key": "book_weight_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_11",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_11_cell_1_static",
+                  "type": "serial",
+                  "value": "c.Rough Defect",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_11_cell_2_book_rough",
+                  "key": "book_rough",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Held and Updated",
+                      "value": "Held and updated"
+                    },
+                    {
+                      "label": "Held Not Updated",
+                      "value": "Held not updated"
+                    },
+                    {
+                      "label": "Not Held",
+                      "value": "Not held"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_11_cell_3_book_rough_status",
+                  "key": "book_rough_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_12",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_12_cell_1_static",
+                  "type": "serial",
+                  "value": "d.Master Defect",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_12_cell_2_book_master",
+                  "key": "book_master",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Held and Updated",
+                      "value": "Held and updated"
+                    },
+                    {
+                      "label": "Held Not Updated",
+                      "value": "Held not updated"
+                    },
+                    {
+                      "label": "Not Held",
+                      "value": "Not held"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_12_cell_3_book_master_status",
+                  "key": "book_master_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_13",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_13_cell_1_static",
+                  "type": "serial",
+                  "value": "e.Docking / Undocking",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_13_cell_2_book_docking",
+                  "key": "book_docking",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Held and Updated",
+                      "value": "Held and updated"
+                    },
+                    {
+                      "label": "Held Not Updated",
+                      "value": "Held not updated"
+                    },
+                    {
+                      "label": "Not Held",
+                      "value": "Not held"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_13_cell_3_book_docking_status",
+                  "key": "book_docking_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_14",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_14_cell_1_static",
+                  "type": "serial",
+                  "value": "f.Stability Booklet",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_14_cell_2_book_stability",
+                  "key": "book_stability",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Held and Updated",
+                      "value": "Held and updated"
+                    },
+                    {
+                      "label": "Held Not Updated",
+                      "value": "Held not updated"
+                    },
+                    {
+                      "label": "Not Held",
+                      "value": "Not held"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_14_cell_3_book_stability_status",
+                  "key": "book_stability_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_15",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_15_cell_1_static",
+                  "type": "serial",
+                  "value": "3",
+                  "colspan": 1,
+                  "rowspan": 40,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_15_cell_2_static",
+                  "type": "label",
+                  "value": "Defect History / Structure / Location",
+                  "colspan": 1,
+                  "rowspan": 40,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_15_cell_3_static",
+                  "type": "label",
+                  "value": "a.Known / projected defects compartments / tanks",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_15_cell_4_known_defects",
+                  "key": "known_defects",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_15_cell_5_known_defects_status",
+                  "key": "known_defects_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_16",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_16_cell_1_static",
+                  "type": "serial",
+                  "value": "b.Date of last OHMI inspection by HITU",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_16_cell_2_static",
+                  "type": "label",
+                  "value": "—",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_16_cell_3_last_ohmi_date",
+                  "key": "last_ohmi_date",
+                  "type": "date",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_17",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_17_cell_1_static",
+                  "type": "serial",
+                  "value": "c.Observations pending liquidation of last OHMI",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_17_cell_2_pending_obs",
+                  "key": "pending_obs",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_17_cell_3_pending_obs_txt",
+                  "key": "pending_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Details of pending observations...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_18",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_18_cell_1_static",
+                  "type": "serial",
+                  "value": "d. Outer Casing",
+                  "colspan": 4,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_19",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_19_cell_1_static",
+                  "type": "serial",
+                  "value": "(i) Preservation standards",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_19_cell_2_oc_preservation",
+                  "key": "oc_preservation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_19_cell_3_oc_preservation_status",
+                  "key": "oc_preservation_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_20",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_20_cell_1_static",
+                  "type": "serial",
+                  "value": "(ii) Rusting / Corrosion",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_20_cell_2_oc_rusting",
+                  "key": "oc_rusting",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_20_cell_3_oc_rusting_obs_txt",
+                  "key": "oc_rusting_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_21",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_21_cell_1_static",
+                  "type": "serial",
+                  "value": "(iii) Structural Defects",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_21_cell_2_oc_struct",
+                  "key": "oc_struct",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_21_cell_3_oc_struct_obs_txt",
+                  "key": "oc_struct_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_22",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_22_cell_1_static",
+                  "type": "serial",
+                  "value": "(iv) Miscellaneous",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_22_cell_2_oc_misc",
+                  "key": "oc_misc",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_22_cell_3_oc_misc_obs_txt",
+                  "key": "oc_misc_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_23",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_23_cell_1_static",
+                  "type": "serial",
+                  "value": "e. Internal Compartments",
+                  "colspan": 4,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_24",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_24_cell_1_static",
+                  "type": "serial",
+                  "value": "(i) Preservation standards",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_24_cell_2_ic_preservation",
+                  "key": "ic_preservation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_24_cell_3_ic_preservation_status",
+                  "key": "ic_preservation_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_25",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_25_cell_1_static",
+                  "type": "serial",
+                  "value": "(ii) Rusting / Corrosion",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_25_cell_2_ic_rusting",
+                  "key": "ic_rusting",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_25_cell_3_ic_rusting_obs_txt",
+                  "key": "ic_rusting_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_26",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_26_cell_1_static",
+                  "type": "serial",
+                  "value": "(iii) Structural Defects",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_26_cell_2_ic_struct",
+                  "key": "ic_struct",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_26_cell_3_ic_struct_obs_txt",
+                  "key": "ic_struct_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_27",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_27_cell_1_static",
+                  "type": "serial",
+                  "value": "f. Wet Compartments",
+                  "colspan": 4,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_28",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_28_cell_1_static",
+                  "type": "serial",
+                  "value": "(i) Preservation standards",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_28_cell_2_wc_preservation",
+                  "key": "wc_preservation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_28_cell_3_wc_preservation_status",
+                  "key": "wc_preservation_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with Observation",
+                      "value": "SAT with observation"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_29",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_29_cell_1_static",
+                  "type": "serial",
+                  "value": "(ii) Rusting / Corrosion",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_29_cell_2_wc_rusting",
+                  "key": "wc_rusting",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_29_cell_3_wc_rusting_obs_txt",
+                  "key": "wc_rusting_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_30",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_30_cell_1_static",
+                  "type": "serial",
+                  "value": "(iii) Structural Defects",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_30_cell_2_wc_struct",
+                  "key": "wc_struct",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_30_cell_3_wc_struct_obs_txt",
+                  "key": "wc_struct_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_31",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_31_cell_1_static",
+                  "type": "serial",
+                  "value": "g. Tank Tops / Free Flood Areas",
+                  "colspan": 4,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_32",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_32_cell_1_static",
+                  "type": "serial",
+                  "value": "(i) Preservation standards",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_32_cell_2_tt_preservation",
+                  "key": "tt_preservation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_32_cell_3_tt_preservation_status",
+                  "key": "tt_preservation_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_33",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_33_cell_1_static",
+                  "type": "serial",
+                  "value": "(ii) Rusting / Corrosion",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_33_cell_2_tt_rusting",
+                  "key": "tt_rusting",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_33_cell_3_tt_rusting_obs_txt",
+                  "key": "tt_rusting_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_34",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_34_cell_1_static",
+                  "type": "serial",
+                  "value": "(iii) Structural Defects",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_34_cell_2_tt_struct",
+                  "key": "tt_struct",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_34_cell_3_tt_struct_obs_txt",
+                  "key": "tt_struct_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_35",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_35_cell_1_static",
+                  "type": "serial",
+                  "value": "h. Machinery Compartments",
+                  "colspan": 4,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_36",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_36_cell_1_static",
+                  "type": "serial",
+                  "value": "(i) Preservation standards",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_36_cell_2_mc_preservation",
+                  "key": "mc_preservation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_36_cell_3_mc_preservation_status",
+                  "key": "mc_preservation_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with Observation",
+                      "value": "SAT with observation"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_37",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_37_cell_1_static",
+                  "type": "serial",
+                  "value": "(ii) Rusting / Corrosion",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_37_cell_2_mc_rusting",
+                  "key": "mc_rusting",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_37_cell_3_mc_rusting_obs_txt",
+                  "key": "mc_rusting_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_38",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_38_cell_1_static",
+                  "type": "serial",
+                  "value": "(iii) General Bilge Hygiene",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_38_cell_2_mc_bilge",
+                  "key": "mc_bilge",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_38_cell_3_mc_bilge_obs_txt",
+                  "key": "mc_bilge_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_39",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_39_cell_1_static",
+                  "type": "serial",
+                  "value": "(iv) Deck Coverings",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_39_cell_2_mc_deck",
+                  "key": "mc_deck",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "NA",
+                      "value": "NA"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_39_cell_3_mc_deck_obs_txt",
+                  "key": "mc_deck_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_40",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_40_cell_1_static",
+                  "type": "serial",
+                  "value": "(v) Structural Defects",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_40_cell_2_mc_struct",
+                  "key": "mc_struct",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_40_cell_3_mc_struct_obs_txt",
+                  "key": "mc_struct_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "check_list_part_2",
+      "title": "CHECK LIST (Rows 41-78)",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "check_list_matrix_1_part_2",
+          "sectionType": "matrixTable",
+          "title": "CHECK LIST (Rows 41-78)",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Equipment / System (a)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Description of Inspection (b)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observations (c)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarks (d)",
+                "colspan": 2,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "check_list_matrix_1_row_41",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_41_cell_1_static",
+                  "type": "serial",
+                  "value": "j. Battery Pits",
+                  "colspan": 4,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_42",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_42_cell_1_static",
+                  "type": "serial",
+                  "value": "(i) Paint Scheme",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_42_cell_2_bp_paint",
+                  "key": "bp_paint",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "EP I",
+                      "value": "EP I"
+                    },
+                    {
+                      "label": "EP II",
+                      "value": "EP II"
+                    },
+                    {
+                      "label": "V-61",
+                      "value": "V-61"
+                    },
+                    {
+                      "label": "IAW SCI 050806",
+                      "value": "IAW SCI 050806"
+                    },
+                    {
+                      "label": "Any Other",
+                      "value": "Other"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_42_cell_3_bp_paint_other_txt",
+                  "key": "bp_paint_other_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Specify paint scheme...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_43",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_43_cell_1_static",
+                  "type": "serial",
+                  "value": "(ii) Date of application / weather in-date – Fwd Battery Pit",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_43_cell_2_static",
+                  "type": "label",
+                  "value": "Fwd Battery Pit",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_43_cell_3_bp_fwd_date",
+                  "key": "bp_fwd_date",
+                  "type": "date",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_44",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_44_cell_1_static",
+                  "type": "serial",
+                  "value": "Date of application / weather in-date – Aft Battery Pit",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_44_cell_2_static",
+                  "type": "label",
+                  "value": "Aft Battery Pit",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_44_cell_3_bp_aft_date",
+                  "key": "bp_aft_date",
+                  "type": "date",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_45",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_45_cell_1_static",
+                  "type": "serial",
+                  "value": "(iii) Details of defects (if any)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_45_cell_2_bp_defects",
+                  "key": "bp_defects",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_45_cell_3_bp_defects_obs_txt",
+                  "key": "bp_defects_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_46",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_46_cell_1_static",
+                  "type": "serial",
+                  "value": "k. Vacuum Test of Battery Pits",
+                  "colspan": 4,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_47",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_47_cell_1_vac_open_loop_app",
+                  "key": "vac_open_loop_app",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Applicable?--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Applicable",
+                      "value": "Applicable"
+                    },
+                    {
+                      "label": "Not Applicable",
+                      "value": "Not Applicable"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_47_cell_2_vac_open_loop_val",
+                  "key": "vac_open_loop_val",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Pressure value (mm)",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_47_cell_3_vac_open_loop_status",
+                  "key": "vac_open_loop_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_48",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_48_cell_1_vac_closed_loop_app",
+                  "key": "vac_closed_loop_app",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Applicable?--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Applicable",
+                      "value": "Applicable"
+                    },
+                    {
+                      "label": "Not Applicable",
+                      "value": "Not Applicable"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_48_cell_2_vac_closed_loop_val",
+                  "key": "vac_closed_loop_val",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Pressure value (mm)",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_48_cell_3_vac_closed_loop_status",
+                  "key": "vac_closed_loop_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_49",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_49_cell_1_static",
+                  "type": "serial",
+                  "value": "l. Tanks (Internal and External)",
+                  "colspan": 4,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_50",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_50_cell_1_static",
+                  "type": "serial",
+                  "value": "(i) Paint Scheme",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_50_cell_2_tank_paint",
+                  "key": "tank_paint",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--As per Paint Masters--",
+                      "value": ""
+                    },
+                    {
+                      "label": "EP I",
+                      "value": "EP I"
+                    },
+                    {
+                      "label": "EP II",
+                      "value": "EP II"
+                    },
+                    {
+                      "label": "V-61",
+                      "value": "V-61"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 3,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_51",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_51_cell_1_static",
+                  "type": "serial",
+                  "value": "(ii) Date of application / weather in-date (multiple tanks / compartments)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_51_cell_2_tank_date_1",
+                  "key": "tank_date_1",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_51_cell_3_tank_compartments",
+                  "key": "tank_compartments",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "List compartments / tanks...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_52",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_52_cell_1_static",
+                  "type": "serial",
+                  "value": "(iii) Details of defects (if any)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_52_cell_2_tank_defects",
+                  "key": "tank_defects",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_52_cell_3_tank_defects_obs_txt",
+                  "key": "tank_defects_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_53",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_53_cell_1_static",
+                  "type": "serial",
+                  "value": "m. Solid Ballast Distribution",
+                  "colspan": 4,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_54",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_54_cell_1_static",
+                  "type": "serial",
+                  "value": "Solid Ballast redistribution last carried out with details / locations / Authority",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_54_cell_2_solid_ballast",
+                  "key": "solid_ballast",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_54_cell_3_solid_ballast_obs_txt",
+                  "key": "solid_ballast_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Details / locations / authority...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_55",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_55_cell_1_static",
+                  "type": "serial",
+                  "value": "4",
+                  "colspan": 1,
+                  "rowspan": 3,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_55_cell_2_static",
+                  "type": "label",
+                  "value": "Towing / Mooring Arrangement",
+                  "colspan": 1,
+                  "rowspan": 3,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_55_cell_3_static",
+                  "type": "label",
+                  "value": "Towing Hook – Detailed report placed at Annexure I",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_55_cell_4_misc_fittings_obs",
+                  "key": "misc_fittings_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " Detailed report placed at Annexure I.",
+                  "colspan": 3,
+                  "rowspan": 7,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_56",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_56_cell_1_static",
+                  "type": "serial",
+                  "value": "Towing Pendant – Detailed report placed at Annexure I",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_57",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_57_cell_1_static",
+                  "type": "serial",
+                  "value": "Towing Rope – Detailed report placed at Annexure I",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_58",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_58_cell_1_static",
+                  "type": "serial",
+                  "value": "5",
+                  "colspan": 1,
+                  "rowspan": 10,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_58_cell_2_static",
+                  "type": "label",
+                  "value": "Miscellaneous Hull Fittings",
+                  "colspan": 1,
+                  "rowspan": 10,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_58_cell_3_static",
+                  "type": "label",
+                  "value": "Bollards",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_59",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_59_cell_1_static",
+                  "type": "serial",
+                  "value": "Cleats",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_60",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_60_cell_1_static",
+                  "type": "serial",
+                  "value": "Fairleads",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_61",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_61_cell_1_static",
+                  "type": "serial",
+                  "value": "Cable Clench",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_62",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_62_cell_1_static",
+                  "type": "serial",
+                  "value": "WT Doors / Hatches",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_62_cell_2_misc_fittings_rem",
+                  "key": "misc_fittings_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Detailed report placed at Annexure II. ",
+                  "colspan": 3,
+                  "rowspan": 2,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_63",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_63_cell_1_static",
+                  "type": "serial",
+                  "value": "GT Doors / Hatch",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_64",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_64_cell_1_static",
+                  "type": "serial",
+                  "value": "Life saving Equipment",
+                  "colspan": 1,
+                  "rowspan": 4,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_64_cell_2_lj_hdlj_held",
+                  "key": "lj_hdlj_held",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Held",
+                      "value": "Held"
+                    },
+                    {
+                      "label": "Not Held",
+                      "value": "Not held"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_64_cell_3_lj_hdlj_qty",
+                  "key": "lj_hdlj_qty",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Qty",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_64_cell_4_lj_hdlj_svc_date",
+                  "key": "lj_hdlj_svc_date",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_65",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_65_cell_1_lj_gslj_held",
+                  "key": "lj_gslj_held",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Held",
+                      "value": "Held"
+                    },
+                    {
+                      "label": "Not Held",
+                      "value": "Not held"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_65_cell_2_lj_gslj_qty",
+                  "key": "lj_gslj_qty",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Qty",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_65_cell_3_lj_gslj_svc_date",
+                  "key": "lj_gslj_svc_date",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_66",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_66_cell_1_static",
+                  "type": "serial",
+                  "value": "Life Rafts",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_66_cell_2_life_rafts_qty",
+                  "key": "life_rafts_qty",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Qty held (0 = Not held)",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_66_cell_3_life_rafts_svc_date",
+                  "key": "life_rafts_svc_date",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_67",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_67_cell_1_escape_suits_app",
+                  "key": "escape_suits_app",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Applicable",
+                      "value": "Applicable"
+                    },
+                    {
+                      "label": "Not Applicable",
+                      "value": "Not Applicable"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_67_cell_2_escape_suits_held",
+                  "key": "escape_suits_held",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Held?--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Held",
+                      "value": "Held"
+                    },
+                    {
+                      "label": "Not Held",
+                      "value": "Not held"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_67_cell_3_escape_suits_svc_date",
+                  "key": "escape_suits_svc_date",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_68",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_68_cell_1_static",
+                  "type": "serial",
+                  "value": "6",
+                  "colspan": 1,
+                  "rowspan": 5,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_68_cell_2_static",
+                  "type": "label",
+                  "value": "Mooring Capstan / Windlass",
+                  "colspan": 1,
+                  "rowspan": 5,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_68_cell_3_static",
+                  "type": "label",
+                  "value": "Operational state (Ops / Non-ops) – Detailed report placed at Annexure III",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_68_cell_4_capstan_ops_rem",
+                  "key": "capstan_ops_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " Detailed report placed at Annexure III.",
+                  "colspan": 3,
+                  "rowspan": 5,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_69",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_69_cell_1_static",
+                  "type": "serial",
+                  "value": "Periodic maintenance (Preservation / greasing)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_70",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_70_cell_1_static",
+                  "type": "serial",
+                  "value": "Check off list for operation",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_71",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_71_cell_1_static",
+                  "type": "serial",
+                  "value": "Crew proficiency",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_72",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_72_cell_1_static",
+                  "type": "serial",
+                  "value": "Detail of Defect if any",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_73",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_73_cell_1_static",
+                  "type": "serial",
+                  "value": "7",
+                  "colspan": 1,
+                  "rowspan": 4,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_73_cell_2_static",
+                  "type": "label",
+                  "value": "Indicator Buoy",
+                  "colspan": 1,
+                  "rowspan": 4,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_73_cell_3_static",
+                  "type": "label",
+                  "value": "Preservation status",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_73_cell_4_ib_preservation",
+                  "key": "ib_preservation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_73_cell_5_ib_preservation_status",
+                  "key": "ib_preservation_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_74",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_74_cell_1_static",
+                  "type": "serial",
+                  "value": "Condition of Lugs during Survey",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_74_cell_2_ib_lugs",
+                  "key": "ib_lugs",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_74_cell_3_ib_lugs_obs_txt",
+                  "key": "ib_lugs_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_75",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_75_cell_1_static",
+                  "type": "serial",
+                  "value": "Condition of Releasing / cutting mechanism",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_75_cell_2_ib_release",
+                  "key": "ib_release",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_75_cell_3_ib_release_obs_txt",
+                  "key": "ib_release_obs_txt",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_76",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_76_cell_1_static",
+                  "type": "serial",
+                  "value": "Last Survey / Routine undertaken",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_76_cell_2_static",
+                  "type": "label",
+                  "value": "—",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_76_cell_3_ib_last_survey_date",
+                  "key": "ib_last_survey_date",
+                  "type": "date",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_77",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_77_cell_1_static",
+                  "type": "serial",
+                  "value": "—",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_77_cell_2_static",
+                  "type": "label",
+                  "value": "Overall Remarks",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_77_cell_3_overall_status",
+                  "key": "overall_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    },
+                    {
+                      "label": "SAT with Observations",
+                      "value": "SAT with observations"
+                    }
+                  ],
+                  "colspan": 4,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_78",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_78_cell_1_static",
+                  "type": "serial",
+                  "value": "—",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_78_cell_2_static",
+                  "type": "label",
+                  "value": "Any Other Observations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_78_cell_3_other_obs",
+                  "key": "other_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter any other observations (alphanumeric)...",
+                  "colspan": 4,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "annexure_i_emergency_towing_arrangements_part_1",
+      "title": "Annexure I – Emergency Towing Arrangements - Section 1",
+      "sectionType": "hybrid",
+      "fields": [],
+      "tables": [
+        {
+          "id": "annexure_i_emergency_towing_arrangements_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "1. Towing Chain",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Parameter",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Value",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarks",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "annexure_i_emergency_towing_arrangements_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Size in mm",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_1_row_1_cell_3_tc_size_mm",
+                  "key": "tc_size_mm",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "mm",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_1_row_1_cell_4_tc_visual_status",
+                  "key": "tc_visual_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Visual Inspection--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 4,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "annexure_i_emergency_towing_arrangements_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Length in m",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_1_row_2_cell_3_tc_length_m",
+                  "key": "tc_length_m",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "m",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "annexure_i_emergency_towing_arrangements_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Breaking Load MN (tf)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_1_row_3_cell_3_tc_breaking_load",
+                  "key": "tc_breaking_load",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "MN(tf)",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "annexure_i_emergency_towing_arrangements_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "d",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Mass, Kg",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_1_row_4_cell_3_tc_mass_kg",
+                  "key": "tc_mass_kg",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "kg",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        },
+        {
+          "id": "annexure_i_emergency_towing_arrangements_matrix_2",
+          "sectionType": "matrixTable",
+          "title": "2. Steel Tow Line",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Parameter",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Value",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarks",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "annexure_i_emergency_towing_arrangements_matrix_2_row_1",
+              "cells": [
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_2_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_2_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Diameter in mm",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_2_row_1_cell_3_stl_dia_mm",
+                  "key": "stl_dia_mm",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "mm",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_2_row_1_cell_4_stl_visual_status",
+                  "key": "stl_visual_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Visual Inspection--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 4,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "annexure_i_emergency_towing_arrangements_matrix_2_row_2",
+              "cells": [
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_2_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_2_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Length in m",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_2_row_2_cell_3_stl_length_m",
+                  "key": "stl_length_m",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "m",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "annexure_i_emergency_towing_arrangements_matrix_2_row_3",
+              "cells": [
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_2_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_2_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Breaking Load MN (tf)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_2_row_3_cell_3_stl_breaking_load",
+                  "key": "stl_breaking_load",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "MN(tf)",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "annexure_i_emergency_towing_arrangements_matrix_2_row_4",
+              "cells": [
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_2_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "d",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_2_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Mass, Kg",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_2_row_4_cell_3_stl_mass_kg",
+                  "key": "stl_mass_kg",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "kg",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        },
+        {
+          "id": "annexure_i_emergency_towing_arrangements_matrix_3",
+          "sectionType": "matrixTable",
+          "title": "3. Check Release Mechanism of Towing Hook under Load of 3 TF (Thrice)",
+          "topHeaders": [
+            [
+              {
+                "label": "No of Check",
+                "colspan": 1,
+                "rowspan": 2,
+                "align": "center"
+              },
+              {
+                "label": "Towing Hook Release Mechanism",
+                "colspan": 2,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarks",
+                "colspan": 1,
+                "rowspan": 2,
+                "align": "center"
+              }
+            ],
+            [
+              {
+                "label": "Manual Drive",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Pneumatic Machine",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "annexure_i_emergency_towing_arrangements_matrix_3_row_1",
+              "cells": [
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_3_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_3_row_1_cell_2_hook_a_manual",
+                  "key": "hook_a_manual",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_3_row_1_cell_3_hook_a_pneumatic",
+                  "key": "hook_a_pneumatic",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_3_row_1_cell_4_hook_rem_a",
+                  "key": "hook_rem_a",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "annexure_i_emergency_towing_arrangements_matrix_3_row_2",
+              "cells": [
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_3_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_3_row_2_cell_2_hook_b_manual",
+                  "key": "hook_b_manual",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_3_row_2_cell_3_hook_b_pneumatic",
+                  "key": "hook_b_pneumatic",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_3_row_2_cell_4_hook_rem_b",
+                  "key": "hook_rem_b",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "annexure_i_emergency_towing_arrangements_matrix_3_row_3",
+              "cells": [
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_3_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_3_row_3_cell_2_hook_c_manual",
+                  "key": "hook_c_manual",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_3_row_3_cell_3_hook_c_pneumatic",
+                  "key": "hook_c_pneumatic",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_matrix_3_row_3_cell_4_hook_rem_c",
+                  "key": "hook_rem_c",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "annexure_i_emergency_towing_arrangements_part_2",
+      "title": "4. Raising, Lowering and Turning of Reel",
+      "sectionType": "simpleTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "annexure_i_emergency_towing_arrangements_table_4",
+          "sectionType": "simpleTable",
+          "title": "4. Raising, Lowering and Turning of Reel",
+          "topHeaders": [],
+          "columns": [
+            {
+              "key": "col_1",
+              "label": "Ser",
+              "type": "label",
+              "align": "center"
+            },
+            {
+              "key": "col_2",
+              "label": "Parameter",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_3",
+              "label": "Remarks",
+              "type": "label",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "_id": "annexure_i_emergency_towing_arrangements_table_4_row_1",
+              "cells": [
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_table_4_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_table_4_row_1_cell_2_reel_bollards",
+                  "key": "reel_bollards",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_table_4_row_1_cell_3_reel_bollards_status",
+                  "key": "reel_bollards_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "annexure_i_emergency_towing_arrangements_table_4_row_2",
+              "cells": [
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_table_4_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_table_4_row_2_cell_2_reel_fairleads",
+                  "key": "reel_fairleads",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_table_4_row_2_cell_3_reel_fairleads_status",
+                  "key": "reel_fairleads_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "annexure_i_emergency_towing_arrangements_table_4_row_3",
+              "cells": [
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_table_4_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_table_4_row_3_cell_2_reel_warping",
+                  "key": "reel_warping",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "annexure_i_emergency_towing_arrangements_table_4_row_3_cell_3_reel_warping_status",
+                  "key": "reel_warping_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes",
+      "title": "Annexure II – Doors / Hatches / Emergency Escape Hatches / Scuttles / Portholes",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "Annexure II – Doors / Hatches / Emergency Escape Hatches / Scuttles / Portholes",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Location (a)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Condition of Rubber Sealing (b)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observation / Remarks (c)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_1_cell_2_feh_lid",
+                  "key": "feh_lid",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select Lid--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Upper Lid",
+                      "value": "Upper Lid"
+                    },
+                    {
+                      "label": "Lower Lid",
+                      "value": "Lower Lid"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_1_cell_3_feh_rubber_status",
+                  "key": "feh_rubber_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_1_cell_4_feh_obs_status",
+                  "key": "feh_obs_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_2_cell_2_ct_lid",
+                  "key": "ct_lid",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select Lid--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Upper Lid",
+                      "value": "Upper Lid"
+                    },
+                    {
+                      "label": "Lower Lid",
+                      "value": "Lower Lid"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_2_cell_3_ct_rubber_status",
+                  "key": "ct_rubber_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_2_cell_4_ct_obs_status",
+                  "key": "ct_obs_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_3_cell_2_aeh_lid",
+                  "key": "aeh_lid",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select Lid--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Upper Lid",
+                      "value": "Upper Lid"
+                    },
+                    {
+                      "label": "Lower Lid",
+                      "value": "Lower Lid"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_3_cell_3_aeh_rubber_status",
+                  "key": "aeh_rubber_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_3_cell_4_aeh_obs_status",
+                  "key": "aeh_obs_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "4",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_4_cell_2_comp_master",
+                  "key": "comp_master",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select Compartment--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Fwd Compartment",
+                      "value": "Fwd Compartment"
+                    },
+                    {
+                      "label": "Mid Compartment",
+                      "value": "Mid Compartment"
+                    },
+                    {
+                      "label": "Aft Compartment",
+                      "value": "Aft Compartment"
+                    },
+                    {
+                      "label": "Engine Room",
+                      "value": "Engine Room"
+                    },
+                    {
+                      "label": "Control Room",
+                      "value": "Control Room"
+                    },
+                    {
+                      "label": "Other",
+                      "value": "Other"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_4_cell_3_comp_master_rubber_status",
+                  "key": "comp_master_rubber_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_4_cell_4_comp_master_obs_status",
+                  "key": "comp_master_obs_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_5",
+              "cells": [
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "5",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Any Other Observations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_5_cell_3_annexii_other_obs",
+                  "key": "annexii_other_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter any other observations (alphanumeric)...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_6",
+              "cells": [
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "6",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_6_cell_2_static",
+                  "type": "label",
+                  "value": "Overall Remarks",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "annexure_ii_doors_hatches_emergency_escape_hatches_scuttles_portholes_matrix_1_row_6_cell_3_annexii_overall",
+                  "key": "annexii_overall",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with Observation",
+                      "value": "SAT with observation"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    }
+  ]
+}

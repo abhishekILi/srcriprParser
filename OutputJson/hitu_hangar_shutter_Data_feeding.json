@@ -1,0 +1,2281 @@
+{
+  "formId": "hangar_shutter_data_feeding",
+  "title": "HANGAR SHUTTER / FOLDABLE HANGAR DOOR / HANGAR COVER",
+  "sourceFile": "hangar_shutter_Data_feeding.html",
+  "sections": [
+    {
+      "id": "section_1",
+      "title": "Section 1",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "select",
+          "name": "class_of_ship",
+          "label": "Class of Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Foreign Ship (Visiting)",
+              "value": "Foreign"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "select",
+          "name": "ship",
+          "label": "Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Foreign Ship (Visiting)",
+              "value": "Foreign"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "date",
+          "name": "fw_meta_date",
+          "label": "Date of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "select",
+          "name": "occasion_of_inspection",
+          "label": "Place of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Mumbai",
+              "value": "Mumbai"
+            },
+            {
+              "label": "Visakhapatnam",
+              "value": "Visakhapatnam"
+            },
+            {
+              "label": "Kochi",
+              "value": "Kochi"
+            },
+            {
+              "label": "Karwar",
+              "value": "Karwar"
+            },
+            {
+              "label": "Sri Vijayapuram",
+              "value": "Sri Vijayapuram"
+            },
+            {
+              "label": "Porbandar",
+              "value": "Porbandar"
+            },
+            {
+              "label": "Okha",
+              "value": "Okha"
+            },
+            {
+              "label": "Other",
+              "value": "Other"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "textarea",
+          "name": "pc_remarks_3",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "rows": 1
+        },
+        {
+          "type": "date",
+          "name": "meta_authority_date",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "input",
+          "name": "meta_authority_pdf",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "hangar_cover_hangar_shutter_parameters",
+      "title": "HANGAR COVER / HANGAR SHUTTER — PARAMETERS",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "hangar_cover_hangar_shutter_parameters_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "HANGAR COVER / HANGAR SHUTTER — PARAMETERS",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser No",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Parameters",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Checks",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observations",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarks",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "1.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Make",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_1_cell_3_make",
+                  "key": "make",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter make",
+                  "inputType": "text",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_1_cell_4_static",
+                  "type": "label",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "2.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Cover",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_2_cell_3_cover_condition_text",
+                  "key": "cover_condition_text",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_2_cell_4_cover_condition_result",
+                  "key": "cover_condition_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_2_cell_5_cover_condition_result",
+                  "key": "cover_condition_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "In case Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "In case Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "3.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Slats and Guide, End Locks, Wind Locks, Hood and Bottom Bar",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_3_cell_3_slats_condition_text",
+                  "key": "slats_condition_text",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_3_cell_4_slats_condition_result",
+                  "key": "slats_condition_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_3_cell_5_field_5",
+                  "key": "field_5",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "In case Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "4.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Top Hood",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_4_cell_3_top_hood_text",
+                  "key": "top_hood_text",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_4_cell_4_top_hood_result",
+                  "key": "top_hood_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_4_cell_5_field_5",
+                  "key": "field_5",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "In case Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_5",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "5.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Bottom Bar Weather Strip",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_5_cell_3_bottom_bar_text",
+                  "key": "bottom_bar_text",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_5_cell_4_bottom_bar_result",
+                  "key": "bottom_bar_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_5_cell_5_field_5",
+                  "key": "field_5",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "In case Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_6",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "6.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_6_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Rubber Coaming between Cover (Pair 1 and Pair 2)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_6_cell_3_rubber_coaming_text",
+                  "key": "rubber_coaming_text",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_6_cell_4_rubber_coaming_result",
+                  "key": "rubber_coaming_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "In case Observation",
+                      "value": "In case Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_6_cell_5_field_5",
+                  "key": "field_5",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "In case Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_7",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_7_cell_1_static",
+                  "type": "serial",
+                  "value": "7.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_7_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Canvas Reinforced Neoprene Strips",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_7_cell_3_neoprene_strips_text",
+                  "key": "neoprene_strips_text",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_7_cell_4_neoprene_strips_result",
+                  "key": "neoprene_strips_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": " Observation"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_7_cell_5_field_5",
+                  "key": "field_5",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "In case Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_8",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_8_cell_1_static",
+                  "type": "serial",
+                  "value": "8.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_8_cell_2_static",
+                  "type": "label",
+                  "value": "Check Compressor Motor Insulation Reading",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_8_cell_3_insulation_value",
+                  "key": "insulation_value",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter value in M Ohms",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_8_cell_4_insulation_value",
+                  "key": "insulation_value",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter value in M Ohms",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_8_cell_5_field_5",
+                  "key": "field_5",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "In case Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_9",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_9_cell_1_static",
+                  "type": "serial",
+                  "value": "9.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_9_cell_2_static",
+                  "type": "label",
+                  "value": "Limit Switches",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_9_cell_3_limit_switches_text",
+                  "key": "limit_switches_text",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_9_cell_4_limit_switches_result",
+                  "key": "limit_switches_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "In case Observation",
+                      "value": " In case Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_9_cell_5_field_5",
+                  "key": "field_5",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "In case Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_10",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_10_cell_1_static",
+                  "type": "serial",
+                  "value": "10.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_10_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Gear Box Seal",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_10_cell_3_gearbox_seal_text",
+                  "key": "gearbox_seal_text",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_10_cell_4_gearbox_seal_result",
+                  "key": "gearbox_seal_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": " Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_10_cell_5_field_5",
+                  "key": "field_5",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "In case Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_11",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_11_cell_1_static",
+                  "type": "serial",
+                  "value": "11.",
+                  "colspan": 1,
+                  "rowspan": 3,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_11_cell_2_static",
+                  "type": "label",
+                  "value": "Operational Trials",
+                  "colspan": 1,
+                  "rowspan": 3,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_11_cell_3_manual_speed",
+                  "key": "manual_speed",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter speed",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_11_cell_4_manual_result",
+                  "key": "manual_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_11_cell_5_field_5",
+                  "key": "field_5",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "In case Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_12",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_12_cell_1_pneumatic_speed",
+                  "key": "pneumatic_speed",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter speed",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_12_cell_2_pneumatic_result",
+                  "key": "pneumatic_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_12_cell_3_field_3",
+                  "key": "field_3",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "In case Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_13",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_13_cell_1_electrical_speed",
+                  "key": "electrical_speed",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter speed",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_13_cell_2_electrical_result",
+                  "key": "electrical_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_13_cell_3_field_3",
+                  "key": "field_3",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "In case Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_14",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_14_cell_1_static",
+                  "type": "serial",
+                  "value": "12.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_14_cell_2_static",
+                  "type": "label",
+                  "value": "Status of Defects Projected in Ongoing Refit",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_14_cell_3_defect_status",
+                  "key": "defect_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Defects Liquidated (As indicated by SS)",
+                      "value": "Liquidated"
+                    },
+                    {
+                      "label": "Not Liquidated",
+                      "value": "Not Liquidated"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_14_cell_4_static",
+                  "type": "label",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_14_cell_5_static",
+                  "type": "label",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_15",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_15_cell_1_static",
+                  "type": "serial",
+                  "value": "CBPM PARAMETERS",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_16",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_16_cell_1_static",
+                  "type": "serial",
+                  "value": "Lubrication Oil Status",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_17",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_17_cell_1_static",
+                  "type": "serial",
+                  "value": "13.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_17_cell_2_static",
+                  "type": "label",
+                  "value": "Oil Being Used in Gear Box",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_17_cell_3_oil_type",
+                  "key": "oil_type",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter oil type / name",
+                  "inputType": "text",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_17_cell_4_static",
+                  "type": "label",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_18",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_18_cell_1_static",
+                  "type": "serial",
+                  "value": "14.",
+                  "colspan": 1,
+                  "rowspan": 2,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_18_cell_2_static",
+                  "type": "label",
+                  "value": "Oil Level of Gear Box",
+                  "colspan": 1,
+                  "rowspan": 2,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_18_cell_3_static",
+                  "type": "label",
+                  "value": "Oil level should be maintained upto the center of oil eye",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_18_cell_4_oil_level_result",
+                  "key": "oil_level_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with observation",
+                      "value": "SAT with observation"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_18_cell_5_oil_level_result",
+                  "key": "oil_level_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": ". 40-100% filled",
+                      "value": ". 40-100% filled"
+                    },
+                    {
+                      "label": ". Less than 40% filled",
+                      "value": ". Less than 40% filled"
+                    },
+                    {
+                      "label": ". Empty",
+                      "value": ". Empty"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_19",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_19_cell_1_oil_change_date",
+                  "key": "oil_change_date",
+                  "type": "date",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_19_cell_2_static",
+                  "type": "label",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_20",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_20_cell_1_static",
+                  "type": "serial",
+                  "value": "Luboil Analysis Parameters",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_21",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_21_cell_1_static",
+                  "type": "serial",
+                  "value": "15.",
+                  "colspan": 1,
+                  "rowspan": 7,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_21_cell_2_static",
+                  "type": "label",
+                  "value": "Luboil Analysis Parameters",
+                  "colspan": 1,
+                  "rowspan": 7,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_21_cell_3_static",
+                  "type": "label",
+                  "value": "(a) Kittiwake",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_21_cell_4_static",
+                  "type": "label",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_21_cell_5_authority_doc",
+                  "key": "authority_doc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 9,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_22",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_22_cell_1_kit_water",
+                  "key": "kit_water",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_22_cell_2_kit_viscosity",
+                  "key": "kit_viscosity",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_23",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_23_cell_1_kit_base_no",
+                  "key": "kit_base_no",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_23_cell_2_kit_acid_no",
+                  "key": "kit_acid_no",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_24",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_24_cell_1_static",
+                  "type": "serial",
+                  "value": "(b) Lab Test (report to be enclosed)",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_25",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_25_cell_1_lab_water",
+                  "key": "lab_water",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_25_cell_2_lab_viscosity",
+                  "key": "lab_viscosity",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_26",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_26_cell_1_lab_base_no",
+                  "key": "lab_base_no",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_26_cell_2_lab_acid_no",
+                  "key": "lab_acid_no",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_27",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_27_cell_1_lab_metal_traces",
+                  "key": "lab_metal_traces",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_27_cell_2_static",
+                  "type": "label",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_28",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_28_cell_1_static",
+                  "type": "serial",
+                  "value": "CURRENT / LOAD CHECKS",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_29",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_29_cell_1_static",
+                  "type": "serial",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_29_cell_2_static",
+                  "type": "label",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_29_cell_3_static",
+                  "type": "label",
+                  "value": "Design",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_29_cell_4_static",
+                  "type": "label",
+                  "value": "Measured",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_30",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_30_cell_1_static",
+                  "type": "serial",
+                  "value": "16.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_30_cell_2_static",
+                  "type": "label",
+                  "value": "Starting Current",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_30_cell_3_starting_current_design",
+                  "key": "starting_current_design",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Design value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_30_cell_4_starting_current_measured",
+                  "key": "starting_current_measured",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Measured value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_30_cell_5_starting_current_result",
+                  "key": "starting_current_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_31",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_31_cell_1_static",
+                  "type": "serial",
+                  "value": "17.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_31_cell_2_static",
+                  "type": "label",
+                  "value": "Running Current",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_31_cell_3_running_current_design",
+                  "key": "running_current_design",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Design value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_31_cell_4_running_current_measured",
+                  "key": "running_current_measured",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Measured value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_31_cell_5_running_current_result",
+                  "key": "running_current_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_32",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_32_cell_1_static",
+                  "type": "serial",
+                  "value": "18.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_32_cell_2_static",
+                  "type": "label",
+                  "value": "Log Book Exist",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_32_cell_3_logbook_exist",
+                  "key": "logbook_exist",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_32_cell_4_logbook_result",
+                  "key": "logbook_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_32_cell_5_running_current_measured",
+                  "key": "running_current_measured",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Measured value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_33",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_33_cell_1_static",
+                  "type": "serial",
+                  "value": "19.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_33_cell_2_static",
+                  "type": "label",
+                  "value": "Periodicity of Measurement",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_33_cell_3_periodicity_check",
+                  "key": "periodicity_check",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Monthly",
+                      "value": "Monthly"
+                    },
+                    {
+                      "label": "Quarterly",
+                      "value": "Quarterly"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_33_cell_4_periodicity_obs",
+                  "key": "periodicity_obs",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Monthly",
+                      "value": "Monthly"
+                    },
+                    {
+                      "label": "Quarterly",
+                      "value": "Quarterly"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_34",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_34_cell_1_static",
+                  "type": "serial",
+                  "value": "20.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_34_cell_2_static",
+                  "type": "label",
+                  "value": "SPM",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_34_cell_3_static",
+                  "type": "label",
+                  "value": "0–20 dBM → Green20–35 dBM → Yellow>35 dBM → Red",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_34_cell_4_spm_obs",
+                  "key": "spm_obs",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "NA (Motor fitted inside capstan casing)",
+                      "value": "NA (Motor fitted inside capstan casing)"
+                    },
+                    {
+                      "label": "Green (0–20 dBM)",
+                      "value": "Green (0–20 dBM)"
+                    },
+                    {
+                      "label": "Yellow (20–35 dBM)",
+                      "value": "Yellow (20–35 dBM)"
+                    },
+                    {
+                      "label": "Red (>35 dBM)",
+                      "value": "Red (>35 dBM)"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_34_cell_5_spm_result",
+                  "key": "spm_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "NA",
+                      "value": "NA"
+                    },
+                    {
+                      "label": "SAT (Green)",
+                      "value": "SAT (Green)"
+                    },
+                    {
+                      "label": "SAT with obs (Yellow)",
+                      "value": "SAT with obs (Yellow)"
+                    },
+                    {
+                      "label": "UNSAT (Red)",
+                      "value": "UNSAT (Red)"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_35",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_35_cell_1_static",
+                  "type": "serial",
+                  "value": "21.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_35_cell_2_static",
+                  "type": "label",
+                  "value": "Any Other Observation",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_35_cell_3_running_current_measured",
+                  "key": "running_current_measured",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Measured value",
+                  "inputType": "text",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_35_cell_4_static",
+                  "type": "label",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_36",
+              "cells": [
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_36_cell_1_static",
+                  "type": "serial",
+                  "value": "22.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_36_cell_2_static",
+                  "type": "label",
+                  "value": "Overall Remarks",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "hangar_cover_hangar_shutter_parameters_matrix_1_row_36_cell_3_overall_remarks",
+                  "key": "overall_remarks",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    },
+                    {
+                      "label": "SAT with observations",
+                      "value": "SAT with observations"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    }
+  ]
+}

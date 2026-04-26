@@ -1,0 +1,1104 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<style>
+    .custom-fieldset {
+        border: 1px solid #d9d9d9;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+    }
+
+    .custom-fieldset legend {
+        float: none;
+        width: auto;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 0 8px;
+        margin-bottom: 0;
+        color: #333;
+    }
+
+    .form-control {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 13px;
+        padding: 5px 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        background-color: #fff;
+        color: #333;
+        font-family: inherit;
+    }
+
+    select.form-control {
+        height: 34px;
+        cursor: pointer;
+    }
+
+    textarea.form-control {
+        min-height: 55px;
+        resize: vertical;
+        background-color: #fff !important;
+    }
+
+    input[type="date"].form-control {
+        height: 34px;
+    }
+
+    .form-control:focus,
+    select.form-control:focus,
+    textarea.form-control:focus,
+    input.form-control:focus {
+        outline: none;
+        border: 1px solid #aaa;
+        box-shadow: none;
+    }
+
+    .address-wrap input.form-control {
+        margin-bottom: 6px;
+    }
+
+    .address-wrap input.form-control:last-child {
+        margin-bottom: 0;
+    }
+
+    .info-tbl {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #ddd;
+        margin-top: 10px;
+    }
+
+    .info-tbl td {
+        border: 1px solid #ddd;
+        padding: 9px 12px;
+        vertical-align: middle;
+    }
+
+    .info-tbl td:first-child {
+        width: 30%;
+        font-weight: 500;
+        color: #333;
+    }
+
+    .info-tbl td:last-child {
+        width: 70%;
+    }
+
+    .hangar-tbl {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #ddd;
+        margin-top: 10px;
+    }
+
+    .hangar-tbl th,
+    .hangar-tbl td {
+        border: 1px solid #ddd;
+        padding: 8px 10px;
+        vertical-align: middle;
+        font-size: 13px;
+    }
+
+    .hangar-tbl thead th {
+        background-color: var(--matcdf-tblheader, #1f2937);
+        color: #fff;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .col-ser {
+        width: 5%;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    .col-param {
+        width: 25%;
+        font-weight: 500;
+    }
+
+    .col-check {
+        width: 25%;
+        vertical-align: top;
+    }
+
+    .col-obs {
+        width: 25%;
+        vertical-align: top;
+    }
+
+    .col-rem {
+        width: 20%;
+        vertical-align: top;
+        font-size: 12px;
+        color: #555;
+    }
+
+    .tbl-sec td {
+        font-weight: 700;
+        text-align: center;
+        padding: 7px 10px;
+    }
+
+    .tbl-sub td {
+        font-weight: 600;
+        padding: 6px 10px;
+    }
+
+    .toggle-box {
+        display: none;
+        margin-top: 6px;
+    }
+
+    .toggle-box textarea.form-control {
+        border: 1px solid #ddd !important;
+    }
+
+    .sig-tbl {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #ddd;
+        margin-top: 10px;
+    }
+
+    .sig-tbl th {
+        border: 1px solid #ddd;
+        padding: 10px 12px;
+        text-align: center;
+        background-color: var(--matcdf-tblheader, #1f2937);
+        color: #fff;
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+    .sig-tbl td {
+        border: 1px solid #ddd;
+        padding: 8px 10px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .sig-tbl .form-control {
+        text-align: center;
+    }
+</style>
+{% endblock css %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet light bordered">
+
+                <div class="portlet-title">
+                    <div class="caption font-green">
+                        <span class="caption-subject bold">HANGAR SHUTTER / FOLDABLE HANGAR DOOR / HANGAR COVER</span>
+                    </div>
+                </div>
+
+                <div class="portlet-body form">
+                    <form method="post" id="hangar_form">
+                        {% csrf_token %}
+                        <div class="form-body">
+
+
+
+                            <!-- TRIAL DETAILS -->
+                            <fieldset class="custom-fieldset">
+                                <div class="row g-3">
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <select class="form-control" name="class_of_ship">
+                                                <option value="">--Select--</option>
+                                                <option value="Foreign">Foreign Ship (Visiting)</option>
+                                            </select>
+                                            <label class="form_control_1">Class of Ship</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <select class="form-control" name="ship">
+                                                <option value="">--Select--</option>
+                                                <option value="Foreign">Foreign Ship (Visiting)</option>
+                                            </select>
+                                            <label class="form_control_1">Ship</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <input type="date" class="form-control" name="fw_meta_date">
+                                            <label class="form_control_1">Date of Conduct of Trials</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <select class="form-control" name="occasion_of_inspection">
+                                                <option value="">--Select--</option>
+                                                <option>Mumbai</option>
+                                                <option>Visakhapatnam</option>
+                                                <option>Kochi</option>
+                                                <option>Karwar</option>
+                                                <option>Sri Vijayapuram</option>
+                                                <option>Porbandar</option>
+                                                <option>Okha</option>
+                                                <option>Other</option>
+                                            </select>
+                                            <label class="form_control_1">Place of Conduct of Trials</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <input type="date" class="form-control" name="fw_meta_date">
+                                            <label class="form_control_1">Occasion for conduct of Trials</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <select class="form-control" name="occasion_of_inspection">
+                                                <option value="">--Select--</option>
+                                                <option>Pre-Refit Trials</option>
+                                                <option>End of Refit Trials</option>
+                                                <option>Surprise Checks</option>
+
+                                            </select>
+                                            <label class="form_control_1">Place of Conduct of Trials</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group mt-2 mb-2">
+                                            <label class="form_control_1">
+                                                Authority for Conduct of Trials
+                                            </label>
+                                            <!-- Alphanumeric dialogue -->
+                                            <textarea class="form-control wrstg-scroll-textarea" name="pc_remarks_3"
+                                                rows="1" placeholder=" "
+                                                style="background:transparent !important; min-height:34px;"></textarea>
+                                            <!-- DD/MM/YYYY calendar -->
+                                            <input type="date" class="form-control mb-1" id="meta_authority_date"
+                                                name="meta_authority_date">
+                                            <!-- PDF attachment -->
+                                            <input type="file" class="form-control" id="meta_authority_pdf"
+                                                name="meta_authority_pdf" accept="application/pdf">
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- PARAMETERS TABLE -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="text-uppercase">HANGAR COVER / HANGAR SHUTTER — PARAMETERS</legend>
+                                <div class="table-responsive">
+                                    <table class="hangar-tbl">
+                                        <thead>
+                                            <tr>
+                                                <th class="col-ser">Ser No</th>
+                                                <th class="col-param">Parameters</th>
+                                                <th class="col-check">Checks</th>
+                                                <th class="col-obs">Observations</th>
+                                                <th class="col-rem">Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <!-- 1 -->
+                                            <tr>
+                                                <td class="col-ser">1.</td>
+                                                <td class="col-param">Make</td>
+                                                <td class="col-check" colspan="2">
+                                                    <input class="form-control" name="make" placeholder="Enter make">
+                                                </td>
+                                                <td class="col-rem"></td>
+                                            </tr>
+
+                                            <!-- 2 -->
+                                            <tr>
+                                                <td class="col-ser">2.</td>
+                                                <td class="col-param">Condition of Cover</td>
+                                                <td class="col-check">
+                                                    Corrosion, damage, broken slats
+
+                                                    <div id="obs2" class="toggle-box"><textarea class="form-control"
+                                                            name="cover_condition_text"></textarea></div>
+                                                </td>
+                                                <td class="col-obs">
+                                                    <select class="form-control" name="cover_condition_result">
+                                                        <option value="">-- Select --</option>
+                                                        <option>Nil</option>
+                                                        <option>Observation</option>
+
+                                                    </select>
+                                                </td>
+                                                <td class="col-obs">
+                                                    <select class="form-control" name="cover_condition_result"
+                                                        onchange="handleDialog(this,'nilBox')">
+
+                                                        <option value="">-- Select --</option>
+                                                        <option value="Nil">In case Nil</option>
+                                                        <option value="Observation">In case Observation</option>
+
+                                                    </select>
+
+                                                    <!-- DIALOG BOX -->
+                                                    <div id="nilBox" class="toggle-box">
+                                                        <textarea class="form-control" name="nil_remark"
+                                                            placeholder="Enter details..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 3 -->
+                                            <tr>
+                                                <td class="col-ser">3.</td>
+                                                <td class="col-param">Condition of Slats and Guide, End Locks, Wind
+                                                    Locks, Hood and Bottom Bar</td>
+                                                <td class="col-check">
+                                                    Bents / Kinks / Damage
+
+                                                    <div id="obs3" class="toggle-box"><textarea class="form-control"
+                                                            name="slats_condition_text"></textarea></div>
+                                                </td>
+                                                <td class="col-obs">
+                                                    <select class="form-control" name="slats_condition_result">
+                                                        <option value="">-- Select --</option>
+                                                        <option>Nil</option>
+                                                        <option>Observation</option>
+
+                                                    </select>
+                                                </td>
+                                                <td class="col-check">
+
+                                                    <select class="form-control" onchange="handleDialog(this)">
+                                                        <option value="">- Select --</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation"> In case Observation</option>
+                                                    </select>
+
+                                                    <div class="dialog-box" style="display:none;">
+                                                        <textarea class="form-control"
+                                                            placeholder="Enter details"></textarea>
+                                                    </div>
+
+                                                </td>
+                                            </tr>
+
+                                            <!-- 4 -->
+                                            <tr>
+                                                <td class="col-ser">4.</td>
+                                                <td class="col-param">Condition of Top Hood</td>
+                                                <td class="col-check">
+                                                    Damage / Corrosion
+
+                                                    <div id="obs4" class="toggle-box"><textarea class="form-control"
+                                                            name="top_hood_text"></textarea></div>
+                                                </td>
+                                                <td class="col-obs">
+                                                    <select class="form-control" name="top_hood_result">
+                                                        <option value="">-- Select --</option>
+                                                        <option>Nil</option>
+                                                        <option>Observation</option>
+
+                                                    </select>
+                                                </td>
+                                                <td class="col-check">
+
+                                                    <select class="form-control" onchange="handleDialog(this)">
+                                                        <option value="">- Select --</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation"> In case Observation</option>
+                                                    </select>
+
+                                                    <div class="dialog-box" style="display:none;">
+                                                        <textarea class="form-control"
+                                                            placeholder="Enter details"></textarea>
+                                                    </div>
+
+                                                </td>
+
+
+                                            </tr>
+
+                                            <!-- 5 -->
+                                            <tr>
+                                                <td class="col-ser">5.</td>
+                                                <td class="col-param">Condition of Bottom Bar Weather Strip</td>
+                                                <td class="col-check">
+                                                    Wear & Tear / Damage
+
+                                                    <div id="obs5" class="toggle-box"><textarea class="form-control"
+                                                            name="bottom_bar_text"></textarea></div>
+                                                </td>
+                                                <td class="col-obs">
+                                                    <select class="form-control" name="bottom_bar_result">
+                                                        <option value="">-- Select --</option>
+                                                        <option>Nil</option>
+                                                        <option>Observation</option>
+
+                                                    </select>
+                                                </td>
+                                                <td class="col-check">
+
+                                                    <select class="form-control" onchange="handleDialog(this)">
+                                                        <option value="">- Select --</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation"> In case Observation</option>
+                                                    </select>
+
+                                                    <div class="dialog-box" style="display:none;">
+                                                        <textarea class="form-control"
+                                                            placeholder="Enter details"></textarea>
+                                                    </div>
+
+                                                </td>
+                                            </tr>
+
+                                            <!-- 6 -->
+                                            <tr>
+                                                <td class="col-ser">6.</td>
+                                                <td class="col-param">Condition of Rubber Coaming between Cover (Pair 1
+                                                    and Pair 2)</td>
+                                                <td class="col-check">
+                                                    Wear & Tear / Damage
+
+                                                    <div id="obs6" class="toggle-box"><textarea class="form-control"
+                                                            name="rubber_coaming_text"></textarea></div>
+                                                </td>
+                                                <td class="col-obs">
+                                                    <select class="form-control" name="rubber_coaming_result">
+                                                        <option value="">-- Select --</option>
+                                                        <option>Nil</option>
+                                                        <option>In case Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td class="col-check">
+
+                                                    <select class="form-control" onchange="handleDialog(this)">
+                                                        <option value="">- Select --</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation"> In case Observation</option>
+                                                    </select>
+
+                                                    <div class="dialog-box" style="display:none;">
+                                                        <textarea class="form-control"
+                                                            placeholder="Enter details"></textarea>
+                                                    </div>
+
+                                                </td>
+                                            </tr>
+
+                                            <!-- 7 -->
+                                            <tr>
+                                                <td class="col-ser">7.</td>
+                                                <td class="col-param">Condition of Canvas Reinforced Neoprene Strips
+                                                </td>
+                                                <td class="col-check">
+                                                    Wear & Tear / Damage
+
+                                                    <div id="obs7" class="toggle-box"><textarea class="form-control"
+                                                            name="neoprene_strips_text"></textarea></div>
+                                                </td>
+                                                <td class="col-obs">
+                                                    <select class="form-control" name="neoprene_strips_result">
+                                                        <option value="">-- Select --</option>
+                                                        <option>Nil</option>
+                                                        <option> Observation</option>
+                                                        <option>UNSAT</option>
+                                                    </select>
+                                                </td>
+                                                <td class="col-check">
+
+                                                    <select class="form-control" onchange="handleDialog(this)">
+                                                        <option value="">- Select --</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation"> In case Observation</option>
+                                                    </select>
+
+                                                    <div class="dialog-box" style="display:none;">
+                                                        <textarea class="form-control"
+                                                            placeholder="Enter details"></textarea>
+                                                    </div>
+
+                                                </td>
+                                            </tr>
+
+                                            <!-- 8 -->
+                                            <tr>
+                                                <td class="col-ser">8.</td>
+                                                <td class="col-param">Check Compressor Motor Insulation Reading</td>
+                                                <td class="col-check">
+                                                    Insulation &gt; numerical value M Ohms
+                                                    <input class="form-control" name="insulation_value"
+                                                        placeholder="Enter value in M Ohms" style="margin-top:5px;">
+                                                </td>
+                                                <td class="col-check">
+                                                    Numeric value in M Ohms
+                                                    <input class="form-control" name="insulation_value"
+                                                        placeholder="Enter value in M Ohms" style="margin-top:5px;">
+                                                </td>
+                                                <!-- <td class="col-rem">Value &gt; threshold → SAT<br>Value &lt; threshold → UNSAT</td> -->
+
+                                                <td class="col-check">
+
+                                                    <select class="form-control" onchange="handleDialog(this)">
+                                                        <option value="">- Select --</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation"> In case Observation</option>
+                                                    </select>
+
+                                                    <div class="dialog-box" style="display:none;">
+                                                        <textarea class="form-control"
+                                                            placeholder="Enter details"></textarea>
+                                                    </div>
+
+                                                </td>
+
+
+                                            </tr>
+
+                                            <!-- 9 -->
+                                            <tr>
+                                                <td class="col-ser">9.</td>
+                                                <td class="col-param">Limit Switches</td>
+                                                <td class="col-check">
+                                                    Check Operation
+
+                                                    <div id="obs9" class="toggle-box"><textarea class="form-control"
+                                                            name="limit_switches_text"></textarea></div>
+                                                </td>
+                                                <td class="col-obs">
+                                                    <select class="form-control" name="limit_switches_result">
+                                                        <option value="">-- Select --</option>
+                                                        <option>Nil</option>
+                                                        <option> In case Observation</option>
+
+                                                    </select>
+                                                </td>
+                                                <!-- <td class="col-rem">Nil → SAT<br>Observation → SAT with obs / UNSAT</td> -->
+
+                                                </td>
+                                                <td class="col-check">
+
+                                                    <select class="form-control" onchange="handleDialog(this)">
+                                                        <option value="">- Select --</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation"> In case Observation</option>
+                                                    </select>
+
+                                                    <div class="dialog-box" style="display:none;">
+                                                        <textarea class="form-control"
+                                                            placeholder="Enter details"></textarea>
+                                                    </div>
+
+                                                </td>
+
+                                            </tr>
+
+                                            <!-- 10 -->
+                                            <tr>
+                                                <td class="col-ser">10.</td>
+                                                <td class="col-param">Condition of Gear Box Seal</td>
+                                                <td class="col-check">
+                                                    Wear & Tear / Damage
+
+                                                    <div id="obs10" class="toggle-box"><textarea class="form-control"
+                                                            name="gearbox_seal_text"></textarea></div>
+                                                </td>
+                                                <td class="col-obs">
+                                                    <select class="form-control" name="gearbox_seal_result">
+                                                        <option value="">-- Select --</option>
+                                                        <option>Nil</option>
+                                                        <option> Observation</option>
+
+                                                    </select>
+                                                </td>
+                                                </td>
+                                                <td class="col-check">
+
+                                                    <select class="form-control" onchange="handleDialog(this)">
+                                                        <option value="">- Select --</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation"> In case Observation</option>
+                                                    </select>
+
+                                                    <div class="dialog-box" style="display:none;">
+                                                        <textarea class="form-control"
+                                                            placeholder="Enter details"></textarea>
+                                                    </div>
+
+                                                </td>
+                                            </tr>
+
+                                            <!-- 11 - Manual -->
+                                            <tr>
+                                                <td class="col-ser" rowspan="3">11.</td>
+                                                <td class="col-param" rowspan="3">Operational Trials</td>
+                                                <td class="col-check">
+                                                    Manual (Speed to be mentioned)
+                                                    <input class="form-control" name="manual_speed"
+                                                        placeholder="Enter speed" style="margin-top:5px;">
+
+                                                    <div id="obs11a" class="toggle-box"><textarea class="form-control"
+                                                            name="manual_obs_text"></textarea></div>
+                                                </td>
+                                                <td class="col-obs">
+                                                    <select class="form-control" name="manual_result">
+                                                        <option value="">-- Select --</option>
+                                                        <option>Nil</option>
+                                                        <option>Observation</option>
+                                                    </select>
+                                                </td>
+                                                </td>
+                                                <td class="col-check">
+
+                                                    <select class="form-control" onchange="handleDialog(this)">
+                                                        <option value="">- Select --</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation"> In case Observation</option>
+                                                    </select>
+
+                                                    <div class="dialog-box" style="display:none;">
+                                                        <textarea class="form-control"
+                                                            placeholder="Enter details"></textarea>
+                                                    </div>
+
+                                                </td>
+                                            </tr>
+                                            <!-- 11 - Pneumatic -->
+                                            <tr>
+                                                <td class="col-check">
+                                                    Pneumatic (Speed to be mentioned)
+                                                    <input class="form-control" name="pneumatic_speed"
+                                                        placeholder="Enter speed" style="margin-top:5px;">
+
+                                                    <div id="obs11b" class="toggle-box"><textarea class="form-control"
+                                                            name="pneumatic_obs_text"></textarea></div>
+                                                </td>
+                                                <td class="col-obs">
+                                                    <select class="form-control" name="pneumatic_result">
+                                                        <option value="">-- Select --</option>
+                                                        <option>Nil</option>
+                                                        <option>Observation</option>
+                                                    </select>
+                                                </td>
+                                                </td>
+                                                <td class="col-check">
+
+                                                    <select class="form-control" onchange="handleDialog(this)">
+                                                        <option value="">- Select --</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation"> In case Observation</option>
+                                                    </select>
+
+                                                    <div class="dialog-box" style="display:none;">
+                                                        <textarea class="form-control"
+                                                            placeholder="Enter details"></textarea>
+                                                    </div>
+
+                                                </td>
+                                            </tr>
+                                            <!-- 11 - Electrical -->
+                                            <tr>
+                                                <td class="col-check">
+                                                    Electrical (Speed to be mentioned)
+                                                    <input class="form-control" name="electrical_speed"
+                                                        placeholder="Enter speed" style="margin-top:5px;">
+
+                                                    <div id="obs11c" class="toggle-box"><textarea class="form-control"
+                                                            name="electrical_obs_text"></textarea></div>
+                                                </td>
+                                                <td class="col-obs">
+                                                    <select class="form-control" name="electrical_result">
+                                                        <option value="">-- Select --</option>
+                                                        <option>Nil</option>
+                                                        <option>Observation</option>
+                                                    </select>
+                                                </td>
+                                                </td>
+                                                <td class="col-check">
+
+                                                    <select class="form-control" onchange="handleDialog(this)">
+                                                        <option value="">- Select --</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation"> In case Observation</option>
+                                                    </select>
+
+                                                    <div class="dialog-box" style="display:none;">
+                                                        <textarea class="form-control"
+                                                            placeholder="Enter details"></textarea>
+                                                    </div>
+
+                                                </td>
+                                            </tr>
+
+                                            <!-- 12 -->
+                                            <tr>
+                                                <td class="col-ser">12.</td>
+                                                <td class="col-param">Status of Defects Projected in Ongoing Refit</td>
+                                                <td class="col-check">
+                                                    <select class="form-control" name="defect_status"
+                                                        onchange="toggleBox(this,'obs12')">
+                                                        <option value="">-- Select --</option>
+                                                        <option value="Liquidated">Defects Liquidated (As indicated by
+                                                            SS)</option>
+                                                        <option value="Not Liquidated">Not Liquidated</option>
+                                                    </select>
+                                                    <div id="obs12" class="toggle-box"><textarea class="form-control"
+                                                            name="defect_status_text"></textarea></div>
+                                                </td>
+                                                <td class="col-obs"></td>
+                                                <td class="col-rem"></td>
+                                            </tr>
+
+                                            <!-- CB PARAMETERS -->
+                                            <tr class="tbl-sec">
+                                                <td colspan="5">CBPM PARAMETERS</td>
+                                            </tr>
+
+                                            <!-- Lubrication Oil Status -->
+                                            <tr class="tbl-sub">
+                                                <td colspan="5">Lubrication Oil Status</td>
+                                            </tr>
+
+                                            <!-- 13 -->
+                                            <tr>
+                                                <td class="col-ser">13.</td>
+                                                <td class="col-param">Oil Being Used in Gear Box</td>
+                                                <td class="col-check" colspan="2">
+                                                    <input class="form-control" name="oil_type"
+                                                        placeholder="Enter oil type / name">
+                                                </td>
+                                                <td class="col-rem"></td>
+                                            </tr>
+
+                                            <!-- 14 -->
+                                            <tr>
+                                                <td class="col-ser" rowspan="2">14.</td>
+                                                <td class="col-param" rowspan="2">Oil Level of Gear Box</td>
+                                                <td class="col-check">
+                                                    Oil level should be maintained upto the center of oil eye
+                                                </td>
+                                                <td class="col-obs">
+                                                    <select class="form-control" name="oil_level_result">
+                                                        <option value="">-- Select --</option>
+                                                        <option>SAT</option>
+                                                        <option>SAT with observation</option>
+                                                        <option>UNSAT</option>
+                                                    </select>
+                                                </td>
+                                                <td class="col-obs">
+                                                    <select class="form-control" name="oil_level_result">
+                                                        <option value="">-- Select --</option>
+                                                        <option>. 40-100% filled</option>
+                                                        <option>. Less than 40% filled</option>
+                                                        <option>. Empty</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="col-check" colspan="2" rowspan="1">
+                                                    Date of last LUB oil changed &amp; Batch No. of Drum
+                                                    <input type="date" class="form-control" name="oil_change_date"
+                                                        style="margin-top:5px;margin-bottom:5px;">
+                                                    <!-- <input type="date" class="form-control" name="oil_change_date" style="margin-top:5px;margin-bottom:5px;">
+                                                    <input class="form-control" name="oil_drum_batch" placeholder="Batch No. of Drum"> -->
+                                                </td>
+                                                <td class="col-rem"></td>
+                                            </tr>
+
+                                            <!-- Luboil Analysis -->
+                                            <tr class="tbl-sub">
+                                                <td colspan="5">Luboil Analysis Parameters</td>
+                                            </tr>
+
+                                            <!-- 15 -->
+                                            <tr>
+                                                <td class="col-ser" rowspan="7">15.</td>
+                                                <td class="col-param" rowspan="7">Luboil Analysis Parameters</td>
+                                                <td class="col-check" colspan="1"><strong>(a) Kittiwake</strong></td>
+                                                <td></td>
+                                                <td class="col-rem" rowspan="9"> <input type="file" name="authority_doc"
+                                                        style="width:100%;border:1px solid #ddd;border-radius:4px;padding:4px;font-size:13px;box-sizing:border-box;">
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="col-check">(a) Water content
+                                                    <input class="form-control" name="kit_water"
+                                                        placeholder="Enter value" style="margin-top:4px;">
+
+                                                </td>
+                                                <td class="col-obs">(b) Viscosity (40°C)
+                                                    <input class="form-control" name="kit_viscosity"
+                                                        placeholder="Enter value" style="margin-top:4px;">
+                                                </td>
+
+                                            </tr>
+                                            <tr>
+                                                <td class="col-check">(c) Base Number
+                                                    <input class="form-control" name="kit_base_no"
+                                                        placeholder="Enter value" style="margin-top:4px;">
+                                                </td>
+                                                <td class="col-obs">(d) Acid Number
+                                                    <input class="form-control" name="kit_acid_no"
+                                                        placeholder="Enter value" style="margin-top:4px;">
+                                                </td>
+
+                                            </tr>
+                                            <tr>
+                                                <td class="col-check" colspan="2"><strong>(b) Lab Test</strong> (report
+                                                    to be enclosed)</td>
+
+                                            </tr>
+                                            <tr>
+                                                <td class="col-check">(a) Water content
+                                                    <input class="form-control" name="lab_water"
+                                                        placeholder="Enter value" style="margin-top:4px;">
+                                                </td>
+                                                <td class="col-obs">(b) Viscosity
+                                                    <input class="form-control" name="lab_viscosity"
+                                                        placeholder="Enter value" style="margin-top:4px;">
+                                                </td>
+
+                                            </tr>
+                                            <tr>
+                                                <td class="col-check">(c) Base Number
+                                                    <input class="form-control" name="lab_base_no"
+                                                        placeholder="Enter value" style="margin-top:4px;">
+                                                </td>
+                                                <td class="col-obs">(d) Acid Number
+                                                    <input class="form-control" name="lab_acid_no"
+                                                        placeholder="Enter value" style="margin-top:4px;">
+                                                </td>
+
+                                            </tr>
+                                            <tr>
+                                                <td class="col-check">(e) Metal Traces
+                                                    <input class="form-control" name="lab_metal_traces"
+                                                        placeholder="Enter value" style="margin-top:4px;">
+                                                </td>
+                                                <td class="col-obs"></td>
+
+                                            </tr>
+
+                                            <!-- Current / Load Checks -->
+                                            <tr class="tbl-sec">
+                                                <td colspan="5">CURRENT / LOAD CHECKS</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="col-ser"></td>
+                                                <td class="col-param"></td>
+                                                <td class="col-check"><strong>Design</strong></td>
+                                                <td class="col-obs"><strong>Measured</strong></td>
+                                            </tr>
+
+                                            <!-- 16 -->
+                                            <tr>
+                                                <td class="col-ser">16.</td>
+                                                <td class="col-param">Starting Current</td>
+                                                <td class="col-check">
+                                                    <input class="form-control" name="starting_current_design"
+                                                        placeholder="Design value">
+                                                </td>
+                                                <td class="col-obs">
+                                                    <input class="form-control" name="starting_current_measured"
+                                                        placeholder="Measured value" style="margin-bottom:5px;">
+
+                                                </td>
+                                                <td class="col-rem">
+                                                    <select class="form-control" name="starting_current_result">
+                                                        <option value="">-- Select --</option>
+                                                        <option>SAT</option>
+                                                        <option>UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 17 -->
+                                            <tr>
+                                                <td class="col-ser">17.</td>
+                                                <td class="col-param">Running Current</td>
+                                                <td class="col-check">
+                                                    <input class="form-control" name="running_current_design"
+                                                        placeholder="Design value">
+                                                </td>
+                                                <td class="col-obs">
+                                                    <input class="form-control" name="running_current_measured"
+                                                        placeholder="Measured value" style="margin-bottom:5px;">
+
+                                                <td class="col-rem"> <select class="form-control"
+                                                        name="running_current_result">
+                                                        <option value="">-- Select --</option>
+                                                        <option>SAT</option>
+                                                        <option>UNSAT</option>
+                                                    </select>
+                                                </td>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 18 -->
+                                            <tr>
+                                                <td class="col-ser">18.</td>
+                                                <td class="col-param">Log Book Exist</td>
+                                                <td class="col-check">
+                                                    <select class="form-control" name="logbook_exist">
+                                                        <option value="">-- Select --</option>
+                                                        <option>Yes</option>
+                                                        <option>No</option>
+                                                    </select>
+                                                </td>
+                                                <td class="col-obs">
+                                                    <select class="form-control" name="logbook_result">
+                                                        <option value="">-- Select --</option>
+                                                        <option>Yes</option>
+                                                        <option>No</option>
+                                                    </select>
+                                                </td>
+                                                <td class="col-rem"><input class="form-control"
+                                                        name="running_current_measured" placeholder="Measured value"
+                                                        style="margin-bottom:5px;">
+                                                </td>
+                                            </tr>
+
+                                            <!-- 19 -->
+                                            <tr>
+                                                <td class="col-ser">19.</td>
+                                                <td class="col-param">Periodicity of Measurement</td>
+                                                <td class="col-check">
+                                                    <select class="form-control" name="periodicity_check">
+                                                        <option value="">-- Select --</option>
+                                                        <option>Monthly</option>
+                                                        <option>Quarterly</option>
+                                                    </select>
+                                                </td>
+                                                <td class="col-obs">
+                                                    <select class="form-control" name="periodicity_obs">
+                                                        <option value="">-- Select --</option>
+                                                        <option>Monthly</option>
+                                                        <option>Quarterly</option>
+                                                        <option>No</option>
+                                                    </select>
+                                                </td>
+                                                <!-- <td class="col-rem"></td> -->
+                                            </tr>
+
+                                            <!-- 20 -->
+                                            <tr>
+                                                <td class="col-ser">20.</td>
+                                                <td class="col-param">SPM</td>
+                                                <td class="col-check">
+                                                    <small>0–20 dBM → Green<br>20–35 dBM → Yellow<br>&gt;35 dBM →
+                                                        Red</small>
+                                                </td>
+                                                <td class="col-obs">
+                                                    <select class="form-control" name="spm_obs">
+                                                        <option value="">-- Select --</option>
+                                                        <option>NA (Motor fitted inside capstan casing)</option>
+                                                        <option>Green (0–20 dBM)</option>
+                                                        <option>Yellow (20–35 dBM)</option>
+                                                        <option>Red (&gt;35 dBM)</option>
+                                                    </select>
+                                                </td>
+                                                <td class="col-rem">
+                                                    <select class="form-control" name="spm_result">
+                                                        <option value="">-- Select --</option>
+                                                        <option>NA</option>
+                                                        <option>SAT (Green)</option>
+                                                        <option>SAT with obs (Yellow)</option>
+                                                        <option>UNSAT (Red)</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 21 -->
+                                            <tr>
+                                                <td class="col-ser">21.</td>
+                                                <td class="col-param">Any Other Observation</td>
+                                                <td class="col-check" colspan="2">
+                                                    <!-- <textarea class="form-control" name="other_obs"></textarea> -->
+                                                    <input class="form-control wrstg-scroll-textarea"
+                                                        name="running_current_measured" placeholder="Measured value"
+                                                        style="margin-bottom:5px;">
+                                                </td>
+                                                <td class="col-rem"></td>
+                                            </tr>
+
+                                            <!-- 22 -->
+                                            <tr>
+                                                <td class="col-ser">22.</td>
+                                                <td class="col-param">Overall Remarks</td>
+                                                <td class="col-check" colspan="2">
+                                                    <select class="form-control" name="overall_remarks">
+                                                        <option value="">-- Select --</option>
+                                                        <option>SAT</option>
+                                                        <option>UNSAT</option>
+                                                        <option>SAT with observations</option>
+                                                    </select>
+                                                </td>
+                                                <!-- <td class="col-rem"></td> -->
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+
+                            <!-- SUBMIT -->
+                            <div style="text-align:center; margin-top:10px;">
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block js %}
+<script>
+    function toggleBox(select, id) {
+        var box = document.getElementById(id);
+        if (box) {
+            box.style.display = (select.value === 'Observation' || select.value === 'Not Liquidated') ? 'block' : 'none';
+        }
+    }
+    function handleDialog(select, boxId) {
+
+        let box = document.getElementById(boxId);
+
+        if (select.value === "Nil" || select.value === "Defects") {
+            box.style.display = "block";   // 🔥 NIL pe open
+        } else {
+            box.style.display = "none";
+        }
+
+    }
+
+    function handleDialog(select) {
+
+        let box = select.closest('td').querySelector('.dialog-box');
+
+        // 🔥 DONO condition (Nil + Observation)
+        if (select.value === "Nil" || select.value === "Observation") {
+            box.style.display = "block";
+        } else {
+            box.style.display = "none";
+        }
+
+    }
+
+
+</script>
+{% endblock js %}

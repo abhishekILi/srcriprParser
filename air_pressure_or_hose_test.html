@@ -1,0 +1,738 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+<style>
+  .lst-table {
+    table-layout: fixed;
+    width: 100%;
+    min-width: 900px;
+  }
+  .lst-table th,
+  .lst-table td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    vertical-align: top;
+    font-size: 14px;
+    line-height: 1.35;
+    padding: 8px;
+  }
+  .lst-table input,
+  .lst-table textarea,
+  .lst-table select {
+    width: 100%;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .lst-table textarea {
+    resize: vertical;
+    min-height: 60px;
+  }
+  /* Column widths – 3 columns: Ser | Description | Remarks */
+  .lst-table .col-ser  { width: 8%;  text-align: center; font-weight: 700; }
+  .lst-table .col-desc { width: 28%; }
+  .lst-table .col-rem  { width: 64%; }
+  .lst-table input::placeholder,
+  .lst-table textarea::placeholder { color: #5f6b7a; opacity: 1; }
+  .subhead-row td {
+    background: #eef5ff;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  /* Adjacent compartments inner grid */
+  .adj-grid {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 6px 12px;
+    align-items: start;
+  }
+  .adj-grid label {
+    font-weight: 600;
+    font-size: 13px;
+    margin: 0;
+    padding-top: 6px;
+  }
+  /* Auto-populated readonly remarks */
+  .readonly-remarks {
+    background: #f5f7fa;
+  }
+  /* Dialogue / observation box */
+  .dialogue-box-wrap { margin-top: 8px; }
+  .dialogue-box-wrap.d-none { display: none; }
+  /* Drop-of-pressure type radio row */
+  .dop-type-row {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .dop-type-row label {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  /* Overall status wrap */
+  .overall-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  /* Helper hint text */
+  .hint-text {
+    font-size: 11px;
+    color: #666;
+    margin-top: 4px;
+  }
+</style>
+{% endblock css %}
+
+{% block content %}
+
+<div class="container-fluid" style="background-color: transparent;">
+  <div class="row">
+
+    <!-- ── Breadcrumb ── -->
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <a href="{% url 'ITTTM:home' %}">ITTTM</a>
+          </li>
+          <li class="breadcrumb-item active" aria-current="page">HITU</li>
+          <li class="breadcrumb-item active" aria-current="page">
+            Air Pressure Test / Hose Test
+          </li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="col-md-12">
+      <div class="portlet light bordered">
+
+        <div class="portlet-title">
+          <div class="caption font-green">
+            <span class="caption-subject bold">
+              AIR PRESSURE TEST / HOSE TEST 
+            </span>
+          </div>
+        </div>
+
+        <div class="portlet-body form mt-2 mb-4">
+          <form method="post"
+                id="apt_protocol_form"
+                enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- ════════════════════════════════════════
+                 SECTION 1 – TRIAL DETAILS (HEADER META)
+            ════════════════════════════════════════ -->
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">Trial Details</legend>
+
+              <div class="row mb-3">
+
+                <!-- Class of Ship -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Class of Ship</label>
+                  <select class="form-select" id="meta_class" name="meta_class">
+                    <option value="">-- Select Class --</option>
+                    {# Linked with CMMS; populated dynamically #}
+                  </select>
+                </div>
+
+                <!-- Ship -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Ship</label>
+                  <select class="form-select" id="meta_ship" name="meta_ship">
+                    <option value="">-- Select Ship --</option>
+                    {# Linked with CMMS; populated dynamically #}
+                  </select>
+                </div>
+
+                <!-- Date of Conduct of Trials -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Date of Conduct of Trials</label>
+                  <input type="date" class="form-control"
+                         id="meta_date" name="meta_date">
+                </div>
+
+              </div><!-- /row -->
+
+              <div class="row mb-3">
+
+                <!-- Place of Conduct of Trials -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Place of Conduct of Trials</label>
+                  <select class="form-select" id="meta_place" name="meta_place">
+                    <option value="">-- Select Place --</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Visakhapatnam">Visakhapatnam</option>
+                    <option value="Kochi">Kochi</option>
+                    <option value="Karwar">Karwar</option>
+                    <option value="Sri Vijayapuram">Sri Vijayapuram</option>
+                    <option value="Porbandar">Porbandar</option>
+                    <option value="Okha">Okha</option>
+                  </select>
+                </div>
+
+                <!-- Occasion for Conduct of Trials -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">
+                    Occasion for Conduct of Trials
+                  </label>
+                  <select class="form-select" id="meta_occasion" name="meta_occasion">
+                    <option value="">-- Select Occasion --</option>
+                    <option value="Pre-Refit Trials">Pre-Refit Trials</option>
+                    <option value="End of Refit Trials">End of Refit Trials</option>
+                    <option value="Surprise Checks">Surprise Checks</option>
+                    <option value="As per APT Cycle">As per APT Cycle</option>
+                  </select>
+                </div>
+
+                <!-- Authority for Conduct of Trials -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">
+                    Authority for Conduct of Trials
+                  </label>
+                  <!-- Alphanumeric dialogue -->
+                  <textarea class="form-control wrstg-scroll-textarea" name="pc_remarks_3" rows="1" placeholder=" "></textarea>
+                  <!-- DD/MM/YYYY calendar -->
+                  <input type="date" class="form-control mb-1"
+                         id="meta_authority_date"
+                         name="meta_authority_date">
+                  <!-- PDF attachment -->
+                  <input type="file" class="form-control"
+                         id="meta_authority_pdf"
+                         name="meta_authority_pdf"
+                         accept="application/pdf">
+                </div>
+
+              </div><!-- /row -->
+            </fieldset>
+            <!-- ══ END TRIAL DETAILS ══ -->
+
+            <!-- ════════════════════════════════════════
+                 SECTION 2 – MAIN PARAMETERS TABLE
+                 Columns: Ser (a.) | Description (b.) | Remarks (c.)
+            ════════════════════════════════════════ -->
+            <fieldset class="custom-fieldset">
+              {% comment %} <legend class="legend-custom text-uppercase">
+                APT / Hose Test Parameters
+              </legend> {% endcomment %}
+
+              <div class="table-responsive">
+                <table class="custom_tbl lst-table" id="apt_tbl_main">
+                  <thead class="table-dark-head">
+                    <tr>
+                      <th class="col-ser">Ser<br><small>a.</small></th>
+                      <th class="col-desc">Description<br><small>b.</small></th>
+                      <th class="col-rem">Remarks<br><small>c.</small></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+
+                    <!-- ── Ser 1 – Type of test ── -->
+                    <tr>
+                      <td class="col-ser">1</td>
+                      <td class="col-desc">Type of test</td>
+                      <td class="col-rem">
+                        <textarea class="form-control"
+                                  id="apt_1_rem" name="apt_1_rem"
+                                  rows="2"
+                                  placeholder="Enter type of test"></textarea>
+                      </td>
+                    </tr>
+
+                    <!-- ── Ser 2 – Reference document ── -->
+                    <tr>
+                      <td class="col-ser">2</td>
+                      <td class="col-desc">Reference document</td>
+                      <td class="col-rem">
+                        <textarea class="form-control"
+                                  id="apt_2_rem" name="apt_2_rem"
+                                  rows="2"
+                                  placeholder="Enter reference document"></textarea>
+                      </td>
+                    </tr>
+
+                    <!-- ── Ser 3 – Cluster No ── -->
+                    <tr>
+                      <td class="col-ser">3</td>
+                      <td class="col-desc">Cluster No</td>
+                      <td class="col-rem">
+                        <textarea class="form-control"
+                                  id="apt_3_rem" name="apt_3_rem"
+                                  rows="2"
+                                  placeholder="Enter cluster number "></textarea>
+                      </td>
+                    </tr>
+
+                    <!-- ── Ser 4 – Compartments located within ── -->
+                    <tr>
+                      <td class="col-ser">4</td>
+                      <td class="col-desc">Compartments located within</td>
+                      <td class="col-rem">
+                        <textarea class="form-control"
+                                  id="apt_4_rem" name="apt_4_rem"
+                                  rows="2"
+                                  placeholder="Enter compartments located"></textarea>
+                      </td>
+                    </tr>
+
+                    <!-- ── Ser 5 – Frame station ── -->
+                    <tr>
+                      <td class="col-ser">5</td>
+                      <td class="col-desc">Frame station</td>
+                      <td class="col-rem">
+                        <textarea class="form-control"
+                                  id="apt_5_rem" name="apt_5_rem"
+                                  rows="2"
+                                  placeholder="Enter frame station "></textarea>
+                      </td>
+                    </tr>
+
+                    <!-- ── Ser 6 – ITP location ── -->
+                    <tr>
+                      <td class="col-ser">6</td>
+                      <td class="col-desc">ITP location</td>
+                      <td class="col-rem">
+                        <textarea class="form-control"
+                                  id="apt_6_rem" name="apt_6_rem"
+                                  rows="2"
+                                  placeholder="Enter ITP location"></textarea>
+                      </td>
+                    </tr>
+
+                    <!-- ── Ser 7 – Test pressure ── -->
+                    <tr>
+                      <td class="col-ser">7</td>
+                      <td class="col-desc">Test pressure</td>
+                      <td class="col-rem">
+                        <textarea class="form-control"
+                                  id="apt_7_rem" name="apt_7_rem"
+                                  rows="2"
+                                  placeholder="Enter test pressure"></textarea>
+                      </td>
+                    </tr>
+
+                    <!-- ── Ser 8 – Last Test date (Month and Year) ── -->
+                    <tr>
+                      <td class="col-ser">8</td>
+                      <td class="col-desc">Last Test date</td>
+                      <td class="col-rem">
+                        <div style="max-width: 280px;">
+                          <label class="form-label mb-1"
+                                 style="font-size:13px; font-weight:600;">
+                            Month and Year
+                          </label>
+                          <input type="month" class="form-control"
+                                 id="apt_8_rem" name="apt_8_rem">
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- ── Ser 9 – Adjacent compartments ──
+                         Sub-fields: Fwd | Aft | Above | Below | Port | Stbd -->
+                    <tr>
+                      <td class="col-ser">9</td>
+                      <td class="col-desc">Adjacent compartments</td>
+                      <td class="col-rem">
+                        <div class="adj-grid">
+
+                          <label for="apt_9_fwd">Fwd</label>
+                          <textarea class="form-control"
+                                    id="apt_9_fwd" name="apt_9_fwd"
+                                    rows="2"
+                                    placeholder="Forward compartment"></textarea>
+
+                          <label for="apt_9_aft">Aft</label>
+                          <textarea class="form-control"
+                                    id="apt_9_aft" name="apt_9_aft"
+                                    rows="2"
+                                    placeholder="Aft compartment"></textarea>
+
+                          <label for="apt_9_above">Above</label>
+                          <textarea class="form-control"
+                                    id="apt_9_above" name="apt_9_above"
+                                    rows="2"
+                                    placeholder="Above compartment"></textarea>
+
+                          <label for="apt_9_below">Below</label>
+                          <textarea class="form-control"
+                                    id="apt_9_below" name="apt_9_below"
+                                    rows="2"
+                                    placeholder="Below compartment"></textarea>
+
+                          <label for="apt_9_port">Port</label>
+                          <textarea class="form-control"
+                                    id="apt_9_port" name="apt_9_port"
+                                    rows="2"
+                                    placeholder="Port compartment "></textarea>
+
+                          <label for="apt_9_stbd">Stbd</label>
+                          <textarea class="form-control"
+                                    id="apt_9_stbd" name="apt_9_stbd"
+                                    rows="2"
+                                    placeholder="Starboard compartment"></textarea>
+
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- ── Ser 10 – Date of test (Month and Year) ── -->
+                    <tr>
+                      <td class="col-ser">10</td>
+                      <td class="col-desc">Date of test</td>
+                      <td class="col-rem">
+                        <div style="max-width: 280px;">
+                          <label class="form-label mb-1"
+                                 style="font-size:13px; font-weight:600;">
+                            Month and Year
+                          </label>
+                          <input type="month" class="form-control"
+                                 id="apt_10_rem" name="apt_10_rem">
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- ── Ser 11 – Drop of Pressure ──
+                         Type (A): Standard compartment
+                           Observation: select 0-1000 or NA
+                           Remarks: auto SAT/UNSAT (≤13 or NA → SAT, >13 → UNSAT)
+                         Type (B): Machinery compartment
+                           Observation: alphanumeric textarea
+                           Remarks: alphanumeric textarea
+                    -->
+                    <tr>
+                      <td class="col-ser">11</td>
+                      <td class="col-desc">Drop of Pressure</td>
+                      <td class="col-rem">
+
+                        <!-- Context heading -->
+                        <p class="mb-2"
+                           style="font-size:13px; font-weight:600; color:#333;">
+                          Drop of pressure observed during present test
+                        </p>
+
+                        <!-- Type A / B radio selector -->
+                        <div class="dop-type-row">
+                          <label>
+                            <input type="radio"
+                                   name="apt_11_type"
+                                   id="apt_11_type_A"
+                                   value="A">
+                            (A)&nbsp; Standard Compartment
+                          </label>
+                          <label>
+                            <input type="radio"
+                                   name="apt_11_type"
+                                   id="apt_11_type_B"
+                                   value="B">
+                            (B)&nbsp; Machinery Compartment
+                          </label>
+                        </div>
+
+                        <!-- ══ Case A Panel ══ -->
+                        <div class="d-none" id="apt_11_A_wrap">
+                          <div class="row g-3 align-items-start">
+
+                            <!-- Observation column -->
+                            <div class="col-md-5">
+                              <label class="form-label mb-1"
+                                     style="font-size:13px; font-weight:600;">
+                                Observation
+                                <small class="text-muted fw-normal">
+                                  (0 to 1000 mm &nbsp;or&nbsp; NA)
+                                </small>
+                              </label>
+                              <select class="form-select"
+                                      id="apt_11_A_obs"
+                                      name="apt_11_A_obs">
+                                <option value="">-- Select --</option>
+                                <option value="NA">NA</option>
+                                <!-- 0–1000 injected by JS -->
+                              </select>
+                            </div>
+
+                            <!-- Remarks column – auto-populated -->
+                            <div class="col-md-4">
+                              <label class="form-label mb-1"
+                                     style="font-size:13px; font-weight:600;">
+                                Remarks
+                                <small class="text-muted fw-normal">(Auto)</small>
+                              </label>
+                              <input class="form-control readonly-remarks"
+                                     id="apt_11_A_rem"
+                                     name="apt_11_A_rem"
+                                     readonly
+                                     placeholder="Auto: SAT / UNSAT">
+                              <div class="hint-text">
+                                Drop &le;&nbsp;13 mm &amp; NA &rarr;
+                                <strong>SAT</strong>
+                                &nbsp;&nbsp;|&nbsp;&nbsp;
+                                Drop &gt;&nbsp;13 &rarr;
+                                <strong>UNSAT</strong>
+                              </div>
+                            </div>
+
+                          </div>
+                        </div>
+                        <!-- ══ End Case A ══ -->
+
+                        <!-- ══ Case B Panel ══ -->
+                        <div class="d-none" id="apt_11_B_wrap">
+                          <div class="row g-3 align-items-start">
+
+                            <!-- Observation column -->
+                            <div class="col-md-5">
+                              <label class="form-label mb-1"
+                                     style="font-size:13px; font-weight:600;">
+                                Observation
+                              </label>
+                              <textarea class="form-control"
+                                        id="apt_11_B_obs"
+                                        name="apt_11_B_obs"
+                                        rows="3"
+                                        placeholder="Enter observation details"></textarea>
+                            </div>
+
+                            <!-- Remarks column – editable -->
+                            <div class="col-md-4">
+                              <label class="form-label mb-1"
+                                     style="font-size:13px; font-weight:600;">
+                                Remarks
+                              </label>
+                              <textarea class="form-control"
+                                        id="apt_11_B_rem"
+                                        name="apt_11_B_rem"
+                                        rows="3"
+                                        placeholder="Enter remarks"></textarea>
+                            </div>
+
+                          </div>
+                        </div>
+                        <!-- ══ End Case B ══ -->
+
+                      </td>
+                    </tr>
+                    <!-- ── End Ser 11 ── -->
+
+                    <!-- ── Ser 12 – Preparation prior APT ── -->
+                    <tr>
+                      <td class="col-ser">12</td>
+                      <td class="col-desc">Preparation prior APT</td>
+                      <td class="col-rem">
+                        <textarea class="form-control"
+                                  id="apt_12_rem" name="apt_12_rem"
+                                  rows="3"
+                                  placeholder="Enter preparation details"></textarea>
+                      </td>
+                    </tr>
+
+                    <!-- ── Ser 13 – Ty blanking ── -->
+                    <tr>
+                      <td class="col-ser">13</td>
+                      <td class="col-desc">Ty blanking</td>
+                      <td class="col-rem">
+                        <textarea class="form-control"
+                                  id="apt_13_rem" name="apt_13_rem"
+                                  rows="3"
+                                  placeholder="Enter Ty blanking details"></textarea>
+                      </td>
+                    </tr>
+
+                    <!-- ── Ser 14 – Observations ── -->
+                    <tr>
+                      <td class="col-ser">14</td>
+                      <td class="col-desc">Observations</td>
+                      <td class="col-rem">
+                        <textarea class="form-control"
+                                  id="apt_14_rem" name="apt_14_rem"
+                                  rows="3"
+                                  placeholder="Enter observations"></textarea>
+                      </td>
+                    </tr>
+
+                    <!-- ── Ser 15 – Recommendations ── -->
+                    <tr>
+                      <td class="col-ser">15</td>
+                      <td class="col-desc">Recommendations</td>
+                      <td class="col-rem">
+                        <textarea class="form-control"
+                                  id="apt_15_rem" name="apt_15_rem"
+                                  rows="3"
+                                  placeholder="Enter recommendations"></textarea>
+                      </td>
+                    </tr>
+
+                    <!-- ── Ser 16 – Overall Status ── -->
+                    <tr>
+                      <td class="col-ser">16</td>
+                      <td class="col-desc">Overall Status</td>
+                      <td class="col-rem">
+                        <div class="overall-wrap">
+
+                          <!-- Dropdown: SAT | SAT with TY blanking | UNSAT -->
+                          <select class="form-select"
+                                  id="apt_16_rem"
+                                  name="apt_16_rem"
+                                  style="max-width: 320px;">
+                            <option value="">-- Select --</option>
+                            <option value="SAT">SAT</option>
+                            <option value="SAT_TY">SAT with TY blanking</option>
+                            <option value="UNSAT">UNSAT</option>
+                          </select>
+
+                          <!-- Dialogue box: shown only when SAT with TY blanking -->
+                          <div class="dialogue-box-wrap d-none"
+                               id="apt_16_dialog_wrap">
+                            <label class="form-label mb-1"
+                                   style="font-size:13px; font-weight:600;">
+                              TY Blanking Details
+                            </label>
+                            <textarea class="form-control"
+                                      id="apt_16_dialog"
+                                      name="apt_16_dialog"
+                                      rows="3"
+                                      placeholder="Enter TY blanking details"></textarea>
+                          </div>
+
+                        </div>
+                      </td>
+                    </tr>
+                    <!-- ── End Ser 16 ── -->
+
+                  </tbody>
+                </table>
+              </div><!-- /.table-responsive -->
+            </fieldset>
+            <!-- ══ END MAIN TABLE ══ -->
+
+            <!-- Submit -->
+            <div class="d-flex justify-content-center mt-3">
+              <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+
+          </form>
+        </div><!-- /.portlet-body -->
+      </div><!-- /.portlet -->
+    </div><!-- /.col -->
+  </div><!-- /.row -->
+</div><!-- /.container-fluid -->
+
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ════════════════════════════════════════════════════════
+     Ser 11A – Populate select options 0 to 1000
+     (done in JS to avoid bloating the HTML template)
+  ════════════════════════════════════════════════════════ */
+  (function () {
+    var sel = document.getElementById('apt_11_A_obs');
+    if (!sel) return;
+    for (var i = 0; i <= 1000; i++) {
+      var opt       = document.createElement('option');
+      opt.value     = i;
+      opt.textContent = i + ' mm';
+      sel.appendChild(opt);
+    }
+  })();
+
+  /* ════════════════════════════════════════════════════════
+     Ser 11 – Toggle Case A / Case B panels
+     based on radio selection
+  ════════════════════════════════════════════════════════ */
+  var dopRadios = document.querySelectorAll('input[name="apt_11_type"]');
+  var wrapA     = document.getElementById('apt_11_A_wrap');
+  var wrapB     = document.getElementById('apt_11_B_wrap');
+
+  function toggleDopType() {
+    var checked = document.querySelector('input[name="apt_11_type"]:checked');
+    if (!checked) return;
+    if (wrapA) wrapA.classList.toggle('d-none', checked.value !== 'A');
+    if (wrapB) wrapB.classList.toggle('d-none', checked.value !== 'B');
+    /* Clear opposite panel values on switch */
+    if (checked.value === 'A') {
+      var bObs = document.getElementById('apt_11_B_obs');
+      var bRem = document.getElementById('apt_11_B_rem');
+      if (bObs) bObs.value = '';
+      if (bRem) bRem.value = '';
+    } else {
+      var aObs = document.getElementById('apt_11_A_obs');
+      var aRem = document.getElementById('apt_11_A_rem');
+      if (aObs) aObs.value = '';
+      if (aRem) aRem.value = '';
+    }
+  }
+
+  dopRadios.forEach(function (r) {
+    r.addEventListener('change', toggleDopType);
+  });
+  toggleDopType(); /* initialise on page load */
+
+  /* ════════════════════════════════════════════════════════
+     Ser 11A – Auto SAT / UNSAT remarks
+     NA or value ≤ 13 mm → SAT
+     value > 13 mm       → UNSAT
+  ════════════════════════════════════════════════════════ */
+  var selA = document.getElementById('apt_11_A_obs');
+  var remA = document.getElementById('apt_11_A_rem');
+
+  if (selA && remA) {
+    selA.addEventListener('change', function () {
+      var val = this.value;
+      if (val === '') {
+        remA.value = '';
+        return;
+      }
+      if (val === 'NA') {
+        remA.value = 'SAT';
+        return;
+      }
+      var num = parseInt(val, 10);
+      remA.value = (!isNaN(num) && num <= 13) ? 'SAT' : 'UNSAT';
+    });
+  }
+
+  /* ════════════════════════════════════════════════════════
+     Ser 16 – Overall Status
+     Show dialogue textarea only when SAT_TY is selected
+  ════════════════════════════════════════════════════════ */
+  var sel16  = document.getElementById('apt_16_rem');
+  var wrap16 = document.getElementById('apt_16_dialog_wrap');
+
+  if (sel16 && wrap16) {
+    sel16.addEventListener('change', function () {
+      wrap16.classList.toggle('d-none', this.value !== 'SAT_TY');
+      /* Clear dialogue if switched away from SAT_TY */
+      if (this.value !== 'SAT_TY') {
+        var dlg = document.getElementById('apt_16_dialog');
+        if (dlg) dlg.value = '';
+      }
+    });
+  }
+
+  /* ════════════════════════════════════════════════════════
+     WRSTGQuarterly common init
+  ════════════════════════════════════════════════════════ */
+  if (typeof WRSTGQuarterly !== 'undefined') {
+    WRSTGQuarterly.init({
+      extraTableIds:      [],
+      visibilityBindings: [],
+      submitConfirmation: { formId: 'apt_protocol_form' }
+    });
+  }
+
+});
+</script>
+{% endblock js %}

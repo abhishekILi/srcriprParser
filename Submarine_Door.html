@@ -1,0 +1,435 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+<style>
+	.sd-table {
+		table-layout: fixed;
+		width: 100%;
+		min-width: 1200px;
+	}
+	.sd-table th,
+	.sd-table td {
+		white-space: normal;
+		overflow-wrap: anywhere;
+		word-break: break-word;
+		vertical-align: top;
+		font-size: 14px;
+		line-height: 1.35;
+		padding: 6px;
+	}
+	.sd-table input,
+	.sd-table textarea,
+	.sd-table select {
+		width: 100%;
+		font-size: 13px;
+		line-height: 1.3;
+	}
+	.sd-table textarea {
+		resize: vertical;
+		min-height: 70px;
+	}
+	.sd-table .serial-no {
+		width: 7%;
+		text-align: center;
+		font-weight: 700;
+	}
+	.sd-table .location-col { width: 33%; }
+	.sd-table .seal-col { width: 25%; }
+	.sd-table .remarks-col { width: 35%; }
+	.readonly-remarks {
+		background: var(--matcdf-disabled);
+		cursor: not-allowed;
+	}
+	.dialogue-box-wrap {
+		margin-top: 6px;
+	}
+	.dialogue-box-wrap.d-none,
+	.d-none {
+		display: none;
+	}
+	.meta-grid label {
+		font-weight: 600;
+		margin-bottom: 4px;
+	}
+	.location-subtext {
+		margin-top: 6px;
+		color: #334155;
+		font-size: 12px;
+	}
+	.list-tight {
+		margin: 4px 0 0 16px;
+		padding: 0;
+	}
+</style>
+{% endblock css %}
+
+{% block content %}
+<div class="container-fluid" style="background-color: transparent;">
+	<div class="row">
+		<div class="col-md-12">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="{% url 'ITTTM:home' %}">ITTTM</a></li>
+					<li class="breadcrumb-item active" aria-current="page">HITU</li>
+					<li class="breadcrumb-item active" aria-current="page">Submarine Door / Hatches</li>
+				</ol>
+			</nav>
+		</div>
+
+		<div class="col-md-12">
+			<div class="portlet light bordered">
+				<div class="portlet-title">
+					<div class="caption font-green">
+						<span class="caption-subject bold text-uppercase">Doors / Hatches / Emergency Escape Hatches / Scuttles / Portholes — In Submarine</span>
+					</div>
+				</div>
+
+				<div class="portlet-body form mt-2 mb-4">
+					<form method="post" id="submarine_door_form" enctype="multipart/form-data">
+						{% csrf_token %}
+
+						<fieldset class="custom-fieldset">
+							<legend class="legend-custom text-uppercase">Trial Information</legend>
+							<div class="row g-3 meta-grid">
+								<div class="col-md-4">
+									<label class="form-label">Class of Submarine</label>
+									<select class="form-select" id="sd_class" name="sd_class">
+										<option value="">--Select--</option>
+										<option value="CMMS_LINKED">CMMS Linked Class</option>
+										<option value="FOREIGN">Foreign Visiting Class</option>
+									</select>
+									<input type="text" class="form-control mt-2 d-none" id="sd_class_foreign" name="sd_class_foreign" placeholder="Enter foreign class">
+								</div>
+
+								<div class="col-md-4">
+									<label class="form-label">Submarine</label>
+									<select class="form-select" id="sd_submarine" name="sd_submarine">
+										<option value="">--Select--</option>
+										<option value="CMMS_LINKED">CMMS Linked Submarine</option>
+										<option value="FOREIGN">Foreign Visiting Submarine</option>
+									</select>
+									<input type="text" class="form-control mt-2 d-none" id="sd_submarine_foreign" name="sd_submarine_foreign" placeholder="Enter foreign submarine name">
+								</div>
+
+								<div class="col-md-4">
+									<label class="form-label">Date of Conduct of Trials</label>
+									<input type="date" class="form-control" id="sd_trial_date" name="sd_trial_date">
+								</div>
+
+								<div class="col-md-4">
+									<label class="form-label">Place of Conduct of Trials</label>
+									<select class="form-select" id="sd_trial_place" name="sd_trial_place">
+										<option value="">--Select--</option>
+										<option value="Mumbai">Mumbai</option>
+										<option value="Visakhapatnam">Visakhapatnam</option>
+										<option value="Kochi">Kochi</option>
+										<option value="Karwar">Karwar</option>
+										<option value="Sri Vijayapuram">Sri Vijayapuram</option>
+										<option value="Porbandar">Porbandar</option>
+										<option value="Okha">Okha</option>
+									</select>
+								</div>
+
+								<div class="col-md-8">
+									<label class="form-label">Authority for Conduct of Trials</label>
+									<input type="text" class="form-control" id="sd_authority_text" name="sd_authority_text" placeholder="Alphanumeric details">
+									<div class="row g-2 mt-1">
+										<div class="col-md-4"><input type="date" class="form-control" id="sd_authority_date" name="sd_authority_date"></div>
+										<div class="col-md-8"><input type="file" class="form-control" id="sd_authority_doc" name="sd_authority_doc" accept="application/pdf"></div>
+									</div>
+								</div>
+							</div>
+						</fieldset>
+
+						<fieldset class="custom-fieldset">
+							<legend class="legend-custom text-uppercase">Rubber Sealing Checks</legend>
+							<div class="table-responsive">
+								<table class="custom_tbl sd-table" id="sd_table">
+									<thead class="table-dark-head">
+										<tr>
+											<th class="serial-no">Ser No.</th>
+											<th class="location-col">Location (a.)</th>
+											<th class="seal-col">Condition of Rubber Sealing (b.)</th>
+											<th class="remarks-col">Observation / Remarks (c.)</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td class="serial-no">1</td>
+											<td>
+												Fwd Escape Hatch
+												<select class="form-select mt-1" id="sd_1_location_part" name="sd_1_location_part">
+													<option value="">--Select Lid--</option>
+													<option value="Upper Lid">Upper Lid</option>
+													<option value="Lower Lid">Lower Lid</option>
+												</select>
+											</td>
+											<td>
+												<select class="form-select" id="sd_1_seal" name="sd_1_seal">
+													<option value="">--Select--</option>
+													<option value="SAT">SAT</option>
+													<option value="UNSAT">UNSAT</option>
+												</select>
+											</td>
+											<td>
+												<input class="form-control readonly-remarks" id="sd_1_rem" name="sd_1_rem" readonly>
+												<div class="dialogue-box-wrap d-none" id="sd_1_dialog_wrap">
+													<input class="form-control" id="sd_1_dialog" name="sd_1_dialog" placeholder="Enter details for UNSAT">
+												</div>
+											</td>
+										</tr>
+
+										<tr>
+											<td class="serial-no">2</td>
+											<td>
+												Coming Tower
+												<select class="form-select mt-1" id="sd_2_location_part" name="sd_2_location_part">
+													<option value="">--Select Lid--</option>
+													<option value="Upper Lid">Upper Lid</option>
+													<option value="Lower Lid">Lower Lid</option>
+												</select>
+											</td>
+											<td>
+												<select class="form-select" id="sd_2_seal" name="sd_2_seal">
+													<option value="">--Select--</option>
+													<option value="SAT">SAT</option>
+													<option value="UNSAT">UNSAT</option>
+												</select>
+											</td>
+											<td>
+												<input class="form-control readonly-remarks" id="sd_2_rem" name="sd_2_rem" readonly>
+												<div class="dialogue-box-wrap d-none" id="sd_2_dialog_wrap">
+													<input class="form-control" id="sd_2_dialog" name="sd_2_dialog" placeholder="Enter details for UNSAT">
+												</div>
+											</td>
+										</tr>
+
+										<tr>
+											<td class="serial-no">3</td>
+											<td>
+												Aft Escape Hatch
+												<select class="form-select mt-1" id="sd_3_location_part" name="sd_3_location_part">
+													<option value="">--Select Lid--</option>
+													<option value="Upper Lid">Upper Lid</option>
+													<option value="Lower Lid">Lower Lid</option>
+												</select>
+											</td>
+											<td>
+												<select class="form-select" id="sd_3_seal" name="sd_3_seal">
+													<option value="">--Select--</option>
+													<option value="SAT">SAT</option>
+													<option value="UNSAT">UNSAT</option>
+												</select>
+											</td>
+											<td>
+												<input class="form-control readonly-remarks" id="sd_3_rem" name="sd_3_rem" readonly>
+												<div class="dialogue-box-wrap d-none" id="sd_3_dialog_wrap">
+													<input class="form-control" id="sd_3_dialog" name="sd_3_dialog" placeholder="Enter details for UNSAT">
+												</div>
+											</td>
+										</tr>
+
+										<tr class="sd-comp-row">
+											<td class="serial-no">4</td>
+											<td class="sd-comp-location-cell">
+												Compartment Masters
+												<select class="form-select mt-1 compartment-location" name="sd_comp_location[]">
+													<option value="">--Select Compartment--</option>
+													<option value="Compartment A">Compartment A</option>
+													<option value="Compartment B">Compartment B</option>
+													<option value="Compartment C">Compartment C</option>
+													<option value="Compartment D">Compartment D</option>
+												</select>
+												<div class="mt-2 action-controls">
+													<button type="button" class="add-btn btn-round btn-add sd-comp-add-btn">+</button>
+													<button type="button" class="btn-round btn-remove sd-comp-remove-btn d-none">-</button>
+												</div>
+											</td>
+											<td>
+												<select class="form-select compartment-seal" name="sd_comp_seal[]">
+													<option value="">--Select--</option>
+													<option value="SAT">SAT</option>
+													<option value="UNSAT">UNSAT</option>
+												</select>
+											</td>
+											<td>
+												<input class="form-control readonly-remarks compartment-remark" name="sd_comp_rem[]" readonly>
+												<div class="dialogue-box-wrap d-none compartment-dialog-wrap">
+													<input class="form-control compartment-dialog" name="sd_comp_dialog[]" placeholder="Enter details for UNSAT">
+												</div>
+											</td>
+										</tr>
+
+										<tr>
+											<td class="serial-no">5</td>
+											<td>Any Other Observations</td>
+											<td colspan="2">
+												<input class="form-control" id="sd_5_obs" name="sd_5_obs" placeholder="Dialogue box (alphanumeric)">
+											</td>
+										</tr>
+
+										<tr>
+											<td class="serial-no">6</td>
+											<td>Overall Remarks</td>
+											<td colspan="2">
+												<select class="form-select" id="sd_6_overall" name="sd_6_overall">
+													<option value="">--Select--</option>
+													<option value="SAT">SAT</option>
+													<option value="SAT_OBS">SAT with observation</option>
+													<option value="UNSAT">UNSAT</option>
+												</select>
+												<div class="dialogue-box-wrap d-none" id="sd_6_dialog_wrap">
+													<input class="form-control" id="sd_6_dialog" name="sd_6_dialog" placeholder="Enter overall observation details">
+												</div>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</fieldset>
+
+						<div class="d-flex justify-content-center mt-3">
+							<button type="submit" class="btn btn-primary">Submit</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+	WRSTGQuarterly.init({
+		rowRepeaters: [
+			{
+				tableId: 'sd_table',
+				rowSelector: '.sd-comp-row',
+				addButtonSelector: '.sd-comp-add-btn',
+				removeButtonSelector: '.sd-comp-remove-btn',
+				minRows: 1,
+				renumberAllRows: true
+			}
+		],
+		extraTableIds: [],
+		visibilityBindings: [],
+		submitConfirmation: { formId: 'submarine_door_form' }
+	});
+
+	function bindConditionalDropdown(config) {
+		var selectEl = document.getElementById(config.selectId);
+		var remarkEl = document.getElementById(config.remarkId);
+		var dialogWrapEl = config.dialogWrapId ? document.getElementById(config.dialogWrapId) : null;
+
+		if (!selectEl || !remarkEl) {
+			return;
+		}
+
+		function apply() {
+			var value = selectEl.value || '';
+			var rule = (config.rules || {})[value] || { remark: '', showDialog: false };
+			remarkEl.value = rule.remark || '';
+			if (dialogWrapEl) {
+				dialogWrapEl.classList.toggle('d-none', !rule.showDialog);
+			}
+		}
+
+		selectEl.addEventListener('change', apply);
+		apply();
+	}
+
+	function bindForeignSelect(selectId, inputId) {
+		var selectEl = document.getElementById(selectId);
+		var inputEl = document.getElementById(inputId);
+		if (!selectEl || !inputEl) {
+			return;
+		}
+
+		function apply() {
+			var show = selectEl.value === 'FOREIGN';
+			inputEl.classList.toggle('d-none', !show);
+			if (!show) {
+				inputEl.value = '';
+			}
+		}
+
+		selectEl.addEventListener('change', apply);
+		apply();
+	}
+
+	function bindOverallRemarks(selectId, dialogWrapId) {
+		var selectEl = document.getElementById(selectId);
+		var dialogWrapEl = document.getElementById(dialogWrapId);
+		if (!selectEl || !dialogWrapEl) {
+			return;
+		}
+
+		function apply() {
+			var value = selectEl.value || '';
+			dialogWrapEl.classList.toggle('d-none', value !== 'SAT_OBS' && value !== 'UNSAT');
+		}
+
+		selectEl.addEventListener('change', apply);
+		apply();
+	}
+
+	function applyCompartmentRule(rowEl) {
+		if (!rowEl) return;
+		var selectEl = rowEl.querySelector('.compartment-seal');
+		var remarkEl = rowEl.querySelector('.compartment-remark');
+		var dialogWrapEl = rowEl.querySelector('.compartment-dialog-wrap');
+		if (!selectEl || !remarkEl || !dialogWrapEl) return;
+
+		var value = selectEl.value || '';
+		if (value === 'SAT') {
+			remarkEl.value = 'SAT';
+			dialogWrapEl.classList.add('d-none');
+		} else if (value === 'UNSAT') {
+			remarkEl.value = 'UNSAT';
+			dialogWrapEl.classList.remove('d-none');
+		} else {
+			remarkEl.value = '';
+			dialogWrapEl.classList.add('d-none');
+		}
+	}
+
+	var tableEl = document.getElementById('sd_table');
+	if (tableEl) {
+		tableEl.addEventListener('change', function (e) {
+			if (e.target.classList.contains('compartment-seal')) {
+				applyCompartmentRule(e.target.closest('tr'));
+			}
+		});
+	}
+
+	document.querySelectorAll('.sd-comp-row').forEach(function (row) {
+		applyCompartmentRule(row);
+	});
+
+	[
+		{ selectId: 'sd_1_seal', remarkId: 'sd_1_rem', dialogWrapId: 'sd_1_dialog_wrap' },
+		{ selectId: 'sd_2_seal', remarkId: 'sd_2_rem', dialogWrapId: 'sd_2_dialog_wrap' },
+		{ selectId: 'sd_3_seal', remarkId: 'sd_3_rem', dialogWrapId: 'sd_3_dialog_wrap' }
+	].forEach(function (cfg) {
+		bindConditionalDropdown({
+			selectId: cfg.selectId,
+			remarkId: cfg.remarkId,
+			dialogWrapId: cfg.dialogWrapId,
+			rules: {
+				'SAT': { remark: 'SAT', showDialog: false },
+				'UNSAT': { remark: 'UNSAT', showDialog: true }
+			}
+		});
+	});
+
+	bindForeignSelect('sd_class', 'sd_class_foreign');
+	bindForeignSelect('sd_submarine', 'sd_submarine_foreign');
+	bindOverallRemarks('sd_6_overall', 'sd_6_dialog_wrap');
+});
+</script>
+{% endblock js %}

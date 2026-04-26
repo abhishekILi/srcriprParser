@@ -1,0 +1,380 @@
+{
+  "formId": "float_worthiness_ship",
+  "title": "FLOAT WORTHINESS – IN SHIPS",
+  "sourceFile": "float_worthiness_ship.html",
+  "sections": [
+    {
+      "id": "section_1",
+      "title": "Section 1",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "select",
+          "name": "class_of_ship",
+          "label": "Class of Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Foreign Ship (Visiting)",
+              "value": "Foreign"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "select",
+          "name": "ship",
+          "label": "Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Foreign Ship (Visiting)",
+              "value": "Foreign"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "date",
+          "name": "fw_meta_date",
+          "label": "Date of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "select",
+          "name": "occasion_of_inspection",
+          "label": "Place of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Mumbai",
+              "value": "Mumbai"
+            },
+            {
+              "label": "Visakhapatnam",
+              "value": "Visakhapatnam"
+            },
+            {
+              "label": "Kochi",
+              "value": "Kochi"
+            },
+            {
+              "label": "Karwar",
+              "value": "Karwar"
+            },
+            {
+              "label": "Sri Vijayapuram",
+              "value": "Sri Vijayapuram"
+            },
+            {
+              "label": "Porbandar",
+              "value": "Porbandar"
+            },
+            {
+              "label": "Okha",
+              "value": "Okha"
+            },
+            {
+              "label": "Other",
+              "value": "Other"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "textarea",
+          "name": "pc_remarks_3",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "rows": 1
+        },
+        {
+          "type": "date",
+          "name": "meta_authority_date",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "input",
+          "name": "meta_authority_pdf",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "section_2",
+      "title": "Section 2",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "section_2_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "Section 2",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser. No.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Compartment / Location / Equipmenta.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observationsb.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarksc.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Action",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "section_2_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "Visual Inspection of Weather Deck",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_2_cell_2_fw_1_location",
+                  "key": "fw_1_location",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Foxle",
+                      "value": "Foxle"
+                    },
+                    {
+                      "label": "Catwalk",
+                      "value": "Catwalk"
+                    },
+                    {
+                      "label": "Helo Deck",
+                      "value": "Helo Deck"
+                    },
+                    {
+                      "label": "Weather Deck",
+                      "value": "Weather Deck"
+                    },
+                    {
+                      "label": "Boat Deck",
+                      "value": "Boat Deck"
+                    },
+                    {
+                      "label": "Bridge Top",
+                      "value": "Bridge Top"
+                    },
+                    {
+                      "label": "Other locations",
+                      "value": "Other"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "section_2_matrix_1_row_2_cell_3_fw_1_obs",
+                  "key": "fw_1_obs",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "section_2_matrix_1_row_2_cell_4_fw_1_dialog",
+                  "key": "fw_1_dialog",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter observation details",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "Internal Underwater Hull, Tanks and Compartment",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Compartment Name",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_4_cell_3_fw_2_obs_",
+                  "key": "fw_2_obs[]",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "section_2_matrix_1_row_4_cell_4_fw_2_dialog_",
+                  "key": "fw_2_dialog[]",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter observation details",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": true,
+          "minRows": 1
+        }
+      ]
+    }
+  ]
+}

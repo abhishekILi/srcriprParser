@@ -1,0 +1,614 @@
+{
+  "formId": "form_15",
+  "title": "HULL INSPECTION & TRIALS UNIT",
+  "sourceFile": "form_15.html",
+  "sections": [
+    {
+      "id": "address",
+      "title": "ADDRESS",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "input",
+          "name": "field_1",
+          "label": "field_1",
+          "required": false,
+          "disabled": false,
+          "placeholder": "Address Line 1",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "1_final_underwater_hull_inspection",
+      "title": "1. FINAL UNDERWATER HULL INSPECTION",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "select",
+          "name": "class_of_ship",
+          "label": "Class of Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Foreign Ship (Visiting)",
+              "value": "Foreign"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "select",
+          "name": "ship",
+          "label": "Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Foreign Ship (Visiting)",
+              "value": "Foreign"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "date",
+          "name": "fw_meta_date",
+          "label": "Date of Inspection",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "select",
+          "name": "occasion_of_inspection",
+          "label": "HITU's Inspectors",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [],
+          "isDynamic": true,
+          "lookupKey": "occasion_of_inspection",
+          "prefill": true,
+          "prefillSource": "context.occasion_of_inspection"
+        },
+        {
+          "type": "textarea",
+          "name": "pc_remarks_3",
+          "label": "Authority for Inspection",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "rows": 1
+        },
+        {
+          "type": "date",
+          "name": "meta_authority_date",
+          "label": "Authority for Inspection",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "input",
+          "name": "meta_authority_pdf",
+          "label": "Authority for Inspection",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "section_3",
+      "title": "Section 3",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "select",
+          "name": "class_of_ship",
+          "label": "Class of Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Foreign Ship (Visiting)",
+              "value": "Foreign"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "select",
+          "name": "ship",
+          "label": "Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Foreign Ship (Visiting)",
+              "value": "Foreign"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "date",
+          "name": "fw_meta_date",
+          "label": "Date of Inspection",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "select",
+          "name": "occasion_of_inspection",
+          "label": "HITU's Inspectors",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [],
+          "isDynamic": true,
+          "lookupKey": "occasion_of_inspection",
+          "prefill": true,
+          "prefillSource": "context.occasion_of_inspection"
+        },
+        {
+          "type": "textarea",
+          "name": "pc_remarks_3",
+          "label": "Authority for Inspection",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "rows": 1
+        },
+        {
+          "type": "date",
+          "name": "meta_authority_date",
+          "label": "Authority for Inspection",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "input",
+          "name": "meta_authority_pdf",
+          "label": "Authority for Inspection",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "2_defects_observations",
+      "title": "2. DEFECTS / OBSERVATIONS",
+      "sectionType": "simpleTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "2_defects_observations_table_1",
+          "sectionType": "simpleTable",
+          "title": "2. DEFECTS / OBSERVATIONS",
+          "topHeaders": [],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "2_defects_observations_table_1_row_1",
+              "cells": [
+                {
+                  "_id": "2_defects_observations_table_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "(a) Confirmation on observations / defects of intermediate U/W hull inspection – List attached",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "2_defects_observations_table_1_row_1_cell_2_iuwhi_defects",
+                  "key": "iuwhi_defects",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Liquidated (upload action taken/ planned report of IUWHI submitted by Yard)",
+                      "value": "Liquidated"
+                    },
+                    {
+                      "label": "Pending (dialogue box to appear)",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "2_defects_observations_table_1_row_2",
+              "cells": [
+                {
+                  "_id": "2_defects_observations_table_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "(b) SS to confirm all internal U/W compartments defects have been liquidated-",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "2_defects_observations_table_1_row_2_cell_2_internal_defects",
+                  "key": "internal_defects",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Completed",
+                      "value": "Completed"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "2_defects_observations_table_1_row_3",
+              "cells": [
+                {
+                  "_id": "2_defects_observations_table_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "(c) SS to confirm",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "2_defects_observations_table_1_row_3_cell_2_valve_fitment",
+                  "key": "valve_fitment",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Completed",
+                      "value": "Completed"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "2_defects_observations_table_1_row_4",
+              "cells": [
+                {
+                  "_id": "2_defects_observations_table_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "(d) Refit authority to confirm no doublers existing on the U/W hull-",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "2_defects_observations_table_1_row_4_cell_2_doublers_hull",
+                  "key": "doublers_hull",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Confirmed",
+                      "value": "Confirmed"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "2_defects_observations_table_1_row_5",
+              "cells": [
+                {
+                  "_id": "2_defects_observations_table_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "(e) Fresh defects / observations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "2_defects_observations_table_1_row_5_cell_2_fresh_defects",
+                  "key": "fresh_defects",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "3_check",
+      "title": "3. CHECK",
+      "sectionType": "hybrid",
+      "fields": [],
+      "tables": []
+    },
+    {
+      "id": "4_undocking_status",
+      "title": "4. UNDOCKING STATUS",
+      "sectionType": "hybrid",
+      "fields": [],
+      "tables": []
+    },
+    {
+      "id": "signature",
+      "title": "SIGNATURE",
+      "sectionType": "simpleTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "signature_table_1",
+          "sectionType": "simpleTable",
+          "title": "SIGNATURE",
+          "topHeaders": [],
+          "columns": [
+            {
+              "key": "col_1",
+              "label": "Signature Ship Staff",
+              "type": "label",
+              "align": "center"
+            },
+            {
+              "key": "col_2",
+              "label": "Signature Refitting Authority",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_3",
+              "label": "Signature HITU Inspector",
+              "type": "label",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "_id": "signature_table_1_row_1",
+              "cells": [
+                {
+                  "_id": "signature_table_1_row_1_cell_1_ss_name",
+                  "key": "ss_name",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Name",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "signature_table_1_row_1_cell_2_ra_name",
+                  "key": "ra_name",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Name",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "signature_table_1_row_1_cell_3_hitu_name",
+                  "key": "hitu_name",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Name",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "signature_table_1_row_2",
+              "cells": [
+                {
+                  "_id": "signature_table_1_row_2_cell_1_ss_rank",
+                  "key": "ss_rank",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Rank",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "signature_table_1_row_2_cell_2_ra_rank",
+                  "key": "ra_rank",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Rank",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "signature_table_1_row_2_cell_3_hitu_rank",
+                  "key": "hitu_rank",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Rank",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "signature_table_1_row_3",
+              "cells": [
+                {
+                  "_id": "signature_table_1_row_3_cell_1_ss_dsg",
+                  "key": "ss_dsg",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Designation",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "signature_table_1_row_3_cell_2_ra_dsg",
+                  "key": "ra_dsg",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Designation",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "signature_table_1_row_3_cell_3_hitu_dsg",
+                  "key": "hitu_dsg",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Designation",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2682 @@
+{
+  "formId": "ras_cargo",
+  "title": "RAS/ CARGO WINCH – PORT/ STBD",
+  "sourceFile": "RAS_cargo.html",
+  "sections": [
+    {
+      "id": "section_1",
+      "title": "Section 1",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "select",
+          "name": "ship_class",
+          "label": "Class of Ship *",
+          "required": true,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Naval",
+              "value": "Naval"
+            },
+            {
+              "label": "Commercial",
+              "value": "Commercial"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "select",
+          "name": "ship",
+          "label": "Ship *",
+          "required": true,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "INS KOCHI",
+              "value": "INS KOCHI"
+            },
+            {
+              "label": "INS RANVEER",
+              "value": "INS RANVEER"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "date",
+          "name": "Date_of_conduct_of_trials",
+          "label": "Date of conduct of trials *",
+          "required": true,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "select",
+          "name": "place_trail",
+          "label": "Place of conduct to Trials *",
+          "required": true,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Mumbai",
+              "value": "Mumbai"
+            },
+            {
+              "label": "Visakhapatnam",
+              "value": "Visakhapatnam"
+            },
+            {
+              "label": "Kochi",
+              "value": "Kochi"
+            },
+            {
+              "label": "Karwar",
+              "value": "Karwar"
+            },
+            {
+              "label": "Sri Vijayapuram",
+              "value": "Sri Vijayapuram"
+            },
+            {
+              "label": "Porbandar",
+              "value": "Porbandar"
+            },
+            {
+              "label": "Okha",
+              "value": "Okha"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "select",
+          "name": "occasions_trail",
+          "label": "Occasion for conduct of Trials *",
+          "required": true,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Pre-Refit Trials",
+              "value": "Pre-Refit Trials"
+            },
+            {
+              "label": "End of Refit Trials",
+              "value": "End of Refit Trials"
+            },
+            {
+              "label": "Surprise Checks",
+              "value": "Surprise Checks"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "textarea",
+          "name": "pc_remarks_3",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "rows": 1
+        },
+        {
+          "type": "date",
+          "name": "meta_authority_date",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "input",
+          "name": "meta_authority_pdf",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "check_list",
+      "title": "CHECK LIST",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "check_list_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "CHECK LIST",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Parameter (a)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Checks (b)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observation (c)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarks (d)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "check_list_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Type of Winch",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_1_cell_3_type_winch",
+                  "key": "type_winch",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Electrical",
+                      "value": "Electrical"
+                    },
+                    {
+                      "label": "Hydraulic",
+                      "value": "Hydraulic"
+                    },
+                    {
+                      "label": "Electro-Hydraulic",
+                      "value": "Electro-Hydraulic"
+                    },
+                    {
+                      "label": "Manual",
+                      "value": "Manual"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_1_cell_4_type_winch_obs",
+                  "key": "type_winch_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_1_cell_5_type_winch_rem",
+                  "key": "type_winch_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Make",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_2_cell_3_make",
+                  "key": "make",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "BHEL",
+                      "value": "BHEL"
+                    },
+                    {
+                      "label": "L&T",
+                      "value": "L&T"
+                    },
+                    {
+                      "label": "Rolls-Royce",
+                      "value": "Rolls-Royce"
+                    },
+                    {
+                      "label": "MacGregor",
+                      "value": "MacGregor"
+                    },
+                    {
+                      "label": "Rapp Marine",
+                      "value": "Rapp Marine"
+                    },
+                    {
+                      "label": "TTS Marine",
+                      "value": "TTS Marine"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_2_cell_4_make_obs",
+                  "key": "make_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_2_cell_5_make_rem",
+                  "key": "make_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Year of Manufacture",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_3_cell_3_year_mfg",
+                  "key": "year_mfg",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select Year--",
+                      "value": ""
+                    },
+                    {
+                      "label": "2024",
+                      "value": "2024"
+                    },
+                    {
+                      "label": "2023",
+                      "value": "2023"
+                    },
+                    {
+                      "label": "2022",
+                      "value": "2022"
+                    },
+                    {
+                      "label": "2021",
+                      "value": "2021"
+                    },
+                    {
+                      "label": "2020",
+                      "value": "2020"
+                    },
+                    {
+                      "label": "2019",
+                      "value": "2019"
+                    },
+                    {
+                      "label": "2018",
+                      "value": "2018"
+                    },
+                    {
+                      "label": "2017",
+                      "value": "2017"
+                    },
+                    {
+                      "label": "2016",
+                      "value": "2016"
+                    },
+                    {
+                      "label": "2015",
+                      "value": "2015"
+                    },
+                    {
+                      "label": "2014",
+                      "value": "2014"
+                    },
+                    {
+                      "label": "2013",
+                      "value": "2013"
+                    },
+                    {
+                      "label": "2012",
+                      "value": "2012"
+                    },
+                    {
+                      "label": "2011",
+                      "value": "2011"
+                    },
+                    {
+                      "label": "2010",
+                      "value": "2010"
+                    },
+                    {
+                      "label": "Before 2010",
+                      "value": "Before 2010"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_3_cell_4_year_mfg_obs",
+                  "key": "year_mfg_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_3_cell_5_year_mfg_rem",
+                  "key": "year_mfg_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "4",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Load Testing",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_4_cell_3_static",
+                  "type": "label",
+                  "value": "Date of last load test (Not to exceed 27 months)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_4_cell_4_load_test_date",
+                  "key": "load_test_date",
+                  "type": "date",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_4_cell_5_load_test_status",
+                  "key": "load_test_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_5",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "5",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Serviceability Checks / Visual Survey of Rope",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_5_cell_3_static",
+                  "type": "label",
+                  "value": "Date of last visual survey (not to exceed 24 months). Check wire rope for wear, corrosion or defects. Length and Dia of rope.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_5_cell_4_visual_survey_date",
+                  "key": "visual_survey_date",
+                  "type": "date",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_5_cell_5_visual_survey_status",
+                  "key": "visual_survey_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_6",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "6",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_6_cell_2_static",
+                  "type": "label",
+                  "value": "Destruction Test Certificate",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_6_cell_3_static",
+                  "type": "label",
+                  "value": "Check date of destruction test",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_6_cell_4_dest_test_date",
+                  "key": "dest_test_date",
+                  "type": "date",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_6_cell_5_dest_test_status",
+                  "key": "dest_test_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_7",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_7_cell_1_static",
+                  "type": "serial",
+                  "value": "7",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_7_cell_2_static",
+                  "type": "label",
+                  "value": "Wire Rope",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_7_cell_3_static",
+                  "type": "label",
+                  "value": "Date of fitment (NHQ/DNA Policy NC/Policy/H-104/Equipment dated 09 May 16)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_7_cell_4_wire_rope_date",
+                  "key": "wire_rope_date",
+                  "type": "date",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_7_cell_5_wire_rope_status",
+                  "key": "wire_rope_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_8",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_8_cell_1_static",
+                  "type": "serial",
+                  "value": "8",
+                  "colspan": 1,
+                  "rowspan": 3,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_8_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of JB / Control",
+                  "colspan": 1,
+                  "rowspan": 3,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_8_cell_3_static",
+                  "type": "label",
+                  "value": "Electrical hygiene, condition of connector lugs, tightness of electrical cable connections and fasteners",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_8_cell_4_jb_elec",
+                  "key": "jb_elec",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_8_cell_5_jb_elec_status",
+                  "key": "jb_elec_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with obs/UNSAT",
+                      "value": "SAT with obs/UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_9",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_9_cell_1_static",
+                  "type": "serial",
+                  "value": "Status of Switches",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_9_cell_2_switch_status",
+                  "key": "switch_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_9_cell_3_switch_status_dropdown",
+                  "key": "switch_status_dropdown",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with obs/UNSAT",
+                      "value": "SAT with obs/UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_10",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_10_cell_1_static",
+                  "type": "serial",
+                  "value": "Status of Indicators",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_10_cell_2_indicator_status",
+                  "key": "indicator_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_10_cell_3_indicator_status_dropdown",
+                  "key": "indicator_status_dropdown",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with obs/UNSAT",
+                      "value": "SAT with obs/UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_11",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_11_cell_1_static",
+                  "type": "serial",
+                  "value": "9",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_11_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Foundations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_11_cell_3_static",
+                  "type": "label",
+                  "value": "Corrosion / Pitting / Unpainted / Condition of Bond Strap",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_11_cell_4_foundation",
+                  "key": "foundation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "No Observation",
+                      "value": "No Observation"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_11_cell_5_foundation_status",
+                  "key": "foundation_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_12",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_12_cell_1_static",
+                  "type": "serial",
+                  "value": "10",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_12_cell_2_static",
+                  "type": "label",
+                  "value": "Lubrication of Mechanical Part",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_12_cell_3_static",
+                  "type": "label",
+                  "value": "Check application of grease on mechanical / moving parts",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_12_cell_4_lub_mech",
+                  "key": "lub_mech",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Charged",
+                      "value": "Charged"
+                    },
+                    {
+                      "label": "Painted",
+                      "value": "Painted"
+                    },
+                    {
+                      "label": "Choked",
+                      "value": "Choked"
+                    },
+                    {
+                      "label": "Missing",
+                      "value": "Missing"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_12_cell_5_lub_mech_status",
+                  "key": "lub_mech_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_13",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_13_cell_1_static",
+                  "type": "serial",
+                  "value": "11",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_13_cell_2_static",
+                  "type": "label",
+                  "value": "Lubrication Points",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_13_cell_3_static",
+                  "type": "label",
+                  "value": "Condition of greasing points, nipples – clean / painted / choked>",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_13_cell_4_lub_pts",
+                  "key": "lub_pts",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Charged",
+                      "value": "Charged"
+                    },
+                    {
+                      "label": "Painted",
+                      "value": "Painted"
+                    },
+                    {
+                      "label": "Choked",
+                      "value": "Choked"
+                    },
+                    {
+                      "label": "Missing",
+                      "value": "Missing"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_13_cell_5_lub_pts_status",
+                  "key": "lub_pts_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_14",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_14_cell_1_static",
+                  "type": "serial",
+                  "value": "12",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_14_cell_2_static",
+                  "type": "label",
+                  "value": "Drive",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_14_cell_3_static",
+                  "type": "label",
+                  "value": "Check for excessive noise during operation",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_14_cell_4_drive_noise",
+                  "key": "drive_noise",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Noise Observed",
+                      "value": "Noise Observed"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_14_cell_5_drive_status",
+                  "key": "drive_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_15",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_15_cell_1_static",
+                  "type": "serial",
+                  "value": "13",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_15_cell_2_static",
+                  "type": "label",
+                  "value": "Limit Switch / Sensor",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_15_cell_3_static",
+                  "type": "label",
+                  "value": "Functioning of limit switches / sensor",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_15_cell_4_limit_sw",
+                  "key": "limit_sw",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_15_cell_5_limit_sw_status",
+                  "key": "limit_sw_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with obs/UNSAT",
+                      "value": "SAT with obs/UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_16",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_16_cell_1_static",
+                  "type": "serial",
+                  "value": "14",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_16_cell_2_static",
+                  "type": "label",
+                  "value": "Insulation",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_16_cell_3_static",
+                  "type": "label",
+                  "value": "Motor > 2 M Ohms",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_16_cell_4_insulation_val",
+                  "key": "insulation_val",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Value in M Ohms",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_16_cell_5_insulation_status",
+                  "key": "insulation_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_17",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_17_cell_1_static",
+                  "type": "serial",
+                  "value": "15",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_17_cell_2_static",
+                  "type": "label",
+                  "value": "Operational Trials at SWL",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_17_cell_3_static",
+                  "type": "label",
+                  "value": "Lifting / Lowering – Electrical / Hydraulic mode",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_17_cell_4_op_trials",
+                  "key": "op_trials",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_17_cell_5_op_trials_status",
+                  "key": "op_trials_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with obs/UNSAT",
+                      "value": "SAT with obs/UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_18",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_18_cell_1_static",
+                  "type": "serial",
+                  "value": "CBPM Parameters – Lubrication Oil Status",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_19",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_19_cell_1_static",
+                  "type": "serial",
+                  "value": "16",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_19_cell_2_static",
+                  "type": "label",
+                  "value": "Oil Level in Gear Box",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_19_cell_3_static",
+                  "type": "label",
+                  "value": "Oil level should be maintained between max and min marking on oil level glass",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_19_cell_4_oil_level",
+                  "key": "oil_level",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "40–100% Filled",
+                      "value": "40-100% filled"
+                    },
+                    {
+                      "label": "Less than 40% Filled",
+                      "value": "Less than 40% filled"
+                    },
+                    {
+                      "label": "Empty",
+                      "value": "Empty"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_19_cell_5_oil_level_status",
+                  "key": "oil_level_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with observation",
+                      "value": "SAT with observation"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_20",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_20_cell_1_static",
+                  "type": "serial",
+                  "value": "17",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_20_cell_2_static",
+                  "type": "label",
+                  "value": "Oil Being Used in Gear Box",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_20_cell_3_oil_type",
+                  "key": "oil_type",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select Oil Type--",
+                      "value": ""
+                    },
+                    {
+                      "label": "OC300",
+                      "value": "OC300"
+                    },
+                    {
+                      "label": "SS320",
+                      "value": "SS320"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_20_cell_4_oil_correct",
+                  "key": "oil_correct",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Correct Oil?--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_20_cell_5_oil_type_status",
+                  "key": "oil_type_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_21",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_21_cell_1_static",
+                  "type": "serial",
+                  "value": "18",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_21_cell_2_static",
+                  "type": "label",
+                  "value": "Change of Oil (Drum and Gear Box)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_21_cell_3_static",
+                  "type": "label",
+                  "value": "Last date of oil change (not to exceed 12 months)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_21_cell_4_oil_change_date",
+                  "key": "oil_change_date",
+                  "type": "date",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_21_cell_5_oil_change_status",
+                  "key": "oil_change_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_22",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_22_cell_1_static",
+                  "type": "serial",
+                  "value": "Lub Oil Analysis Parameters (Lab Test – report to be enclosed)",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_23",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_23_cell_1_static",
+                  "type": "serial",
+                  "value": "19",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_23_cell_2_static",
+                  "type": "label",
+                  "value": "Lub oil analysisparameter",
+                  "colspan": 1,
+                  "rowspan": 6,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_23_cell_3_static",
+                  "type": "label",
+                  "value": "Lab test report to be attached. Fill measured values below (Ser 20–24)",
+                  "colspan": 1,
+                  "rowspan": 6,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_23_cell_4_static",
+                  "type": "label",
+                  "value": "Parameter",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_24",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_24_cell_1_static",
+                  "type": "serial",
+                  "value": "20",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_24_cell_2_static",
+                  "type": "label",
+                  "value": "Water Content",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_24_cell_3_water_content",
+                  "key": "water_content",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_25",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_25_cell_1_static",
+                  "type": "serial",
+                  "value": "21",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_25_cell_2_static",
+                  "type": "label",
+                  "value": "Viscosity",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_25_cell_3_viscosity",
+                  "key": "viscosity",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_26",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_26_cell_1_static",
+                  "type": "serial",
+                  "value": "22",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_26_cell_2_static",
+                  "type": "label",
+                  "value": "Base Number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_26_cell_3_base_number",
+                  "key": "base_number",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_27",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_27_cell_1_static",
+                  "type": "serial",
+                  "value": "23",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_27_cell_2_static",
+                  "type": "label",
+                  "value": "Acid Number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_27_cell_3_acid_number",
+                  "key": "acid_number",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_28",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_28_cell_1_static",
+                  "type": "serial",
+                  "value": "24",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_28_cell_2_static",
+                  "type": "label",
+                  "value": "Metal Traces",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_28_cell_3_metal_traces",
+                  "key": "metal_traces",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_29",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_29_cell_1_static",
+                  "type": "serial",
+                  "value": "Current / Load Checks",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_30",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_30_cell_1_static",
+                  "type": "serial",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_30_cell_2_static",
+                  "type": "label",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_30_cell_3_static",
+                  "type": "label",
+                  "value": "Reference",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_30_cell_4_static",
+                  "type": "label",
+                  "value": "Measured",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_30_cell_5_static",
+                  "type": "label",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_31",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_31_cell_1_static",
+                  "type": "serial",
+                  "value": "25",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_31_cell_2_static",
+                  "type": "label",
+                  "value": "Starting Current",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_31_cell_3_static",
+                  "type": "label",
+                  "value": "Reference: As per masters",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_31_cell_4_start_curr_ref",
+                  "key": "start_curr_ref",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_31_cell_5_start_curr_status",
+                  "key": "start_curr_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_32",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_32_cell_1_static",
+                  "type": "serial",
+                  "value": "26",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_32_cell_2_static",
+                  "type": "label",
+                  "value": "Running Current",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_32_cell_3_static",
+                  "type": "label",
+                  "value": "Reference: As per masters",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_32_cell_4_run_curr_ref",
+                  "key": "run_curr_ref",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_32_cell_5_run_curr_status",
+                  "key": "run_curr_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_33",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_33_cell_1_static",
+                  "type": "serial",
+                  "value": "27",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_33_cell_2_static",
+                  "type": "label",
+                  "value": "Log Book Exists",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_33_cell_3_logbook",
+                  "key": "logbook",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_33_cell_4_logbook",
+                  "key": "logbook",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_33_cell_5_logbook_rem",
+                  "key": "logbook_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_34",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_34_cell_1_static",
+                  "type": "serial",
+                  "value": "28",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_34_cell_2_static",
+                  "type": "label",
+                  "value": "Periodicity of Measurement",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_34_cell_3_periodicity",
+                  "key": "periodicity",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Monthly",
+                      "value": "Monthly"
+                    },
+                    {
+                      "label": "Quarterly",
+                      "value": "Quarterly"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_34_cell_4_periodicity",
+                  "key": "periodicity",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Monthly",
+                      "value": "Monthly"
+                    },
+                    {
+                      "label": "Quarterly",
+                      "value": "Quarterly"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_34_cell_5_periodicity_rem",
+                  "key": "periodicity_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_35",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_35_cell_1_static",
+                  "type": "serial",
+                  "value": "29",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_35_cell_2_static",
+                  "type": "label",
+                  "value": "SPM Check of Motor (Motor Vibration)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_35_cell_3_static",
+                  "type": "label",
+                  "value": "0–20 dBm = Green | 20–35 dBm = Yellow | >35 dBm = Red",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_35_cell_4_spm_check",
+                  "key": "spm_check",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "NA (Motor fitted inside capstan casing)",
+                      "value": "NA"
+                    },
+                    {
+                      "label": "Green (0–20 dBm)",
+                      "value": "Green"
+                    },
+                    {
+                      "label": "Yellow (20–35 dBm)",
+                      "value": "Yellow"
+                    },
+                    {
+                      "label": "Red (>35 dBm)",
+                      "value": "Red"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "check_list_matrix_1_row_35_cell_5_spm_status",
+                  "key": "spm_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "N/A",
+                      "value": "N/A"
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with observation",
+                      "value": "SAT with observation"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_36",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_36_cell_1_static",
+                  "type": "serial",
+                  "value": "30",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_36_cell_2_static",
+                  "type": "label",
+                  "value": "Any Other Observations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_36_cell_3_other_obs",
+                  "key": "other_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter any other observations (alphanumeric)...",
+                  "colspan": 3,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "check_list_matrix_1_row_37",
+              "cells": [
+                {
+                  "_id": "check_list_matrix_1_row_37_cell_1_static",
+                  "type": "serial",
+                  "value": "31",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_37_cell_2_static",
+                  "type": "label",
+                  "value": "Overall Remarks",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "check_list_matrix_1_row_37_cell_3_overall_status",
+                  "key": "overall_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    },
+                    {
+                      "label": "SAT with Observations",
+                      "value": "SAT with observations"
+                    }
+                  ],
+                  "colspan": 3,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,701 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+<style>
+  .form-label { font-size: 14px; }
+
+  /* ── Inspection table ── */
+  .insp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0;
+    padding: 10px 12px;
+  }
+  .insp-table th,
+  .insp-table td {
+    border: 1px solid #adb5bd;
+    padding: 10px 12px;
+    vertical-align: top;
+    font-size: 14px;
+  }
+  .insp-table thead th {
+    background: #7994B2;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    font-size: 14px;
+    
+  }
+
+  /* Location cell – no background */
+  .td-location {
+    width: 18%;
+    font-weight: 700;
+    color: #1a3a5c;
+    vertical-align: top;
+  }
+
+  /* Obs/Status cell */
+  .td-obs {
+    width: 82%;
+    padding: 0 !important;
+  }
+
+  /* Inner nested table */
+  .obs-inner-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+  }
+  .obs-inner-table td {
+    border: none;
+    border-bottom: 1px solid #dee2e6;
+    padding: 10px 12px;
+    vertical-align: top;
+    font-size: 14px;
+  }
+  .obs-inner-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Sub-label cells – no background */
+  .td-sub-label {
+    width: 22%;
+    font-weight: 600;
+    border-right: 1px solid #dee2e6 !important;
+    white-space: nowrap;
+  }
+  .td-sub-value {
+    width: 78%;
+  }
+
+  /* DFT inner layout */
+  .dft-class-block {
+    margin-bottom: 10px;
+  }
+  .dft-class-block:last-child {
+    margin-bottom: 0;
+  }
+  .dft-class-label {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  /* Dialogue box */
+  .dialogue-box-wrap { margin-top: 6px; }
+  .dialogue-box-wrap.d-none { display: none; }
+
+  /* Paint other input */
+  .paint-other-input-wrap { margin-top: 5px; }
+  .paint-other-input-wrap.d-none { display: none; }
+
+  /* Overall condition dialog */
+  .overall-dialog-wrap { margin-top: 6px; }
+  .overall-dialog-wrap.d-none { display: none; }
+
+  /* Section heading – no background, no border-left */
+  .section-obs-heading {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    padding: 8px 0;
+  }
+
+  /* Obs top row – no background */
+  .obs-top-row td {
+    border-bottom: 1px solid #dee2e6 !important;
+  }
+</style>
+{% endblock css %}
+
+{% block content %}
+
+<div class="container-fluid" style="background-color: transparent;">
+  <div class="row">
+
+    <!-- Breadcrumb -->
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <a href="{% url 'ITTTM:home' %}">ITTTM</a>
+          </li>
+          <li class="breadcrumb-item active" aria-current="page">HITU</li>
+          <li class="breadcrumb-item active" aria-current="page">
+            Inspection of Fwd and Aft Battery Pits
+          </li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="col-md-12">
+      <div class="portlet light bordered">
+
+        <div class="portlet-title">
+          <div class="caption font-green">
+            <span class="caption-subject bold">
+              INSPECTION OF FWD AND AFT BATTERY PITS – IN SUBMARINES
+            </span>
+          </div>
+        </div>
+
+        <div class="portlet-body form mt-2 mb-4">
+          <form method="post"
+                id="battery_pit_form"
+                enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- ════════════════════════════════════════
+                 HEADER META
+            ════════════════════════════════════════ -->
+            <fieldset class="custom-fieldset">
+              
+
+              <div class="row mb-3">
+
+                <!-- Class of Submarine -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Class of Submarine</label>
+                  <select class="form-select"
+                          id="meta_class" name="meta_class">
+                    <option value="">-- Select Class --</option>
+                    
+                  </select>
+                </div>
+
+                <!-- Submarine -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Submarine</label>
+                  <select class="form-select"
+                          id="meta_ship" name="meta_ship">
+                    <option value="">-- Select Submarine --</option>
+                  </select>
+                </div>
+
+                <!-- Date -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">
+                    Date of Conduct of Trials / Inspection
+                  </label>
+                  <input type="date" class="form-control"
+                         id="meta_date" name="meta_date">
+                </div>
+
+              </div><!-- /row -->
+
+              <div class="row mb-3">
+
+                <!-- Place -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">
+                    Place of Conduct of Trials / Inspection
+                  </label>
+                  <select class="form-select"
+                          id="meta_place" name="meta_place">
+                    <option value="">-- Select Place --</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Visakhapatnam">Visakhapatnam</option>
+                    <option value="Kochi">Kochi</option>
+                    <option value="Karwar">Karwar</option>
+                    <option value="Sri Vijayapuram">Sri Vijayapuram</option>
+                    <option value="Porbandar">Porbandar</option>
+                    <option value="Okha">Okha</option>
+                  </select>
+                </div>
+
+                <!-- Authority -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">
+                    Authority for Conduct of Trials
+                  </label>
+                  <textarea class="form-control wrstg-scroll-textarea mb-1"
+                            name="meta_authority"
+                            rows="1"
+                            placeholder=" "></textarea>
+                  <input type="date" class="form-control mb-1"
+                         id="meta_authority_date"
+                         name="meta_authority_date">
+                  <input type="file" class="form-control"
+                         id="meta_authority_pdf"
+                         name="meta_authority_pdf"
+                         accept="application/pdf">
+                </div>
+
+                <!-- Occasion -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Occasion</label>
+                  <select class="form-select"
+                          id="meta_occasion" name="meta_occasion">
+                    <option value="">-- Select Occasion --</option>
+                    <option value="E-AMP">E-AMP</option>
+                    <option value="SR">SR</option>
+                    <option value="NR">NR</option>
+                    <option value="MR">MR</option>
+                    <option value="Post removal of Batteries">
+                      Post removal of Batteries
+                    </option>
+                    <option value="Others">Others</option>
+                  </select>
+                </div>
+
+              </div><!-- /row -->
+
+              <!-- Reps Present -->
+              <div class="row mb-2">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Reps Present</label>
+                  <textarea class="form-control wrstg-scroll-textarea"
+                            id="meta_reps" name="meta_reps"
+                            rows="1"
+                            placeholder=" "></textarea>
+                </div>
+              </div>
+
+            </fieldset>
+            <!-- ══ END HEADER META ══ -->
+
+            <!-- ════════════════════════════════════════
+                 SECTION 1 – Observations TABLE
+            ════════════════════════════════════════ -->
+            <fieldset class="custom-fieldset">
+              
+
+              <div class="section-obs-heading">
+                1. Status of observations during the inspection are as follows:
+              </div>
+
+              <div class="table-responsive">
+                <table class="insp-table">
+                  <thead>
+                    <tr>
+                      <th style="width:18%;">Location</th>
+                      <th style="width:82%;">Observations / Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+
+                    <!-- ══════════════════════════
+                         FWD BATTERY PITS ROW
+                    ══════════════════════════ -->
+                    <tr>
+                      <!-- Location cell -->
+                      <td class="td-location">
+                        <select class="form-select form-select-sm fw-bold"
+                                name="fwd_location_select">
+                          <option value="Fwd Battery Pits " selected>
+                            Fwd Battery Pits
+                          </option>
+                        </select>
+                      </td>
+
+                      <!-- Observations/Status cell – nested table -->
+                      <td class="td-obs">
+                        <table class="obs-inner-table">
+
+                          <!-- Row 1: Obs Status dropdown -->
+                          <tr class="obs-top-row">
+                            <td colspan="2" style="padding:10px 12px;">
+                              <select class="form-select"
+                                      id="fwd_obs_status"
+                                      name="fwd_obs_status"
+                                      style="max-width:420px;">
+                                <option value="">-- Select --</option>
+                                <option value="no_defects">
+                                  No specific defects observed.
+                                </option>
+                                <option value="observations">
+                                  Observations
+                                </option>
+                              </select>
+                              <div class="dialogue-box-wrap d-none"
+                                   id="fwd_obs_dialog_wrap">
+                                <textarea class="form-control wrstg-scroll-textarea mt-2"
+                                          name="fwd_obs_dialog"
+                                          rows="1"
+                                          placeholder=" "></textarea>
+                              </div>
+                            </td>
+                          </tr>
+
+                          <!-- Row 2: Paint Scheme – single static dropdown -->
+                          <tr>
+                            <td class="td-sub-label">Paint Scheme</td>
+                            <td class="td-sub-value">
+                              <select class="form-select"
+                                      id="fwd_paint_scheme"
+                                      name="fwd_paint_scheme"
+                                      style="max-width:320px;">
+                                <option value="">-- Select --</option>
+                                <option value="EP 1">EP 1</option>
+                                <option value="EP 2">EP 2</option>
+                                <option value="V-61">V-61</option>
+                                <option value="SCI 050806">SCI 050806</option>
+                                <option value="Other">Other</option>
+                              </select>
+                              <!-- Other input shown when Other selected -->
+                              <div class="paint-other-input-wrap d-none"
+                                   id="fwd_paint_other_wrap">
+                                <textarea class="form-control wrstg-scroll-textarea mt-1"
+                                          id="fwd_paint_scheme_other"
+                                          name="fwd_paint_scheme_other"
+                                          rows="1"
+                                          placeholder=" "></textarea>
+                              </div>
+                            </td>
+                          </tr>
+
+                          <!-- Row 3: Average DFT -->
+                          <tr>
+                            <td class="td-sub-label">Average DFT</td>
+                            <td class="td-sub-value">
+
+                              <!-- Kalvari -->
+                              <div class="dft-class-block">
+                                <div class="dft-class-label">
+                                  For Kalvari Class
+                                </div>
+                                <select class="form-select"
+                                        name="fwd_dft_kalvari"
+                                        style="max-width:320px;">
+                                  <option value="">-- Select --</option>
+                                  <option value="Less than 270">
+                                    Less than 270
+                                  </option>
+                                  <option value="Equal to or More than 270">
+                                    Equal to or More than 270
+                                  </option>
+                                </select>
+                              </div>
+
+                              <!-- EKM -->
+                              <div class="dft-class-block">
+                                <div class="dft-class-label">
+                                  For EKM Class
+                                </div>
+                                <select class="form-select"
+                                        name="fwd_dft_ekm"
+                                        style="max-width:320px;">
+                                  <option value="">-- Select --</option>
+                                  <option value="950-1050">
+                                    950-1050 (including 950 and 1050)
+                                  </option>
+                                  <option value="Less than 950">
+                                    Less than 950
+                                  </option>
+                                  <option value="More than 1050">
+                                    More than 1050
+                                  </option>
+                                </select>
+                              </div>
+
+                              <!-- SSK -->
+                              <div class="dft-class-block">
+                                <div class="dft-class-label">
+                                  For SSK Class
+                                </div>
+                                <select class="form-select"
+                                        name="fwd_dft_ssk"
+                                        style="max-width:320px;">
+                                  <option value="">-- Select --</option>
+                                  <option value="950-1050">
+                                    950-1050 (including 950 and 1050)
+                                  </option>
+                                  <option value="Less than 950">
+                                    Less than 950
+                                  </option>
+                                  <option value="More than 1050">
+                                    More than 1050
+                                  </option>
+                                </select>
+                              </div>
+
+                            </td>
+                          </tr>
+
+                          <!-- Row 4: Overall Condition -->
+                          <tr>
+                            <td class="td-sub-label">Overall Condition</td>
+                            <td class="td-sub-value">
+                              <select class="form-select"
+                                      id="fwd_overall_cond"
+                                      name="fwd_overall_cond"
+                                      style="max-width:300px;">
+                                <option value="">-- Select --</option>
+                                <option value="SAT">SAT</option>
+                                <option value="SAT_OBS">
+                                  SAT with observation
+                                </option>
+                                <option value="UNSAT">UNSAT</option>
+                              </select>
+                              <div class="overall-dialog-wrap d-none"
+                                   id="fwd_overall_dialog_wrap">
+                                <textarea class="form-control wrstg-scroll-textarea mt-2"
+                                          name="fwd_overall_dialog"
+                                          rows="1"
+                                          placeholder=" "></textarea>
+                              </div>
+                            </td>
+                          </tr>
+
+                        </table>
+                      </td>
+                    </tr>
+                    <!-- ══ END FWD ROW ══ -->
+
+                    <!-- ══════════════════════════
+                         AFT BATTERY PITS ROW
+                    ══════════════════════════ -->
+                    <tr>
+                      <!-- Location cell -->
+                      <td class="td-location">
+                        <select class="form-select form-select-sm fw-bold"
+                                name="aft_location_select">
+                          <option value="Aft Battery Pits" selected>
+                            Aft Battery Pits
+                          </option>
+                        </select>
+                      </td>
+
+                      <!-- Observations/Status cell – nested table -->
+                      <td class="td-obs">
+                        <table class="obs-inner-table">
+
+                          <!-- Row 1: Obs Status dropdown -->
+                          <tr class="obs-top-row">
+                            <td colspan="2" style="padding:10px 12px;">
+                              <select class="form-select"
+                                      id="aft_obs_status"
+                                      name="aft_obs_status"
+                                      style="max-width:420px;">
+                                <option value="">-- Select --</option>
+                                <option value="no_defects">
+                                  No specific defects observed.
+                                </option>
+                                <option value="observations">
+                                  Observations
+                                </option>
+                              </select>
+                              <div class="dialogue-box-wrap d-none"
+                                   id="aft_obs_dialog_wrap">
+                                <textarea class="form-control wrstg-scroll-textarea mt-2"
+                                          name="aft_obs_dialog"
+                                          rows="1"
+                                          placeholder=" "></textarea>
+                              </div>
+                            </td>
+                          </tr>
+
+                          <!-- Row 2: Paint Scheme – single static dropdown -->
+                          <tr>
+                            <td class="td-sub-label">Paint Scheme</td>
+                            <td class="td-sub-value">
+                              <select class="form-select"
+                                      id="aft_paint_scheme"
+                                      name="aft_paint_scheme"
+                                      style="max-width:320px;">
+                                <option value="">-- Select --</option>
+                                <option value="EP 1">EP 1</option>
+                                <option value="EP 2">EP 2</option>
+                                <option value="V-61">V-61</option>
+                                <option value="SCI 050806">SCI 050806</option>
+                                <option value="Other">Other</option>
+                              </select>
+                              <!-- Other input shown when Other selected -->
+                              <div class="paint-other-input-wrap d-none"
+                                   id="aft_paint_other_wrap">
+                                <textarea class="form-control wrstg-scroll-textarea mt-1"
+                                          id="aft_paint_scheme_other"
+                                          name="aft_paint_scheme_other"
+                                          rows="1"
+                                          placeholder=" "></textarea>
+                              </div>
+                            </td>
+                          </tr>
+
+                          <!-- Row 3: Average DFT -->
+                          <tr>
+                            <td class="td-sub-label">Average DFT</td>
+                            <td class="td-sub-value">
+
+                              <!-- Kalvari -->
+                              <div class="dft-class-block">
+                                <div class="dft-class-label">
+                                  For Kalvari Class
+                                </div>
+                                <select class="form-select"
+                                        name="aft_dft_kalvari"
+                                        style="max-width:320px;">
+                                  <option value="">-- Select --</option>
+                                  <option value="Less than 270">
+                                    Less than 270
+                                  </option>
+                                  <option value="Equal to or More than 270">
+                                    Equal to or More than 270
+                                  </option>
+                                </select>
+                              </div>
+
+                              <!-- EKM -->
+                              <div class="dft-class-block">
+                                <div class="dft-class-label">
+                                  For EKM Class
+                                </div>
+                                <select class="form-select"
+                                        name="aft_dft_ekm"
+                                        style="max-width:320px;">
+                                  <option value="">-- Select --</option>
+                                  <option value="950-1050">
+                                    950-1050 (including 950 and 1050)
+                                  </option>
+                                  <option value="Less than 950">
+                                    Less than 950
+                                  </option>
+                                  <option value="More than 1050">
+                                    More than 1050
+                                  </option>
+                                </select>
+                              </div>
+
+                              <!-- SSK -->
+                              <div class="dft-class-block">
+                                <div class="dft-class-label">
+                                  For SSK Class
+                                </div>
+                                <select class="form-select"
+                                        name="aft_dft_ssk"
+                                        style="max-width:320px;">
+                                  <option value="">-- Select --</option>
+                                  <option value="950-1050">
+                                    950-1050 (including 950 and 1050)
+                                  </option>
+                                  <option value="Less than 950">
+                                    Less than 950
+                                  </option>
+                                  <option value="More than 1050">
+                                    More than 1050
+                                  </option>
+                                </select>
+                              </div>
+
+                            </td>
+                          </tr>
+
+                          <!-- Row 4: Overall Condition -->
+                          <tr>
+                            <td class="td-sub-label">Overall Condition</td>
+                            <td class="td-sub-value">
+                              <select class="form-select"
+                                      id="aft_overall_cond"
+                                      name="aft_overall_cond"
+                                      style="max-width:300px;">
+                                <option value="">-- Select --</option>
+                                <option value="SAT">SAT</option>
+                                <option value="SAT_OBS">SAT with Obs</option>
+                                <option value="UNSAT">UNSAT</option>
+                              </select>
+                              <div class="overall-dialog-wrap d-none"
+                                   id="aft_overall_dialog_wrap">
+                                <textarea class="form-control wrstg-scroll-textarea mt-2"
+                                          name="aft_overall_dialog"
+                                          rows="1"
+                                          placeholder=" "></textarea>
+                              </div>
+                            </td>
+                          </tr>
+
+                        </table>
+                      </td>
+                    </tr>
+                    <!-- ══ END AFT ROW ══ -->
+
+                  </tbody>
+                </table>
+              </div><!-- /.table-responsive -->
+
+            </fieldset>
+            <!-- ══ END OBSERVATIONS ══ -->
+
+            <!-- Submit -->
+            <div class="d-flex justify-content-center mt-3">
+              <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+
+          </form>
+        </div><!-- /.portlet-body -->
+      </div><!-- /.portlet -->
+    </div><!-- /.col -->
+  </div><!-- /.row -->
+</div><!-- /.container-fluid -->
+
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ════════════════════════════════════════════════════════
+     Helper – show/hide dialogue when SELECT hits trigger value
+  ════════════════════════════════════════════════════════ */
+  function bindSelectDialog(selectId, dialogWrapId, triggerValue) {
+    var sel  = document.getElementById(selectId);
+    var wrap = document.getElementById(dialogWrapId);
+    if (!sel || !wrap) return;
+    function apply() {
+      wrap.classList.toggle('d-none', sel.value !== triggerValue);
+    }
+    sel.addEventListener('change', apply);
+    apply();
+  }
+
+  /* ════════════════════════════════════════════════════════
+     Helper – show/hide Other textarea when Paint Scheme
+     SELECT value is 'Other'
+  ════════════════════════════════════════════════════════ */
+  function bindPaintOther(selectId, otherWrapId, otherInputId) {
+    var sel      = document.getElementById(selectId);
+    var otherWrap = document.getElementById(otherWrapId);
+    var otherInp  = document.getElementById(otherInputId);
+    if (!sel || !otherWrap) return;
+    function apply() {
+      var isOther = sel.value === 'Other';
+      otherWrap.classList.toggle('d-none', !isOther);
+      if (!isOther && otherInp) otherInp.value = '';
+    }
+    sel.addEventListener('change', apply);
+    apply();
+  }
+
+  /* ── FWD bindings ── */
+  bindSelectDialog('fwd_obs_status',   'fwd_obs_dialog_wrap',     'observations');
+  bindSelectDialog('fwd_overall_cond', 'fwd_overall_dialog_wrap', 'SAT_OBS');
+  bindPaintOther(
+    'fwd_paint_scheme',
+    'fwd_paint_other_wrap',
+    'fwd_paint_scheme_other'
+  );
+
+  /* ── AFT bindings ── */
+  bindSelectDialog('aft_obs_status',   'aft_obs_dialog_wrap',     'observations');
+  bindSelectDialog('aft_overall_cond', 'aft_overall_dialog_wrap', 'SAT_OBS');
+  bindPaintOther(
+    'aft_paint_scheme',
+    'aft_paint_other_wrap',
+    'aft_paint_scheme_other'
+  );
+
+  /* ── WRSTGQuarterly common init ── */
+  if (typeof WRSTGQuarterly !== 'undefined') {
+    WRSTGQuarterly.init({
+      extraTableIds:      [],
+      visibilityBindings: [],
+      submitConfirmation: { formId: 'battery_pit_form' }
+    });
+  }
+
+});
+</script>
+{% endblock js %}

@@ -1,0 +1,1203 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+{% endblock css %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{% url 'ITTTM:home' %}">ITTTM</a></li>
+          <li class="breadcrumb-item active" aria-current="page">RSS Screen Closure</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="portlet light bordered">
+        <div class="portlet-title">
+          <div class="caption font-green">
+            <span class="caption-subject bold">RADAR SIGNATURE SUPPRESSION SCREEN CLOSURE (RSS SCREEN CLOSURE) — IN SHIPS</span>
+          </div>
+        </div>
+
+        <div class="portlet-body form mt-2 mb-4">
+          <form method="post" id="rss_form" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-body">
+
+              <!-- ══════════════════════════════════════════
+                   HEADER FIELDSET
+              ══════════════════════════════════════════ -->
+              <fieldset class="custom-fieldset">
+                <legend class="legend-custom text-uppercase">Trial Information</legend>
+                <div class="row g-3">
+
+                  <!-- Class of Ship -->
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="class_of_ship" id="class_of_ship">
+                        <option value="">-- Select Class of Ship --</option>
+                        <option value="P15A">P15A</option>
+                        <option value="P17">P17</option>
+                        <option value="P17A">P17A</option>
+                        <option value="P28">P28</option>
+                        <option value="P75">P75</option>
+                        <option value="foreign">Foreign Ship (Enter below)</option>
+                      </select>
+                      <label class="form_control_1">Class of Ship</label>
+                    </div>
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2 hidden-section" id="class_foreign_box">
+                      <input type="text" class="form-control" name="class_of_ship_foreign" placeholder=" ">
+                      <label class="form_control_1">Foreign Ship Class Name</label>
+                    </div>
+                  </div>
+
+                  <!-- Ship -->
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="ship" id="ship">
+                        <option value="">-- Select Ship --</option>
+                        <option value="INS_Alpha">INS Alpha</option>
+                        <option value="INS_Bravo">INS Bravo</option>
+                        <option value="INS_Charlie">INS Charlie</option>
+                        <option value="INS_Delta">INS Delta</option>
+                        <option value="foreign">Foreign Ship (Enter below)</option>
+                      </select>
+                      <label class="form_control_1">Ship</label>
+                    </div>
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2 hidden-section" id="ship_foreign_box">
+                      <input type="text" class="form-control" name="ship_foreign" placeholder=" ">
+                      <label class="form_control_1">Foreign Ship Name</label>
+                    </div>
+                  </div>
+
+                  <!-- Date of Trial -->
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <input type="date" class="form-control" name="date_of_trial">
+                      <label class="form_control_1">Date of Conduct of Trials</label>
+                    </div>
+                  </div>
+
+                  <!-- Place of Trial -->
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="place_of_trial">
+                        <option value="">-- Select Place --</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Visakhapatnam">Visakhapatnam</option>
+                        <option value="Kochi">Kochi</option>
+                        <option value="Karwar">Karwar</option>
+                        <option value="Sri_Vijayapuram">Sri Vijayapuram</option>
+                        <option value="Porbandar">Porbandar</option>
+                        <option value="Okha">Okha</option>
+                      </select>
+                      <label class="form_control_1">Place of Conduct of Trials</label>
+                    </div>
+                  </div>
+
+                  <!-- Authority for Conduct of Trials -->
+                  <div class="col-md-4">
+                      <label class="form-label">Authority for Conduct of Trials</label>
+
+                      <textarea class="form-control wrstg-scroll-textarea" name="pc_remarks_3" rows="1"></textarea>
+
+                      <input type="date" class="form-control mb-1"
+                              id="meta_authority_date"
+                              name="meta_authority_date">
+
+                      <input type="file" class="form-control"
+                              id="meta_authority_pdf"
+                              name="meta_authority_pdf"
+                              accept="application/pdf">
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- ══════════════════════════════════════════
+                   MAIN TABLE FIELDSET
+              ══════════════════════════════════════════ -->
+              <fieldset class="custom-fieldset">
+                <legend class="legend-custom text-uppercase">RSS Screen Closure — Checks</legend>
+                <div class="table-responsive">
+                  <table class="custom_tbl" id="rss_main_table">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th class="serial-no">Ser No.</th>
+                        <th>Parameters (a.)</th>
+                        <th>Checks (b.)</th>
+                        <th>Observations (c.)</th>
+                        <th>Remarks (d.)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+
+                      <!-- ══ Ser 1: Make ══ -->
+                      <tr>
+                        <td class="serial-no">1</td>
+                        <td class="fixed-label-cell">Make</td>
+                        <td>
+                          <select class="form-control" name="s1_make">
+                            <option value="">-- Select --</option>
+                            <option value="Make_A">Make A</option>
+                            <option value="Make_B">Make B</option>
+                            <option value="Make_C">Make C</option>
+                          </select>
+                        </td>
+                        <td><textarea class="form-control wrstg-scroll-textarea" name="s1_obs" rows="1"></textarea></td>
+                        <td><textarea class="form-control wrstg-scroll-textarea" name="s1_remarks" rows="1"></textarea></td>
+                      </tr>
+
+                      <!-- ══ Ser 2: Type ══ -->
+                      <tr>
+                        <td class="serial-no">2</td>
+                        <td class="fixed-label-cell">Type</td>
+                        <td>
+                          <select class="form-control" name="rss_s2_type">
+                            <option value="">-- Select --</option>
+                            <option value="Type_A">Type A</option>
+                            <option value="Type_B">Type B</option>
+                            <option value="Type_C">Type C</option>
+                          </select>
+                        </td>
+                        <td><textarea class="form-control wrstg-scroll-textarea" name="rss_s2_obs" rows="1"></textarea></td>
+                        <td><textarea class="form-control wrstg-scroll-textarea" name="rss_s2_remarks" rows="1"></textarea></td>
+                      </tr>
+
+                      <!-- ══ Ser 3: Year of Manufacture ══ -->
+                      <tr>
+                        <td class="serial-no">3</td>
+                        <td class="fixed-label-cell">Year of Manufacture</td>
+                        <td>
+                          <input type="date" class="form-control" name="s3_year_of_manufacture">
+                        </td>
+                        <td><textarea class="form-control wrstg-scroll-textarea" name="s3_obs" rows="1"></textarea></td>
+                        <td><textarea class="form-control wrstg-scroll-textarea" name="s3_remarks" rows="1"></textarea></td>
+                      </tr>
+
+                      <!-- ══ Ser 4: Electrical Checks ══
+                           Observation: SAT / UNSAT dropdown
+                           SAT → Nil in Remarks
+                           UNSAT → UNSAT + dialogue box for alphanumeric
+                      -->
+                      <tr>
+                        <td class="serial-no">4</td>
+                        <td class="fixed-label-cell">Electrical Checks</td>
+                        <td class="fixed-label-cell">Inspect electrical system for serviceability</td>
+                        <td>
+                          <select class="form-control" name="s4_observation" id="s4_observation">
+                            <option value="">-- Select --</option>
+                            <option value="SAT">SAT</option>
+                            <option value="UNSAT">UNSAT</option>
+                          </select>
+                          <div class="hidden-section mt-1" id="s4_unsat_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s4_unsat_detail" rows="2" placeholder="Enter defect details..."></textarea>
+                          </div>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s4_remarks" id="s4_remarks" readonly placeholder="Auto-calculated">
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 5: Limit Switch ══
+                           Observation: Ops / Non Ops
+                           Ops → SAT | Non Ops → UNSAT
+                      -->
+                      <tr>
+                        <td class="serial-no">5</td>
+                        <td class="fixed-label-cell">Limit Switch</td>
+                        <td class="fixed-label-cell">Functioning of limit switches</td>
+                        <td>
+                          <select class="form-control" name="s5_observation" id="s5_observation">
+                            <option value="">-- Select --</option>
+                            <option value="Ops">Ops</option>
+                            <option value="Non_Ops">Non Ops</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s5_remarks" id="s5_remarks" readonly placeholder="Auto-calculated">
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 6: Oil Level in Gear Box ══
+                           40-100% → SAT
+                           Less than 40% → SAT with observation (+ input box)
+                           Empty → UNSAT
+                           (Same logic as Accommodation Ladder Ser 16)
+                      -->
+                      <tr>
+                        <td class="serial-no">6</td>
+                        <td class="fixed-label-cell">Oil Level in Gear Box</td>
+                        <td class="fixed-label-cell">Check oil level in gear box</td>
+                        <td>
+                          <select class="form-control" name="s6_observation" id="s6_observation">
+                            <option value="">-- Select --</option>
+                            <option value="40_100">40–100% filled</option>
+                            <option value="Less_40">Less than 40% filled</option>
+                            <option value="Empty">Empty</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s6_remarks" id="s6_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s6_sat_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s6_sat_obs_detail" rows="2" placeholder="Enter SAT with observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 7: Type of Oil used in Gear Box ══
+                           Oil type dropdown: OC300 / SS320 / Others/Equivalent
+                           Yes → SAT | No → UNSAT
+                           (Same logic as Accommodation Ladder Ser 17)
+                      -->
+                      <tr>
+                        <td class="serial-no">7</td>
+                        <td class="fixed-label-cell">Type of Oil used in Gear Box</td>
+                        <td>
+                          <select class="form-control" name="s7_oil_type" id="s7_oil_type">
+                            <option value="">-- Select Oil Type --</option>
+                            <option value="OC300">OC300</option>
+                            <option value="SS320">SS320</option>
+                            <option value="Others">Others / Equivalent Oil</option>
+                          </select>
+                        </td>
+                        <td>
+                          <div class="mt-1">
+                            <select class="form-control" name="s7_correct" id="s7_correct">
+                              <option value="">-- Correct Type? --</option>
+                              <option value="Yes">Yes</option>
+                              <option value="No">No</option>
+                            </select>
+                          </div>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s7_remarks" id="s7_remarks" readonly placeholder="Auto-calculated">
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 8: Condition of Foundations and Structure ══
+                           No Observation → SAT
+                           Observation → UNSAT + checkboxes (Corrosion/Pitting/Unpainted/Others) + dialogue box
+                      -->
+                      <tr>
+                        <td class="serial-no">8</td>
+                        <td class="fixed-label-cell">Condition of Foundations and Structure</td>
+                        <td class="fixed-label-cell">Corrosion / Pitting / Unpainted</td>
+                        <td>
+                          <select class="form-control" name="s8_observation" id="s8_observation">
+                            <option value="">-- Select --</option>
+                            <option value="No_Observation">No Observation</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s8_remarks" id="s8_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s8_obs_detail_box">
+                            <div class="checkbox-inline-wrap mt-1">
+                              <label><input type="checkbox" name="s8_corrosion" value="Corrosion"> Corrosion</label>
+                              <label><input type="checkbox" name="s8_pitting" value="Pitting"> Pitting</label>
+                              <label><input type="checkbox" name="s8_unpainted" value="Unpainted"> Unpainted</label>
+                              <label><input type="checkbox" name="s8_others_cb" value="Others"> Others</label>
+                            </div>
+                            <textarea class="form-control wrstg-scroll-textarea mt-1" name="s8_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 9: Greasing Points ══
+                           Charged → SAT
+                           Painted / Choked / Missing → UNSAT
+                           Others → dialogue box (same as Accommodation Ladder Ser 10/11)
+                      -->
+                      <tr>
+                        <td class="serial-no">9</td>
+                        <td class="fixed-label-cell">Greasing Points</td>
+                        <td class="fixed-label-cell">Condition of grease nipples – Charged / Painted / Choked</td>
+                        <td>
+                          <select class="form-control rss-lub-dropdown" name="s9_observation" data-others-target="s9_others_box" data-remarks-target="s9_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Charged">Charged</option>
+                            <option value="Painted">Painted</option>
+                            <option value="Choked">Choked</option>
+                            <option value="Missing">Missing</option>
+                            <option value="Others">Others</option>
+                          </select>
+                        </td>
+                        <td>
+                          <!-- Wrap this -->
+                          <div id="s9_remarks_box">
+                            <input type="text" class="form-control" name="s9_remarks" id="s9_remarks" readonly placeholder="Auto-calculated">
+                          </div>
+
+                          <!-- Others textarea -->
+                          <div class="hidden-section mt-1" id="s9_others_box">
+                            <textarea class="form-control wrstg-scroll-textarea"
+                              name="s9_others_detail"
+                              rows="2"
+                              placeholder="Enter details..."></textarea>
+                          </div>
+
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 10: Drive ══
+                           Nil → SAT
+                           Noise Observed → dialogue box + UNSAT
+                      -->
+                      <tr>
+                        <td class="serial-no">10</td>
+                        <td class="fixed-label-cell">Drive</td>
+                        <td class="fixed-label-cell">Check for abnormal noise</td>
+                        <td>
+                          <select class="form-control" name="s10_observation" id="s10_observation">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Noise_Observed">Noise Observed</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s10_remarks" id="s10_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s10_noise_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s10_noise_detail" rows="2" placeholder="Enter noise details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ SECTION 11: SAFETY CHECKS — VISUAL ══ -->
+                      <tr class="section-header-row">
+                        <td colspan="5" class="section-header-row"><b>11. Safety Checks — Visual</b></td>
+                      </tr>
+
+                      <!-- ══ Ser 11.1 ══ -->
+                      <tr>
+                        <td class="serial-no">11.1</td>
+                        <td class="fixed-label-cell" colspan="2">In Electrical operation, the RSS will not Open / Close with the Side lock engaged</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s11_1_observation" data-obs-target="s11_1_obs_box" data-remarks-target="s11_1_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s11_1_remarks" id="s11_1_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s11_1_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s11_1_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 11.2 ══ -->
+                      <tr>
+                        <td class="serial-no">11.2</td>
+                        <td class="fixed-label-cell" colspan="2">If RSS closure is in open condition, motor should not start for opening</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s11_2_observation" data-obs-target="s11_2_obs_box" data-remarks-target="s11_2_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s11_2_remarks" id="s11_2_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s11_2_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s11_2_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 11.3 ══ -->
+                      <tr>
+                        <td class="serial-no">11.3</td>
+                        <td class="fixed-label-cell" colspan="2">When the Emergency stop is pressed, the operation of the RSS Screen is stopped in Electrical mode</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s11_3_observation" data-obs-target="s11_3_obs_box" data-remarks-target="s11_3_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s11_3_remarks" id="s11_3_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s11_3_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s11_3_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 11.4 ══ -->
+                      <tr>
+                        <td class="serial-no">11.4</td>
+                        <td class="fixed-label-cell" colspan="2">During Manual mode of operation, the RSS Screen can be freely operated by disengaging the clutches from motor with the help of handle</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s11_4_observation" data-obs-target="s11_4_obs_box" data-remarks-target="s11_4_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s11_4_remarks" id="s11_4_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s11_4_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s11_4_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ SECTION 12: ELECTRIC MODE — OPENING PROCEDURES ══ -->
+                      <tr class="section-header-row">
+                        <td colspan="5" class="section-header-row"><b>12. Electric Mode (Opening Procedures)</b></td>
+                      </tr>
+
+                      <!-- ══ Ser 12.1 ══ -->
+                      <tr>
+                        <td class="serial-no">12.1</td>
+                        <td class="fixed-label-cell" colspan="2">Checks the Clutching of lever with gear box before the start</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s12_1_observation" data-obs-target="s12_1_obs_box" data-remarks-target="s12_1_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s12_1_remarks" id="s12_1_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s12_1_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s12_1_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 12.2 ══ -->
+                      <tr>
+                        <td class="serial-no">12.2</td>
+                        <td class="fixed-label-cell" colspan="2">Energize the Electrical Panel</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s12_2_observation" data-obs-target="s12_2_obs_box" data-remarks-target="s12_2_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s12_2_remarks" id="s12_2_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s12_2_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s12_2_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 12.3 ══ -->
+                      <tr>
+                        <td class="serial-no">12.3</td>
+                        <td class="fixed-label-cell" colspan="2">Disengage the Manual locks from the bottom of the screen</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s12_3_observation" data-obs-target="s12_3_obs_box" data-remarks-target="s12_3_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s12_3_remarks" id="s12_3_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s12_3_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s12_3_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 12.4 ══ -->
+                      <tr>
+                        <td class="serial-no">12.4</td>
+                        <td class="fixed-label-cell" colspan="2">Select the Open / Off S1 switch &amp; hold towards Left up and reach its limit positions</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s12_4_observation" data-obs-target="s12_4_obs_box" data-remarks-target="s12_4_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select> 
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s12_4_remarks" id="s12_4_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s12_4_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s12_4_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 12.5 ══ -->
+                      <tr>
+                        <td class="serial-no">12.5</td>
+                        <td class="fixed-label-cell" colspan="2">The limit switch will be active once the screen will lift to its final positions and motor will be cut off</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s12_5_observation" data-obs-target="s12_5_obs_box" data-remarks-target="s12_5_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s12_5_remarks" id="s12_5_remarks" readonly placeholder="Auto-calculated">
+                           <div class="hidden-section mt-1" id="s12_5_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s12_5_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 12.6 ══ -->
+                      <tr>
+                        <td class="serial-no">12.6</td>
+                        <td class="fixed-label-cell" colspan="2">Once the Motor cut-off screen will not move further from its final position</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s12_6_observation" data-obs-target="s12_6_obs_box" data-remarks-target="s12_6_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s12_6_remarks" id="s12_6_remarks" readonly placeholder="Auto-calculated">
+                           <div class="hidden-section mt-1" id="s12_6_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s12_6_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ SECTION 13: ELECTRIC MODE — CLOSING PROCEDURE ══ -->
+                      <tr class="section-header-row">
+                        <td colspan="5" class="section-header-row"><b>13. Electric Mode (Closing Procedure)</b></td>
+                      </tr>
+
+                      <!-- ══ Ser 13.1 ══ -->
+                      <tr>
+                        <td class="serial-no">13.1</td>
+                        <td class="fixed-label-cell" colspan="2">Checks the clutching of lever with gear box before the start</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s13_1_observation" data-obs-target="s13_1_obs_box" data-remarks-target="s13_1_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s13_1_remarks" id="s13_1_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s13_1_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s13_1_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 13.2 ══ -->
+                      <tr>
+                        <td class="serial-no">13.2</td>
+                        <td class="fixed-label-cell" colspan="2">Energize the Electrical Panel</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s13_2_observation" data-obs-target="s13_2_obs_box" data-remarks-target="s13_2_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s13_2_remarks" id="s13_2_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s13_2_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s13_2_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 13.3 ══ -->
+                      <tr>
+                        <td class="serial-no">13.3</td>
+                        <td class="fixed-label-cell" colspan="2">Engage the Manual locks from the bottom of the screen</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s13_3_observation" data-obs-target="s13_3_obs_box" data-remarks-target="s13_3_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s13_3_remarks" id="s13_3_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s13_3_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s13_3_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 13.4 ══ -->
+                      <tr>
+                        <td class="serial-no">13.4</td>
+                        <td class="fixed-label-cell" colspan="2">Select the Open / Off S1 switch &amp; hold towards Right from control panel until the screen reached to closing position</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s13_4_observation" data-obs-target="s13_4_obs_box" data-remarks-target="s13_4_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s13_4_remarks" id="s13_4_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s13_4_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s13_4_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 13.5 ══ -->
+                      <tr>
+                        <td class="serial-no">13.5</td>
+                        <td class="fixed-label-cell" colspan="2">The limit switch will be active once the screen will lower to its final positions and motor will be cut off</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s13_5_observation" data-obs-target="s13_5_obs_box" data-remarks-target="s13_5_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s13_5_remarks" id="s13_5_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s13_5_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s13_5_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 13.6 ══ -->
+                      <tr>
+                        <td class="serial-no">13.6</td>
+                        <td class="fixed-label-cell" colspan="2">Once the Motor Cut-off screen will not move further from its final position</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s13_6_observation" data-obs-target="s13_6_obs_box" data-remarks-target="s13_6_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s13_6_remarks" id="s13_6_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s13_6_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s13_6_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 13.7 ══ -->
+                      <tr>
+                        <td class="serial-no">13.7</td>
+                        <td class="fixed-label-cell" colspan="2">Engage the locks at bottom of the screen with manual locking lever</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s13_7_observation" data-obs-target="s13_7_obs_box" data-remarks-target="s13_7_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s13_7_remarks" id="s13_7_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s13_7_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s13_7_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ SECTION 14: MANUAL MODE — OPENING PROCEDURE ══ -->
+                      <tr class="section-header-row">
+                        <td colspan="5" class="section-header-row"><b>14. Manual Mode (Opening Procedure)</b></td>
+                      </tr>
+
+                      <!-- ══ Ser 14.1 ══ -->
+                      <tr>
+                        <td class="serial-no">14.1</td>
+                        <td class="fixed-label-cell" colspan="2">Unlock the Latch from the top of the frame from both sides</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s14_1_observation" data-obs-target="s14_1_obs_box" data-remarks-target="s14_1_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s14_1_remarks" id="s14_1_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s14_1_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s14_1_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 14.2 ══ -->
+                      <tr>
+                        <td class="serial-no">14.2</td>
+                        <td class="fixed-label-cell" colspan="2">Operate the winch using the manual lever and rotate for downward movement of the screen</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s14_2_observation" data-obs-target="s14_2_obs_box" data-remarks-target="s14_2_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s14_2_remarks" id="s14_2_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s14_2_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s14_2_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 14.3 ══ -->
+                      <tr>
+                        <td class="serial-no">14.3</td>
+                        <td class="fixed-label-cell" colspan="2">Operate the winch until the screen reaches its maximum position towards the shipside</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s14_3_observation" data-obs-target="s14_3_obs_box" data-remarks-target="s14_3_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s14_3_remarks" id="s14_3_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s14_3_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s14_3_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ SECTION 15: MANUAL MODE — CLOSING PROCEDURE ══ -->
+                      <tr class="section-header-row">
+                        <td colspan="5" class="section-header-row"><b>15. Manual Mode (Closing Procedure)</b></td>
+                      </tr>
+
+                      <!-- ══ Ser 15.1 ══ -->
+                      <tr>
+                        <td class="serial-no">15.1</td>
+                        <td class="fixed-label-cell" colspan="2">Operate the winch using the manual lever and rotate for upward movement of the screen</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s15_1_observation" data-obs-target="s15_1_obs_box" data-remarks-target="s15_1_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s15_1_remarks" id="s15_1_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s15_1_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s15_1_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 15.2 ══ -->
+                      <tr>
+                        <td class="serial-no">15.2</td>
+                        <td class="fixed-label-cell" colspan="2">Operate the winch until the screen reaches its maximum position</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s15_2_observation" data-obs-target="s15_2_obs_box" data-remarks-target="s15_2_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s15_2_remarks" id="s15_2_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s15_2_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s15_2_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 15.3 ══ -->
+                      <tr>
+                        <td class="serial-no">15.3</td>
+                        <td class="fixed-label-cell" colspan="2">Lock the latches to secure the screen</td>
+                        <td>
+                          <select class="form-control rss-nil-obs-dropdown" name="s15_3_observation" data-obs-target="s15_3_obs_box" data-remarks-target="s15_3_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s15_3_remarks" id="s15_3_remarks" readonly placeholder="Auto-calculated">
+                          <div class="hidden-section mt-1" id="s15_3_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="s15_3_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <!-- ══ SECTION 16: OPERATING TIME ══ -->
+                      <tr class="section-header-row">
+                        <td colspan="5" class="section-header-row"><b>16. Operating Time (Electric and Manual Mode)</b></td>
+                      </tr>
+                      <!-- Operating Time sub-header -->
+                      <tr class="custom-header-row">
+                        <th class="serial-no">Ser</th>
+                        <th>Parameter</th>
+                        <th>Limit (Reference)</th>
+                        <th>Observations (Select actual time)</th>
+                        <th>Remarks (Auto-calculated)</th>
+                      </tr>
+
+                      <!-- ══ Ser 16.1: Open Time Electric ══
+                           Limit: 120 Sec
+                           ≤120 → SAT | >120 → UNSAT
+                      -->
+                      <tr>
+                        <td class="serial-no">16.1</td>
+                        <td class="fixed-label-cell">Open Time (Electric Mode)</td>
+                        <td class="fixed-label-cell">120 Sec</td>
+                        <td>
+                          <select class="form-control rss-time-dropdown" name="s16_1_observation" data-limit="120" data-remarks-target="s16_1_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="lte">Less than or equal to 120 Sec</option>
+                            <option value="gt">Greater than 120 Sec</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s16_1_remarks" id="s16_1_remarks" readonly placeholder="Auto-calculated">
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 16.2: Closing Time Electric ══ -->
+                      <tr>
+                        <td class="serial-no">16.2</td>
+                        <td class="fixed-label-cell">Closing Time (Electric Mode)</td>
+                        <td class="fixed-label-cell">120 Sec</td>
+                        <td>
+                          <select class="form-control rss-time-dropdown" name="s16_2_observation" data-limit="120" data-remarks-target="s16_2_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="lte">Less than or equal to 120 Sec</option>
+                            <option value="gt">Greater than 120 Sec</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s16_2_remarks" id="s16_2_remarks" readonly placeholder="Auto-calculated">
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 16.3: Open Time Manual ══ -->
+                      <tr>
+                        <td class="serial-no">16.3</td>
+                        <td class="fixed-label-cell">Open Time (Manual)</td>
+                        <td class="fixed-label-cell">300 Sec</td>
+                        <td>
+                          <select class="form-control rss-time-dropdown" name="s16_3_observation" data-limit="300" data-remarks-target="s16_3_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="lte">Less than or equal to 300 Sec</option>
+                            <option value="gt">Greater than 300 Sec</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s16_3_remarks" id="s16_3_remarks" readonly placeholder="Auto-calculated">
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 16.4: Closing Time Manual ══ -->
+                      <tr>
+                        <td class="serial-no">16.4</td>
+                        <td class="fixed-label-cell">Closing Time (Manual)</td>
+                        <td class="fixed-label-cell">300 Sec</td>
+                        <td>
+                          <select class="form-control rss-time-dropdown" name="s16_4_observation" data-limit="300" data-remarks-target="s16_4_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="lte">Less than or equal to 300 Sec</option>
+                            <option value="gt">Greater than 300 Sec</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="s16_4_remarks" id="s16_4_remarks" readonly placeholder="Auto-calculated">
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 17: Any Other Observations ══ -->
+                      <tr>
+                        <td class="serial-no">17</td>
+                        <td class="fixed-label-cell">Any Other Observations</td>
+                        <td class="fixed-label-cell">Any additional observations</td>
+                        <td colspan="1">
+                          <textarea class="form-control wrstg-scroll-textarea" name="s17_other_obs" rows="2" placeholder="Enter any other observations (alphanumeric)..."></textarea>
+                        </td>
+                        <td>
+                          <textarea class="form-control wrstg-scroll-textarea" name="s18_remarks" rows="2"></textarea>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 18: Overall Remarks ══ -->
+                      <tr>
+                        <td class="serial-no">18</td>
+                        <td class="fixed-label-cell">Overall Remarks</td>
+                        <td class="fixed-label-cell">Overall assessment of RSS Screen Closure</td>
+                        <td>
+                          <select class="form-control" name="s18_overall">
+                            <option value="">-- Select --</option>
+                            <option value="SAT">SAT</option>
+                            <option value="SAT_with_obs">SAT with Observation</option>
+                            <option value="UNSAT">UNSAT</option>
+                          </select>
+                        </td>
+                        <td>
+                          <textarea class="form-control wrstg-scroll-textarea" name="s18_remarks" rows="2"></textarea>
+                        </td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+              </fieldset>
+
+              <!-- Submit -->
+              <div class="d-flex justify-content-center mt-4 gap-2">
+                <button type="submit" class="btn btn-success px-4">Save</button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* ════════════════════════════════════════════════════
+       HELPERS
+    ════════════════════════════════════════════════════ */
+    function showEl(el) {
+        if (!el) return;
+        el.classList.remove('hidden-section');
+        el.classList.add('visible-section');
+    }
+    function hideEl(el) {
+        if (!el) return;
+        el.classList.add('hidden-section');
+        el.classList.remove('visible-section');
+    }
+    function setVal(id, value) {
+        const el = document.getElementById(id);
+        if (el) el.value = value;
+    }
+
+    /* ════════════════════════════════════════════════════
+       FOREIGN SHIP — class & ship reveal
+    ════════════════════════════════════════════════════ */
+    document.getElementById('class_of_ship').addEventListener('change', function () {
+        const box = document.getElementById('class_foreign_box');
+        this.value === 'foreign' ? showEl(box) : hideEl(box);
+    });
+    document.getElementById('ship').addEventListener('change', function () {
+        const box = document.getElementById('ship_foreign_box');
+        this.value === 'foreign' ? showEl(box) : hideEl(box);
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 4 — Electrical Checks
+       SAT → Remarks: SAT (Nil)
+       UNSAT → UNSAT + show dialogue box
+    ════════════════════════════════════════════════════ */
+    document.getElementById('s4_observation').addEventListener('change', function () {
+        const box = document.getElementById('s4_unsat_box');
+        if (this.value === 'SAT') {
+            hideEl(box);
+            setVal('s4_remarks', 'SAT');
+        } else if (this.value === 'UNSAT') {
+            showEl(box);
+            setVal('s4_remarks', 'UNSAT');
+        } else {
+            hideEl(box);
+            setVal('s4_remarks', '');
+        }
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 5 — Limit Switch
+       Ops → SAT | Non Ops → UNSAT
+    ════════════════════════════════════════════════════ */
+    document.getElementById('s5_observation').addEventListener('change', function () {
+        setVal('s5_remarks', this.value === 'Ops' ? 'SAT' : this.value === 'Non_Ops' ? 'UNSAT' : '');
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 6 — Oil Level in Gear Box
+       40-100% → SAT
+       Less than 40% → SAT with Observation + show textarea
+       Empty → UNSAT
+    ════════════════════════════════════════════════════ */
+    document.getElementById('s6_observation').addEventListener('change', function () {
+        const box = document.getElementById('s6_sat_obs_box');
+        if (this.value === '40_100') {
+            hideEl(box);
+            setVal('s6_remarks', 'SAT');
+        } else if (this.value === 'Less_40') {
+            showEl(box);
+            setVal('s6_remarks', 'SAT with Observation');
+        } else if (this.value === 'Empty') {
+            hideEl(box);
+            setVal('s6_remarks', 'UNSAT');
+        } else {
+            hideEl(box);
+            setVal('s6_remarks', '');
+        }
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 7 — Type of Oil
+       Yes → SAT | No → UNSAT
+    ════════════════════════════════════════════════════ */
+    document.getElementById('s7_correct').addEventListener('change', function () {
+        setVal('s7_remarks', this.value === 'Yes' ? 'SAT' : this.value === 'No' ? 'UNSAT' : '');
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 8 — Condition of Foundations and Structure
+       No Observation → SAT
+       Observation → UNSAT + show checkboxes + dialogue box
+    ════════════════════════════════════════════════════ */
+    document.getElementById('s8_observation').addEventListener('change', function () {
+        const box = document.getElementById('s8_obs_detail_box');
+        if (this.value === 'No_Observation') {
+            hideEl(box);
+            setVal('s8_remarks', 'SAT');
+        } else if (this.value === 'Observation') {
+            showEl(box);
+            setVal('s8_remarks', 'UNSAT');
+        } else {
+            hideEl(box);
+            setVal('s8_remarks', '');
+        }
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 9 — Greasing Points (rss-lub-dropdown class)
+       Charged → SAT
+       Painted / Choked / Missing → UNSAT
+       Others → show dialogue box + "See details"
+    ════════════════════════════════════════════════════ */
+    document.querySelectorAll('.rss-lub-dropdown').forEach(function (sel) {
+
+    sel.addEventListener('change', function () {
+
+        const othersBox   = document.getElementById(this.dataset.othersTarget);
+        const remarksEl   = document.getElementById(this.dataset.remarksTarget);
+        const remarksBox  = document.getElementById('s9_remarks_box'); // 👈 NEW
+
+        if (this.value === 'Charged') {
+            hideEl(othersBox);
+            showEl(remarksBox);
+            if (remarksEl) remarksEl.value = 'SAT';
+        }
+
+        else if (['Painted', 'Choked', 'Missing'].includes(this.value)) {
+            hideEl(othersBox);
+            showEl(remarksBox);
+            if (remarksEl) remarksEl.value = 'UNSAT';
+        }
+
+        else if (this.value === 'Others') {
+            showEl(othersBox);
+            hideEl(remarksBox);   // 🔥 THIS FIXES YOUR ISSUE
+        }
+
+        else {
+            hideEl(othersBox);
+            showEl(remarksBox);
+            if (remarksEl) remarksEl.value = '';
+        }
+
+    });
+
+  });
+
+    /* ════════════════════════════════════════════════════
+       SER 10 — Drive (Noise)
+       Nil → SAT
+       Noise Observed → show dialogue box + UNSAT
+    ════════════════════════════════════════════════════ */
+    document.getElementById('s10_observation').addEventListener('change', function () {
+        const noiseBox = document.getElementById('s10_noise_box');
+        if (this.value === 'Nil') {
+            hideEl(noiseBox);
+            setVal('s10_remarks', 'SAT');
+        } else if (this.value === 'Noise_Observed') {
+            showEl(noiseBox);
+            setVal('s10_remarks', 'UNSAT');
+        } else {
+            hideEl(noiseBox);
+            setVal('s10_remarks', '');
+        }
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 11.x, 12.x, 13.x, 14.x, 15.x
+       Pattern: rss-nil-obs-dropdown class
+       Nil → SAT
+       Observation → UNSAT + show dialogue box
+    ════════════════════════════════════════════════════ */
+    document.querySelectorAll('.rss-nil-obs-dropdown').forEach(function (sel) {
+        sel.addEventListener('change', function () {
+            const obsBoxId  = this.getAttribute('data-obs-target');
+            const remarksId = this.getAttribute('data-remarks-target');
+            const obsBox    = document.getElementById(obsBoxId);
+            const remarksEl = document.getElementById(remarksId);
+            if (this.value === 'Nil') {
+                hideEl(obsBox);
+                if (remarksEl) remarksEl.value = 'SAT';
+            } else if (this.value === 'Observation') {
+                showEl(obsBox);
+                if (remarksEl) remarksEl.value = 'UNSAT';
+            } else {
+                hideEl(obsBox);
+                if (remarksEl) remarksEl.value = '';
+            }
+        });
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 16.x — Operating Time
+       Pattern: rss-time-dropdown class
+       lte (≤ limit) → SAT
+       gt (> limit)  → UNSAT
+    ════════════════════════════════════════════════════ */
+    document.querySelectorAll('.rss-time-dropdown').forEach(function (sel) {
+        sel.addEventListener('change', function () {
+            const remarksId = this.getAttribute('data-remarks-target');
+            const remarksEl = document.getElementById(remarksId);
+            if (remarksEl) {
+                remarksEl.value = this.value === 'lte' ? 'SAT' : this.value === 'gt' ? 'UNSAT' : '';
+            }
+        });
+    });
+
+    /* ════════════════════════════════════════════════════
+       WRSTGQuarterly init
+    ════════════════════════════════════════════════════ */
+    if (window.WRSTGQuarterly) {
+        WRSTGQuarterly.init({
+            formId: 'rss_form',
+            sections: [],
+            extraTableIds: [],
+            submitConfirmation: {
+                formId: 'rss_form',
+                title: 'Submit RSS Screen Closure Check?',
+                text: 'Once submitted, it cannot be edited.',
+                confirmButtonText: 'Yes, submit',
+                cancelButtonText: 'Cancel',
+            }
+        });
+    }
+
+});
+</script>
+{% endblock js %}

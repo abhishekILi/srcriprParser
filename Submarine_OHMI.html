@@ -1,0 +1,1875 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+{% endblock css %}
+
+{% block content %}
+<div class="container-fluid" style="background-color: transparent;">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet light bordered">
+                <div class="portlet-title">
+                    <div class="caption font-green">
+                        <span class="caption-subject bold">ONBOARD HULL MAINTENANCE INSPECTION (OHMI) – IN SUBMARINE</span>
+                    </div>
+                </div>
+
+                <div class="portlet-body form mt-2 mb-4">
+                    <form method="post" id="ohmi_submarine_form">
+                        {% csrf_token %}
+                        <div class="form-body">
+
+                            <!-- ══════════════════════════════════════
+                                HEADER INFORMATION
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <div class="row g-3">
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <select class="form-control" name="sub_class" required>
+                                                <option value="">--Select--</option>
+                                                <option value="Kilo Class">Kilo Class</option>
+                                                <option value="Scorpene Class">Scorpène Class</option>
+                                                <option value="Shishumar Class">Shishumar Class</option>
+                                                <option value="Arihant Class">Arihant Class</option>
+                                                <option value="Foreign Visiting">Foreign Visiting</option>
+                                                {% for sub in sub_options %}
+                                                <option value="{{ sub.value }}">{{ sub.label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            <label class="form_control_1">Class of Submarine <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <select class="form-control" name="submarine" required>
+                                                <option value="">--Select--</option>
+                                                <option value="INS Sindhurakshak">INS Sindhurakshak</option>
+                                                <option value="INS Sindhushastra">INS Sindhushastra</option>
+                                                <option value="INS Chakra">INS Chakra</option>
+                                                <option value="INS Arihant">INS Arihant</option>
+                                                <option value="INS Kalvari">INS Kalvari</option>
+                                                <option value="INS Khanderi">INS Khanderi</option>
+                                                <option value="INS Karanj">INS Karanj</option>
+                                                <option value="INS Vela">INS Vela</option>
+                                                {% for sub in sub_options %}
+                                                <option value="{{ sub.value }}">{{ sub.label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            <label class="form_control_1">Submarine <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <input type="date" class="form-control" name="date_trials" required>
+                                            <label class="form_control_1">Date of Conduct of Trials <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <select class="form-control" name="place_trials" required>
+                                                <option value="">--Select--</option>
+                                                <option value="Mumbai">Mumbai</option>
+                                                <option value="Visakhapatnam">Visakhapatnam</option>
+                                                <option value="Kochi">Kochi</option>
+                                                <option value="Karwar">Karwar</option>
+                                                <option value="Sri Vijayapuram">Sri Vijayapuram</option>
+                                                <option value="Porbandar">Porbandar</option>
+                                                <option value="Okha">Okha</option>
+                                                {% for sub in sub_options %}
+                                                <option value="{{ sub.value }}">{{ sub.label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            <label class="form_control_1">Place of Conduct of Trials <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label class="form-label">Authority for Conduct of Trials</label>
+                                        <textarea class="form-control wrstg-scroll-textarea" name="authority_text" rows="1" placeholder=" "></textarea>
+                                        <input type="date" class="form-control mb-1" name="authority_date">
+                                        <input type="file" class="form-control" name="authority_pdf" accept="application/pdf">
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                CHECK LIST
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">CHECK LIST</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl" id="ohmi_checklist_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th style="text-align: center;">Equipment / System (a)</th>
+                                                <th style="width:28%;">Description of Inspection (b)</th>
+                                                <th style="width:20%;">Observations (c)</th>
+                                                <th colspan="2"style="text-align: center;">Remarks (d)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <!-- ══ 1. WT/GT INTEGRITY ══ -->
+
+                                            <tr>
+                                                <td rowspan="8" class="serial-no">1</td>
+                                                <td rowspan="8">WT / GT Integrity</td>
+                                                <td>a.Date of last vacuum test undertaken (Not to exceed 27 months)</td>
+                                                <td><input type="date" class="form-control" name="vac_test_date" id="vac_test_date" onchange="autoSetVacTestStatus()"></td>
+                                                <td colspan="2">
+                                                    <select class="form-control" name="vac_test_status" id="vac_test_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>b.Load Test Certificate</td>
+                                                <td><input type="file" class="form-control" name="load_cert_pdf" accept="application/pdf"></td>
+                                                <td  colspan="2">—</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>c.Vacuum achieved upto 20 mm (Numeric value in mm)</td>
+                                                <td><input type="number" class="form-control" name="vac_value_mm" placeholder="Value in mm" step="0.1"></td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="vac_value_status">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>d.Leakages / defects observed if any</td>
+                                                <td >
+                                                    <select class="form-control" name="leakages" onchange="autoSetNilObsStatus(this, 'leakages_status_dropdown', 'leakages_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="leakages_status" id="leakages_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="leakages_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="leakages_obs_txt" rows="1" placeholder="Describe observation..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>e.Structural defects on doors / hatches / flap</td>
+                                                <td>
+                                                    <select class="form-control" name="struct_defects" onchange="autoSetNilObsStatus(this, 'struct_defects_status_dropdown', 'struct_defects_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="struct_defects_status" id="struct_defects_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="struct_defects_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="struct_defects_obs_txt" rows="1" placeholder="Describe observation..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>f.Condition of rubber seals</td>
+                                                <td>
+                                                    <select class="form-control" name="rubber_seals" onchange="autoSetNilObsStatus(this, 'rubber_seals_status_dropdown', 'rubber_seals_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="rubber_seals_status" id="rubber_seals_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="rubber_seals_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="rubber_seals_obs_txt" rows="1" placeholder="Describe observation..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>g.Condition of Joints / surfaces of assembly hatch and soft patch</td>
+                                                <td>
+                                                    <select class="form-control" name="joints_cond" onchange="autoSetNilObsStatus(this, 'joints_cond_status_dropdown', 'joints_cond_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="joints_cond_status" id="joints_cond_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="joints_cond_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="joints_cond_obs_txt" rows="1" placeholder="Describe observation..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>h.Tightness test for all compartments and conning tower</td>
+                                                <td>
+                                                    <select class="form-control" name="tightness_test" onchange="autoSetNilObsStatus(this, 'tightness_test_status_dropdown', 'tightness_test_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="tightness_test_status" id="tightness_test_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="tightness_test_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="tightness_test_obs_txt" rows="1" placeholder="Describe observation..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- ══ 2. BOOKS & RECORDS ══ -->
+
+                                            <tr>
+                                                <td rowspan="6" class="serial-no">2</td>
+                                                <td rowspan="6">Books &amp; Records</td>
+                                                <td>a.Hull Maintenance</td>
+                                                <td>
+                                                    <select class="form-control" name="book_hull" onchange="autoSetBookStatus(this, 'book_hull_status_dropdown', 'book_hull_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Held and updated">Held and Updated</option>
+                                                        <option value="Held not updated">Held Not Updated</option>
+                                                        <option value="Not held">Not Held</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="book_hull_status" id="book_hull_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="book_hull_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="book_hull_obs_txt" rows="1" placeholder="Remarks..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>b.Weight Monitoring</td>
+                                                <td>
+                                                    <select class="form-control" name="book_weight" onchange="autoSetBookStatus(this, 'book_weight_status_dropdown', 'book_weight_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Held and updated">Held and Updated</option>
+                                                        <option value="Held not updated">Held Not Updated</option>
+                                                        <option value="Not held">Not Held</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="book_weight_status" id="book_weight_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="book_weight_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="book_weight_obs_txt" rows="1" placeholder="Remarks..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>c.Rough Defect</td>
+                                                <td>
+                                                    <select class="form-control" name="book_rough" onchange="autoSetBookStatus(this, 'book_rough_status_dropdown', 'book_rough_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Held and updated">Held and Updated</option>
+                                                        <option value="Held not updated">Held Not Updated</option>
+                                                        <option value="Not held">Not Held</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="book_rough_status" id="book_rough_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="book_rough_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="book_rough_obs_txt" rows="1" placeholder="Remarks..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>d.Master Defect</td>
+                                                <td>
+                                                    <select class="form-control" name="book_master" onchange="autoSetBookStatus(this, 'book_master_status_dropdown', 'book_master_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Held and updated">Held and Updated</option>
+                                                        <option value="Held not updated">Held Not Updated</option>
+                                                        <option value="Not held">Not Held</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="book_master_status" id="book_master_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="book_master_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="book_master_obs_txt" rows="1" placeholder="Remarks..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>e.Docking / Undocking</td>
+                                                <td>
+                                                    <select class="form-control" name="book_docking" onchange="autoSetBookStatus(this, 'book_docking_status_dropdown', 'book_docking_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Held and updated">Held and Updated</option>
+                                                        <option value="Held not updated">Held Not Updated</option>
+                                                        <option value="Not held">Not Held</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="book_docking_status" id="book_docking_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="book_docking_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="book_docking_obs_txt" rows="1" placeholder="Remarks..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>f.Stability Booklet</td>
+                                                <td>
+                                                    <select class="form-control" name="book_stability" onchange="autoSetBookStatus(this, 'book_stability_status_dropdown', 'book_stability_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Held and updated">Held and Updated</option>
+                                                        <option value="Held not updated">Held Not Updated</option>
+                                                        <option value="Not held">Not Held</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="book_stability_status" id="book_stability_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="book_stability_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="book_stability_obs_txt" rows="1" placeholder="Remarks..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- ══ 3. DEFECT HISTORY ══ -->
+                                            <!-- rowspan covers: 3 rows for (a)(b)(c) + sub-heading rows + item rows below -->
+
+                                            <tr>
+                                                <td rowspan="40" class="serial-no">3</td>
+                                                <td rowspan="40">Defect History / Structure / Location</td>
+                                                <td>a.Known / projected defects compartments / tanks</td>
+                                                <td>
+                                                    <select class="form-control" name="known_defects" onchange="autoSetNilObsStatus(this, 'known_defects_status_dropdown', 'known_defects_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="known_defects_status" id="known_defects_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="known_defects_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="known_defects_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>b.Date of last OHMI inspection by HITU</td>
+                                                <td>
+                                                    
+                                                    <span class="text-muted">—</span>
+                                                </td>
+                                                <td colspan="2"><input type="date" class="form-control" name="last_ohmi_date"></td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>c.Observations pending liquidation of last OHMI</td>
+                                                <td>
+                                                    <select class="form-control" name="pending_obs" onchange="autoSetObsOnlyBox(this, 'pending_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <div id="pending_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="pending_obs_txt" rows="1" placeholder="Details of pending observations..."></textarea>
+                                                    </div>
+                                                    <span class="text-muted pending_obs_dash"></span>
+                                                </td>
+                                            </tr>
+
+                                            <!-- ══ 3(d) Outer Casing — heading row spans cols 3-5 ══ -->
+                                            <tr>
+                                                
+                                                <td colspan="4" class="sub-section-header">d. Outer Casing</td>
+                                            </tr>
+                                            <tr>
+                                                
+                                                <td>(i) Preservation standards</td>
+                                                <td >
+                                                    <select class="form-control" name="oc_preservation" onchange="autoSetPreservationStatusNew(this, 'oc_preservation_status_dropdown', 'oc_preservation_obs_box', 'oc_preservation_modal')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td colspan="2" >
+                                                    <select class="form-control" name="oc_preservation_status" id="oc_preservation_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT </option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="oc_preservation_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="oc_preservation_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                               
+                                                <td>(ii) Rusting / Corrosion</td>
+                                                <td>
+                                                    <select class="form-control" name="oc_rusting" onchange="autoSetObsOnlyBox(this, 'oc_rusting_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td colspan="2" >
+                                                    <div id="oc_rusting_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="oc_rusting_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                    
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                            
+                                                <td>(iii) Structural Defects</td>
+                                                <td>
+                                                    <select class="form-control" name="oc_struct" onchange="autoSetObsOnlyBox(this, 'oc_struct_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td colspan="2"  >
+                                                    <div id="oc_struct_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="oc_struct_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                    
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                               
+                                                <td>(iv) Miscellaneous</td>
+                                                <td>
+                                                    <select class="form-control" name="oc_misc" onchange="autoSetObsOnlyBox(this, 'oc_misc_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td colspan="2"  >
+                                                    <div id="oc_misc_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="oc_misc_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                    
+                                                </td>
+                                            </tr>
+
+                                            <!-- ══ 3(e) Internal Compartments ══ -->
+                                            <tr>
+                                                
+                                                <td colspan="4" class="sub-section-header">e. Internal Compartments</td>
+                                            </tr>
+                                            <tr>
+                                                <td>(i) Preservation standards</td>
+                                                <td>
+                                                    <select class="form-control" name="ic_preservation" onchange="autoSetPreservationStatusNew(this, 'ic_preservation_status_dropdown', 'ic_preservation_obs_box', 'ic_preservation_modal')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td colspan="2"  >
+                                                    <select class="form-control" name="ic_preservation_status" id="ic_preservation_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="ic_preservation_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="ic_preservation_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>(ii) Rusting / Corrosion</td>
+                                                <td>
+                                                    <select class="form-control" name="ic_rusting" onchange="autoSetObsOnlyBox(this, 'ic_rusting_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td colspan="2" >
+                                                    <div id="ic_rusting_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="ic_rusting_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                   
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>(iii) Structural Defects</td>
+                                                <td>
+                                                    <select class="form-control" name="ic_struct" onchange="autoSetObsOnlyBox(this, 'ic_struct_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td colspan="2" >
+                                                    <div id="ic_struct_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="ic_struct_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                    
+                                                </td>
+                                            </tr>
+
+                                            <!-- ══ 3(f) Wet Compartments ══ -->
+                                            <tr>
+                                                <td colspan="4" class="sub-section-header">f. Wet Compartments</td>
+                                            </tr>
+                                            <tr>
+                                                <td>(i) Preservation standards</td>
+                                                <td>
+                                                    <select class="form-control" name="wc_preservation" onchange="autoSetPreservationStatus(this, 'wc_preservation_status_dropdown', 'wc_preservation_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="wc_preservation_status" id="wc_preservation_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="SAT with observation">SAT with Observation</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="wc_preservation_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="wc_preservation_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>(ii) Rusting / Corrosion</td>
+                                                <td>
+                                                    <select class="form-control" name="wc_rusting" onchange="autoSetObsOnlyBox(this, 'wc_rusting_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <div id="wc_rusting_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="wc_rusting_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                 
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>(iii) Structural Defects</td>
+                                                <td>
+                                                    <select class="form-control" name="wc_struct" onchange="autoSetObsOnlyBox(this, 'wc_struct_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <div id="wc_struct_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="wc_struct_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                    
+                                                </td>
+                                            </tr>
+
+                                            <!-- ══ 3(g) Tank Tops / Free Flood Areas ══ -->
+                                            <tr>
+                                                <td colspan="4" class="sub-section-header">g. Tank Tops / Free Flood Areas</td>
+                                            </tr>
+                                            <tr>
+                                                <td>(i) Preservation standards</td>
+                                                <td>
+                                                    <select class="form-control" name="tt_preservation" onchange="autoSetNilObsStatus(this, 'tt_preservation_status_dropdown', 'tt_preservation_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="tt_preservation_status" id="tt_preservation_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="tt_preservation_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="tt_preservation_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>(ii) Rusting / Corrosion</td>
+                                                <td>
+                                                    <select class="form-control" name="tt_rusting" onchange="autoSetObsOnlyBox(this, 'tt_rusting_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <div id="tt_rusting_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="tt_rusting_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                    
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>(iii) Structural Defects</td>
+                                                <td>
+                                                    <select class="form-control" name="tt_struct" onchange="autoSetObsOnlyBox(this, 'tt_struct_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <div id="tt_struct_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="tt_struct_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                    
+                                                </td>
+                                            </tr>
+
+                                            <!-- ══ 3(h) Machinery Compartments ══ -->
+                                            <tr>
+                                                <td colspan="4" class="sub-section-header">h. Machinery Compartments</td>
+                                            </tr>
+                                            <tr>
+                                                <td>(i) Preservation standards</td>
+                                                <td>
+                                                    <select class="form-control" name="mc_preservation" onchange="autoSetPreservationStatus(this, 'mc_preservation_status_dropdown', 'mc_preservation_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="mc_preservation_status" id="mc_preservation_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="SAT with observation">SAT with Observation</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="mc_preservation_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="mc_preservation_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>(ii) Rusting / Corrosion</td>
+                                                <td>
+                                                    <select class="form-control" name="mc_rusting" onchange="autoSetObsOnlyBox(this, 'mc_rusting_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <div id="mc_rusting_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="mc_rusting_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                   
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>(iii) General Bilge Hygiene</td>
+                                                <td>
+                                                    <select class="form-control" name="mc_bilge" onchange="autoSetObsOnlyBox(this, 'mc_bilge_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <div id="mc_bilge_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="mc_bilge_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>(iv) Deck Coverings</td>
+                                                <td>
+                                                    <select class="form-control" name="mc_deck" onchange="autoSetObsOnlyBox(this, 'mc_deck_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="NA">NA</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <div id="mc_deck_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="mc_deck_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                  
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>(v) Structural Defects</td>
+                                                <td>
+                                                    <select class="form-control" name="mc_struct" onchange="autoSetObsOnlyBox(this, 'mc_struct_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <div id="mc_struct_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="mc_struct_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                   
+                                                </td>
+                                            </tr>
+
+                                            <!-- ══ 3(j) Battery Pits ══ -->
+                                            <tr>
+                                                <td colspan="4" class="sub-section-header">j. Battery Pits</td>
+                                            </tr>
+                                            <tr>
+                                                <td>(i) Paint Scheme</td>
+                                                <td>
+                                                    <select class="form-control" name="bp_paint" onchange="autoSetBpPaintOther(this)">
+                                                        <option value="">--Select--</option>
+                                                        <option value="EP I">EP I</option>
+                                                        <option value="EP II">EP II</option>
+                                                        <option value="V-61">V-61</option>
+                                                        <option value="IAW SCI 050806">IAW SCI 050806</option>
+                                                        <option value="Other">Any Other</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <div id="bp_paint_other_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="bp_paint_other_txt" rows="1" placeholder="Specify paint scheme..."></textarea>
+                                                    </div>
+                                                    <span id="bp_paint_dash">—</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>(ii) Date of application / weather in-date – Fwd Battery Pit</td>
+                                                <td>Fwd Battery Pit
+                                                   
+                                                </td>
+                                                <td  colspan="2">
+                                                     <input type="date" class="form-control mb-1" name="bp_fwd_date">
+                                                    <textarea class="form-control wrstg-scroll-textarea" name="bp_fwd_note" rows="1" placeholder="alphanumeric..."></textarea>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Date of application / weather in-date – Aft Battery Pit</td>
+                                                <td>Aft Battery Pit
+                                                   
+                                                </td>
+                                                <td  colspan="2">
+                                                     <input type="date" class="form-control mb-1" name="bp_aft_date">
+                                                    <textarea class="form-control wrstg-scroll-textarea" name="bp_aft_note" rows="1" placeholder="alphanumeric..."></textarea>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>(iii) Details of defects (if any)</td>
+                                                <td>
+                                                    <select class="form-control" name="bp_defects" onchange="autoSetObsOnlyBox(this, 'bp_defects_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td >
+                                                <td  colspan="2">
+                                                    <div id="bp_defects_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="bp_defects_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                    
+                                                </td>
+                                            </tr>
+
+                                            <!-- ══ 3(k) Vacuum Test of Battery Pits ══ -->
+                                            <tr>
+                                                <td colspan="4" class="sub-section-header">k. Vacuum Test of Battery Pits</td>
+                                            </tr>
+                                            <tr>
+                                                <td>(i) Open Loop – Using Standard blowers and Exhaust / Supply blowers <br>
+                                                <select class="form-control mb-1" name="vac_open_loop_app">
+                                                        <option value="">--Applicable?--</option>
+                                                        <option value="Applicable">Applicable</option>
+                                                        <option value="Not Applicable">Not Applicable</option>
+                                                    </select></br></td>
+                                                <td>
+                                                    
+                                                    <input type="number" class="form-control" name="vac_open_loop_val" placeholder="Pressure value (mm)" step="0.1" onchange="autoSetVacuumTestStatus('vac_open_loop_val', 'vac_open_loop_status', 50, 150)">
+                                                </td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="vac_open_loop_status">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>(ii) Closed Loop – Using Battery Power <br>
+                                                <select class="form-control mb-1" name="vac_closed_loop_app">
+                                                        <option value="">--Applicable?--</option>
+                                                        <option value="Applicable">Applicable</option>
+                                                        <option value="Not Applicable">Not Applicable</option>
+                                                    </select></br></td>
+                                                <td>
+                                                    
+                                                    <input type="number" class="form-control" name="vac_closed_loop_val" placeholder="Pressure value (mm)" step="0.1" onchange="autoSetVacuumTestStatus('vac_closed_loop_val', 'vac_closed_loop_status', 20, 100)">
+                                                </td>
+                                                <td  colspan="2">
+                                                    <select class="form-control" name="vac_closed_loop_status">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <!-- ══ 3(l) Tanks (Internal and External) ══ -->
+                                            <tr>
+                                                <td colspan="4" class="sub-section-header">l. Tanks (Internal and External)</td>
+                                            </tr>
+                                            <tr>
+                                                <td>(i) Paint Scheme</td>
+                                                <td colspan="3">
+                                                    <select class="form-control" name="tank_paint">
+                                                        <option value="">--As per Paint Masters--</option>
+                                                        <option value="EP I">EP I</option>
+                                                        <option value="EP II">EP II</option>
+                                                        <option value="V-61">V-61</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                </td>
+                                                
+                                            </tr>
+                                            <tr>
+                                                <td  >(ii) Date of application / weather in-date (multiple tanks / compartments)</td>
+                                                <td>
+                                                    <input type="month" class="form-control mb-1" name="tank_date_1">
+                                                    
+                                                </td>
+                                                <td  colspan="2">
+                                                   
+                                                    <textarea class="form-control wrstg-scroll-textarea" name="tank_compartments" rows="1" placeholder="List compartments / tanks..."></textarea><br>
+                                                     <input type="month" class="form-control mb-1" name="tank_date_2"></br>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>(iii) Details of defects (if any)</td>
+                                                <td>
+                                                    <select class="form-control" name="tank_defects" onchange="autoSetObsOnlyBox(this, 'tank_defects_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <div id="tank_defects_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="tank_defects_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                 
+                                                </td>
+                                            </tr>
+
+                                            <!-- ══ 3(m) Solid Ballast Distribution ══ -->
+                                            <tr>
+                                                <td colspan="4" class="sub-section-header">m. Solid Ballast Distribution</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Solid Ballast redistribution last carried out with details / locations / Authority</td>
+                                                <td>
+                                                    <select class="form-control" name="solid_ballast" onchange="autoSetObsOnlyBox(this, 'solid_ballast_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td  colspan="2">
+                                                    <div id="solid_ballast_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="solid_ballast_obs_txt" rows="1" placeholder="Details / locations / authority..."></textarea>
+                                                    </div>
+                                                   
+                                                </td>
+                                            </tr>
+
+                                            <!-- ══ 4. TOWING / MOORING ══ -->
+                                            
+
+                                            <tr>
+                                                <td rowspan="3"class="serial-no">4</td>
+                                                <td rowspan="3">Towing / Mooring Arrangement</td>
+                                                <td>Towing Hook – Detailed report placed at Annexure I</td>
+                                                <td rowspan="7" colspan="3"><textarea class="form-control " name="misc_fittings_obs" rows="1" placeholder=" Detailed report placed at Annexure I."></textarea></td>
+                                            </tr>
+                                            <tr>
+                                                
+                                                <td>Towing Pendant – Detailed report placed at Annexure I</td>
+                                            </tr>
+                                            <tr>
+                                                
+                                                <td>Towing Rope – Detailed report placed at Annexure I</td>
+                                            </tr>
+
+                                            <!-- ══ 5. MISC HULL FITTINGS ══ -->
+                                            
+
+                                            <tr>
+                                                <td rowspan="10" class="serial-no">5</td>
+                                                <td rowspan="10">Miscellaneous Hull Fittings</td>
+                                                <td>Bollards</td>
+                                            </tr>
+                                            <tr>
+                                                <td> Cleats </td>
+                                            </tr>
+                                                <tr> <td>Fairleads</td></tr> 
+                                                <tr> <td>Cable Clench</td></tr>
+                                                
+                                               <tr> <td>WT Doors / Hatches</td>
+                                                <td rowspan="2" colspan="3"><textarea class="form-control " name="misc_fittings_rem" rows="1" placeholder="Detailed report placed at Annexure II. "></textarea></td>
+</tr>
+                                               <tr> <td> GT Doors / Hatch</td></tr> – Detailed report at Annexure II</td>
+                                                
+                                            </tr>
+
+                                            <tr>
+                                                
+                                                <td rowspan="4">Life saving Equipment</td>
+                                               
+                                        
+                                                
+                                                <td>Life Jackets (HDLJ)
+                                                    <select class="form-control mb-1" name="lj_hdlj_held" onchange="toggleQtyBox(this, 'lj_hdlj_qty_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Held">Held</option>
+                                                        <option value="Not held">Not Held</option>
+                                                    </select>
+                                                    <td>
+                                                    <div id="lj_hdlj_qty_box" style="display:none;">
+                                                        <input type="number" class="form-control mb-1" name="lj_hdlj_qty" placeholder="Qty" min="0">
+                                                        
+                                                    </div>
+                                                </td>
+                                                <td><input type="month" class="form-control" name="lj_hdlj_svc_date">
+                                                        
+                                                        <small class="text-muted">Serviceability Due Date</small></td>
+                                            </tr>
+
+                                            <tr>
+                                                
+                                             
+                                                <td>Life Jackets (GSLJ)
+                                                    <select class="form-control mb-1" name="lj_gslj_held" onchange="toggleQtyBox(this, 'lj_gslj_qty_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Held">Held</option>
+                                                        <option value="Not held">Not Held</option>
+                                                    </select>
+                                                    <td>
+                                                    <div id="lj_gslj_qty_box" style="display:none;">
+                                                        <input type="number" class="form-control mb-1" name="lj_gslj_qty" placeholder="Qty" min="0">
+                                                </div>
+                                                </td>
+                                                <td> <input type="month" class="form-control" name="lj_gslj_svc_date">
+                                                        <small class="text-muted">Serviceability Due Date</small></td>
+                                            </tr>
+
+                                            <tr>
+                                               
+                                             
+                                                <td>Life Rafts</td>
+                                                    <td>
+                                                    <input type="number" class="form-control mb-1" name="life_rafts_qty" placeholder="Qty held (0 = Not held)" min="0">
+                                                    
+                                                </td>
+                                                <td><input type="month" class="form-control" name="life_rafts_svc_date">
+                                                    <small class="text-muted">Serviceability Due Date</small></td>
+                                            </tr>
+
+                                            <tr>
+                                                
+                                                
+                                                <td>Escape Suits
+                                                    <select class="form-control mb-1" name="escape_suits_app" onchange="toggleEscapeSuits(this, 'escape_suits_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Applicable">Applicable</option>
+                                                        <option value="Not Applicable">Not Applicable</option>
+                                                    </select>
+                                                    <td>
+                                                    <div id="escape_suits_box" style="display:none;">
+                                                        <select class="form-control mb-1" name="escape_suits_held" onchange="toggleEscapeSuitsQty(this, 'escape_suits_qty_box')">
+                                                            <option value="">--Held?--</option>
+                                                            <option value="Held">Held</option>
+                                                            <option value="Not held">Not Held</option>
+                                                        </select>
+                                                        <div id="escape_suits_qty_box" style="display:none;">
+                                                            <input type="number" class="form-control mb-1" name="escape_suits_qty" placeholder="Qty" min="0">
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td> <input type="month" class="form-control" name="escape_suits_svc_date">
+                                                        <small class="text-muted">Serviceability Due Date</small></td>
+                                            </tr>
+
+                                            <!-- ══ 6. MOORING CAPSTAN ══ -->
+                                           
+
+                                            <tr>
+                                                <td rowspan="5"class="serial-no">6</td>
+                                                <td rowspan="5">Mooring Capstan / Windlass</td>
+                                                <td>Operational state (Ops / Non-ops) – Detailed report placed at Annexure III</td>
+                                                
+                                                <td rowspan="5" colspan="3"><textarea class="form-control " name="capstan_ops_rem" rows="1" placeholder=" Detailed report placed at Annexure III."></textarea></td>
+                                            </tr>
+                                            <tr>
+                                                
+                                                <td>Periodic maintenance (Preservation / greasing)</td>
+                                                
+                                            </tr>
+                                            <tr>
+                                              
+                                                <td>Check off list for operation</td>
+                                               
+                                            </tr>
+                                            <tr>
+                                                
+                                                <td>Crew proficiency</td>
+                                                
+                                            </tr>
+                                            <tr>
+                                               
+                                                <td>Detail of Defect if any</td>
+                                              
+                                                
+                                            </tr>
+
+                                            <!-- ══ 7. INDICATOR BUOY ══ -->
+                                            
+                                            <tr>
+                                                <td rowspan="4" class="serial-no">7</td>
+                                                <td rowspan="4">Indicator Buoy</td>
+                                                <td>Preservation status</td>
+                                                <td >
+                                                    <select class="form-control" name="ib_preservation" onchange="autoSetNilObsStatus(this, 'ib_preservation_status_dropdown', 'ib_preservation_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td colspan="2">
+                                                    <select class="form-control" name="ib_preservation_status" id="ib_preservation_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="ib_preservation_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="ib_preservation_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                              
+                                                <td>Condition of Lugs during Survey</td>
+                                                <td>
+                                                    <select class="form-control" name="ib_lugs" onchange="autoSetObsOnlyBox(this, 'ib_lugs_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td colspan="2">
+                                                    <div id="ib_lugs_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="ib_lugs_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                   
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                
+                                                <td>Condition of Releasing / cutting mechanism</td>
+                                                <td>
+                                                    <select class="form-control" name="ib_release" onchange="autoSetObsOnlyBox(this, 'ib_release_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                                <td colspan="2">
+                                                    <div id="ib_release_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="ib_release_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                   
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                               
+                                                <td>Last Survey / Routine undertaken</td>
+                                                
+                                                <td >—</td>
+                                                <td colspan="2"><input type="date" class="form-control" name="ib_last_survey_date"></td>
+                                            </tr>
+
+                                            <!-- Overall Remarks -->
+                                            {% comment %} <tr>
+                                                <td class="serial-no">—</td>
+                                                <td><strong>Overall Remarks</strong></td>
+                                                <td colspan="4">
+                                                    <select class="form-control" name="overall_status">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                        <option value="SAT with observations">SAT with Observations</option>
+                                                    </select>
+                                                </td>
+                                            </tr> {% endcomment %}
+
+                                            {% comment %} <tr>
+                                                <td class="serial-no">—</td>
+                                                <td>Any Other Observations</td>
+                                                <td colspan="4">
+                                                    <textarea class="form-control wrstg-scroll-textarea" name="other_obs" rows="2" placeholder="Enter any other observations (alphanumeric)..."></textarea>
+                                                </td>
+                                            </tr> {% endcomment %}
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                ANNEXURE I – EMERGENCY TOWING
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">Annexure I – Emergency Towing Arrangements</legend>
+
+                                <p class="font-weight-bold mb-2">1. Towing Chain</p>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th>Parameter</th>
+                                                <th>Value</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="serial-no">a</td>
+                                                <td>Size in mm</td>
+                                                <td><input type="number" class="form-control" name="tc_size_mm" placeholder="mm" step="0.1"></td>
+                                                <td rowspan="4" class="text-muted">
+                                                    Visual inspection undertaken and found<br>
+                                                    <select class="form-control" name="tc_visual_status">
+                                                        <option value="">--Visual Inspection--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select><>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">b</td>
+                                                <td>Length in m</td>
+                                                <td><input type="number" class="form-control" name="tc_length_m" placeholder="m" step="0.1"></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">c</td>
+                                                <td>Breaking Load MN (tf)</td>
+                                                <td><input type="number" class="form-control" name="tc_breaking_load" placeholder="MN(tf)" step="0.01"></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">d</td>
+                                                <td>Mass, Kg</td>
+                                                <td><input type="number" class="form-control" name="tc_mass_kg" placeholder="kg" step="0.1"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <p class="font-weight-bold mb-2 mt-3">2. Steel Tow Line</p>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th>Parameter</th>
+                                                <th>Value</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="serial-no">a</td>
+                                                <td>Diameter in mm</td>
+                                                <td><input type="number" class="form-control" name="stl_dia_mm" placeholder="mm" step="0.1"></td>
+                                                <td rowspan="4" class="text-muted">
+                                                    Visual inspection undertaken and found<br>
+                                                    <select class="form-control" name="stl_visual_status">
+                                                        <option value="">--Visual Inspection--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">b</td>
+                                                <td>Length in m</td>
+                                                <td><input type="number" class="form-control" name="stl_length_m" placeholder="m" step="0.1"></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">c</td>
+                                                <td>Breaking Load MN (tf)</td>
+                                                <td><input type="number" class="form-control" name="stl_breaking_load" placeholder="MN(tf)" step="0.01"></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">d</td>
+                                                <td>Mass, Kg</td>
+                                                <td><input type="number" class="form-control" name="stl_mass_kg" placeholder="kg" step="0.1"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <p class="font-weight-bold mb-2 mt-3">3. Check Release Mechanism of Towing Hook under Load of 3 TF (Thrice)</p>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <td rowspan="2"class="serial-no">No of Check</td>
+                                                <td colspan="2" style="text-align: center;">Towing Hook Release Mechanism</td>
+
+                                                 <td rowspan="2">Remarks</td>
+
+                                            </tr>
+                                            <tr>
+                                                
+                                                <td>Manual Drive</td>
+                                                <td>Pneumatic Machine</td>
+                                                <tr>
+                                               
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="serial-no">a</td>
+                                                <td>
+                                                    <select class="form-control" name="hook_a_manual" onchange="autoSetTowingHookRemarks()">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="hook_a_pneumatic" onchange="autoSetTowingHookRemarks()">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="hook_rem_a">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">b</td>
+                                                <td>
+                                                    <select class="form-control" name="hook_b_manual" onchange="autoSetTowingHookRemarks()">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="hook_b_pneumatic" onchange="autoSetTowingHookRemarks()">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="hook_rem_b">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">c</td>
+                                                <td>
+                                                    <select class="form-control" name="hook_c_manual" onchange="autoSetTowingHookRemarks()">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="hook_c_pneumatic" onchange="autoSetTowingHookRemarks()">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="hook_rem_c">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <p class="font-weight-bold mb-2 mt-3">4. Raising, Lowering and Turning of Reel</p>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th>Parameter</th>
+                                                
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="serial-no">a</td>
+                                                <td>Lifting and Lowering of mooring retractable bollards<br>
+                                                <select class="form-control" name="reel_bollards" onchange="autoSetNilObsStatus(this, 'reel_bollards_status_dropdown', 'reel_bollards_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select></br></td>
+                                                
+                                                <td>
+                                                    <select class="form-control" name="reel_bollards_status" id="reel_bollards_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="reel_bollards_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="reel_bollards_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">b</td>
+                                                <td>Lifting and Lowering of Fairleads <br>
+                                                <select class="form-control" name="reel_fairleads" onchange="autoSetNilObsStatus(this, 'reel_fairleads_status_dropdown', 'reel_fairleads_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select></br></td>
+                                                
+                                                <td>
+                                                    <select class="form-control" name="reel_fairleads_status" id="reel_fairleads_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="reel_fairleads_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="reel_fairleads_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">c</td>
+                                                <td>Lifting and Lowering of warping heads of anchor and warping capstans
+                                                    <br><select class="form-control" name="reel_warping" onchange="autoSetNilObsStatus(this, 'reel_warping_status_dropdown', 'reel_warping_obs_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select></br>
+                                                </td>
+                                                
+                                                <td>
+                                                    <select class="form-control" name="reel_warping_status" id="reel_warping_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="reel_warping_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="reel_warping_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                ANNEXURE II – DOORS / HATCHES
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">Annexure II – Doors / Hatches / Emergency Escape Hatches / Scuttles / Portholes</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th style="width:20%;">Location (a)</th>
+                                                <th style="width:30%;">Condition of Rubber Sealing (b)</th>
+                                                <th>Observation / Remarks (c)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="serial-no">1</td>
+                                                <td>Fwd Escape Hatch <select class="form-control mb-1" name="feh_lid">
+                                                        <option value="">--Select Lid--</option>
+                                                        <option value="Upper Lid">Upper Lid</option>
+                                                        <option value="Lower Lid">Lower Lid</option>
+                                                        
+                                                    </select></td>
+                                                <td>
+                                                    
+                                                    <select class="form-control" name="feh_rubber_status" onchange="autoSetRubberSealingStatus(this, 'feh_obs_box', 'feh_obs_status', 'feh_obs_txt')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                                <td><select class="form-control" name="feh_obs_status">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="feh_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mb-1" name="feh_obs_txt" rows="1" placeholder="Describe observation..."></textarea>
+                                                    </div>
+                                                    
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">2</td>
+                                                <td>Conning Tower
+                                                     <select class="form-control mb-1" name="ct_lid">
+                                                        <option value="">--Select Lid--</option>
+                                                        <option value="Upper Lid">Upper Lid</option>
+                                                        <option value="Lower Lid">Lower Lid</option>
+                                                     
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                   
+                                                    <select class="form-control" name="ct_rubber_status" onchange="autoSetRubberSealingStatus(this, 'ct_obs_box', 'ct_obs_status', 'ct_obs_txt')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                                <td><select class="form-control" name="ct_obs_status">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select><br>
+                                                    <div id="ct_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mb-1" name="ct_obs_txt" rows="1" placeholder="Describe observation..."></textarea>
+                                                    </div>
+                                                    
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">3</td>
+                                                <td>Aft Escape Hatch 
+                                                    <select class="form-control mb-1" name="aeh_lid">
+                                                        <option value="">--Select Lid--</option>
+                                                        <option value="Upper Lid">Upper Lid</option>
+                                                        <option value="Lower Lid">Lower Lid</option>
+                                                    
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    
+                                                    <select class="form-control" name="aeh_rubber_status" onchange="autoSetRubberSealingStatus(this, 'aeh_obs_box', 'aeh_obs_status', 'aeh_obs_txt')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                                <td> <select class="form-control" name="aeh_obs_status">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select><br>
+                                                    <div id="aeh_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mb-1" name="aeh_obs_txt" rows="1" placeholder="Describe observation..."></textarea>
+                                                    </div>
+                                                   
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">4</td>
+                                                <td>Compartment Masters
+                                                    <select class="form-control mb-1" name="comp_master">
+                                                        <option value="">--Select Compartment--</option>
+                                                        <option>Fwd Compartment</option>
+                                                        <option>Mid Compartment</option>
+                                                        <option>Aft Compartment</option>
+                                                        <option>Engine Room</option>
+                                                        <option>Control Room</option>
+                                                        <option>Other</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    
+                                                    <select class="form-control" name="comp_master_rubber_status" onchange="autoSetRubberSealingStatus(this, 'comp_master_obs_box', 'comp_master_obs_status', 'comp_master_obs_txt')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                                <td><select class="form-control" name="comp_master_obs_status">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select><br>
+                                                    <div id="comp_master_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mb-1" name="comp_master_obs_txt" rows="1" placeholder="Describe observation..."></textarea>
+                                                    </div>
+                                                    
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">5</td>
+                                                <td>Any Other Observations</td>
+                                                <td colspan="2">
+                                                    <textarea class="form-control wrstg-scroll-textarea" name="annexii_other_obs" rows="2" placeholder="Enter any other observations (alphanumeric)..."></textarea>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">6</td>
+                                                <td><strong>Overall Remarks</strong></td>
+                                                <td colspan="2">
+                                                    <select class="form-control" name="annexii_overall">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="SAT with observation">SAT with Observation</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <div class="d-flex justify-content-center mt-4 gap-2">
+                                <button type="submit" class="btn btn-success px-4">Save</button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .group-header-cell {
+        background-color: #e9ecef;
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+    /* ── Sub-section heading rows (d, e, f … m) inside Ser 3 ── */
+    .sub-section-header {
+        background-color: #d4edda;        /* light green tint */
+        font-weight: 600;
+        font-size: 12px;
+        padding: 5px 10px;
+        letter-spacing: 0.03em;
+        border-top: 1px solid #b8dacc;
+    }
+    .custom_tbl {
+        table-layout: fixed;
+        width: 100%;
+    }
+    .custom_tbl td,
+    .custom_tbl th {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        white-space: normal;
+    }
+</style>
+
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+
+<script>
+    /* ── Helper ── */
+    function monthsBetween(dateStr) {
+        if (!dateStr) return null;
+        var d = new Date(dateStr), now = new Date();
+        return (now.getFullYear() - d.getFullYear()) * 12 + (now.getMonth() - d.getMonth());
+    }
+
+    function setDropdownValue(dropdownId, value) {
+        var dropdown = document.getElementById(dropdownId);
+        if (dropdown) dropdown.value = value;
+    }
+
+    /* ── 1(a): Vacuum Test Date (≤27 months = SAT) ── */
+    function autoSetVacTestStatus() {
+        var input = document.querySelector('input[name="vac_test_date"]');
+        var months = monthsBetween(input.value);
+        if (months === null) { setDropdownValue('vac_test_status_dropdown', ''); return; }
+        setDropdownValue('vac_test_status_dropdown', months <= 27 ? 'SAT' : 'UNSAT');
+    }
+
+    function autoSetNilObsStatus(select, statusId, obsBoxId) {
+        var box = document.getElementById(obsBoxId);
+        if (select.value === 'Nil') {
+            setDropdownValue(statusId, 'SAT');
+            if (box) box.style.display = 'none';
+        } else if (select.value === 'Observation') {
+            setDropdownValue(statusId, 'UNSAT');
+            if (box) box.style.display = 'block';
+        } else {
+            setDropdownValue(statusId, '');
+            if (box) box.style.display = 'none';
+        }
+    }
+
+    function autoSetObsOnlyBox(select, obsBoxId) {
+        var box = document.getElementById(obsBoxId);
+        if (!box) return;
+        box.style.display = (select.value === 'Observation') ? 'block' : 'none';
+    }
+
+    function autoSetBookStatus(select, statusId, obsBoxId) {
+        var box = document.getElementById(obsBoxId);
+        if (select.value === 'Held and updated') {
+            setDropdownValue(statusId, 'SAT');
+            if (box) box.style.display = 'none';
+        } else if (select.value === 'Held not updated' || select.value === 'Not held') {
+            setDropdownValue(statusId, 'UNSAT');
+            if (box) box.style.display = 'block';
+        } else {
+            setDropdownValue(statusId, '');
+            if (box) box.style.display = 'none';
+        }
+    }
+
+    function autoSetPreservationStatus(select, statusId, obsBoxId) {
+        var box = document.getElementById(obsBoxId);
+        if (select.value === 'Nil') {
+            setDropdownValue(statusId, 'SAT');
+            if (box) box.style.display = 'none';
+        } else if (select.value === 'Observation') {
+            if (box) box.style.display = 'block';
+        } else {
+            if (box) box.style.display = 'none';
+        }
+    }
+
+    /* ── Battery Pit: Other paint scheme ── */
+    function autoSetBpPaintOther(select) {
+        var box   = document.getElementById('bp_paint_other_box');
+        var dash  = document.getElementById('bp_paint_dash');
+        if (!box) return;
+        if (select.value === 'Other') {
+            box.style.display  = 'block';
+            if (dash) dash.style.display = 'none';
+        } else {
+            box.style.display  = 'none';
+            if (dash) dash.style.display = 'inline';
+        }
+    }
+
+    /* ── Life Saving Equipment: toggle qty box ── */
+    function toggleQtyBox(select, boxId) {
+        var box = document.getElementById(boxId);
+        if (!box) return;
+        box.style.display = (select.value === 'Held') ? 'block' : 'none';
+    }
+
+    /* ── Escape Suits ── */
+    function toggleEscapeSuits(select, boxId) {
+        var box = document.getElementById(boxId);
+        if (!box) return;
+        box.style.display = (select.value === 'Applicable') ? 'block' : 'none';
+    }
+
+    /* ── Annexure II: Door UNSAT → show obs text box ── */
+    function autoSetDoorStatus(select, obsBoxId) {
+        var box = document.getElementById(obsBoxId);
+        if (!box) return;
+        box.style.display = (select.value === 'UNSAT') ? 'block' : 'none';
+    }
+
+    /* ── Vacuum Test of Battery Pits: Auto-set status based on limits ── */
+    function autoSetVacuumTestStatus(fieldName, statusName, minLimit, maxLimit) {
+        var input = document.querySelector('input[name="' + fieldName + '"]');
+        var statusSelect = document.querySelector('select[name="' + statusName + '"]');
+        if (!input || !statusSelect) return;
+        
+        var value = parseFloat(input.value);
+        if (isNaN(value)) {
+            statusSelect.value = '';
+            return;
+        }
+        
+        if (value >= minLimit && value <= maxLimit) {
+            statusSelect.value = 'SAT';
+        } else {
+            statusSelect.value = 'UNSAT';
+        }
+    }
+
+    /* ── Preservation Status (Outer Casing & Internal Compartments) ── */
+    function autoSetPreservationStatusNew(select, statusId, obsBoxId, modalId) {
+        var box = document.getElementById(obsBoxId);
+        var statusDropdown = document.getElementById(statusId);
+        if (!statusDropdown) return;
+        
+        if (select.value === 'Nil') {
+            setDropdownValue(statusId, 'SAT');
+            if (box) box.style.display = 'none';
+        } else if (select.value === 'Observation') {
+            if (box) box.style.display = 'block';
+            // Show dropdown for user to select SAT or UNSAT
+        } else {
+            setDropdownValue(statusId, '');
+            if (box) box.style.display = 'none';
+        }
+    }
+
+    /* ── Escape Suits: Show qty only when Held is selected ── */
+    function toggleEscapeSuitsQty(select, boxId) {
+        var box = document.getElementById(boxId);
+        if (!box) return;
+        box.style.display = (select.value === 'Held') ? 'block' : 'none';
+    }
+
+    /* ── Towing Hook: Auto-set remarks per row based on Manual Drive & Pneumatic Machine ── */
+    function autoSetTowingHookRemarks() {
+        // Get all input values
+        var manual_a = document.querySelector('select[name="hook_a_manual"]')?.value || '';
+        var pneumatic_a = document.querySelector('select[name="hook_a_pneumatic"]')?.value || '';
+        var manual_b = document.querySelector('select[name="hook_b_manual"]')?.value || '';
+        var pneumatic_b = document.querySelector('select[name="hook_b_pneumatic"]')?.value || '';
+        var manual_c = document.querySelector('select[name="hook_c_manual"]')?.value || '';
+        var pneumatic_c = document.querySelector('select[name="hook_c_pneumatic"]')?.value || '';
+        
+        var rem_a = document.querySelector('select[name="hook_rem_a"]');
+        var rem_b = document.querySelector('select[name="hook_rem_b"]');
+        var rem_c = document.querySelector('select[name="hook_rem_c"]');
+        
+        // Row A: If both Manual and Pneumatic are SAT, then SAT; else UNSAT
+        if (manual_a && pneumatic_a) {
+            if (rem_a) {
+                rem_a.value = (manual_a === 'SAT' && pneumatic_a === 'SAT') ? 'SAT' : 'UNSAT';
+            }
+        }
+        
+        // Row B: If both Manual and Pneumatic are SAT, then SAT; else UNSAT
+        if (manual_b && pneumatic_b) {
+            if (rem_b) {
+                rem_b.value = (manual_b === 'SAT' && pneumatic_b === 'SAT') ? 'SAT' : 'UNSAT';
+            }
+        }
+        
+        // Row C: If both Manual and Pneumatic are SAT, then SAT; else UNSAT
+        if (manual_c && pneumatic_c) {
+            if (rem_c) {
+                rem_c.value = (manual_c === 'SAT' && pneumatic_c === 'SAT') ? 'SAT' : 'UNSAT';
+            }
+        }
+    }
+
+    /* ── Rubber Sealing (Annexure II): Auto-populate based on selection ── */
+    function autoSetRubberSealingStatus(select, obsBoxId, statusId, obsTextId) {
+        var obsBox = document.getElementById(obsBoxId);
+        var obsStatus = document.querySelector('select[name="' + statusId + '"]');
+        var obsText = document.querySelector('textarea[name="' + obsTextId + '"]');
+        
+        if (select.value === 'SAT') {
+            // Auto-populate observation as SAT
+            if (obsStatus) obsStatus.value = 'SAT';
+            if (obsBox) obsBox.style.display = 'none';
+            if (obsText) obsText.value = '';
+        } else if (select.value === 'UNSAT') {
+            // Auto-populate observation as UNSAT and show description box
+            if (obsStatus) obsStatus.value = 'UNSAT';
+            if (obsBox) obsBox.style.display = 'block';
+        } else {
+            // Reset
+            if (obsStatus) obsStatus.value = '';
+            if (obsBox) obsBox.style.display = 'none';
+            if (obsText) obsText.value = '';
+        }
+    }
+</script>
+
+{% endblock js %}

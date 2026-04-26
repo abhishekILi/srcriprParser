@@ -1,0 +1,404 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+<style>
+  .month-year-picker {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .month-year-input {
+    width: 100px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  .month-year-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+  }
+  .separator {
+    font-weight: bold;
+    color: #666;
+  }
+</style>
+{% endblock css %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{% url 'ITTTM:home' %}">ITTTM</a></li>
+          <li class="breadcrumb-item active" aria-current="page">HITU</li>
+
+          <li class="breadcrumb-item active" aria-current="page">Citadel Data Feeding</li>
+          
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="portlet light bordered">
+        <div class="portlet-title">
+          <div class="caption font-green">
+            <span class="caption-subject bold">CITADEl CHECKS/ TRIALS</span>
+          </div>
+        </div>
+
+        <div class="portlet-body form mt-2 mb-4">
+          <form method="post" id="citadel_check_trials_form">
+            {% csrf_token %}
+            <div class="form-body">
+
+              <!--HEADER — Ship / Inspection Info-->
+
+              <fieldset class="custom-fieldset">
+                <legend class="legend-custom text-uppercase">Details</legend>
+                <div class="row g-3">
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="class_of_ship">
+                        <option value="">-- Select --</option>
+                        <option value="P15A">P15A</option>
+                        <option value="P17">P17</option>
+                        <option value="P17A">P17A</option>
+                        <option value="P28">P28</option>
+                        <option value="P75">P75</option>
+                      </select>
+                      <label class="form_control_1">Class of Ship</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control"  name="ship">
+                        <option value="">-- Select --</option>
+                        <option value="INS_A">INS Alpha</option>
+                        <option value="INS_B">INS Bravo</option>
+                        <option value="INS_C">INS Charlie</option>
+                        <option value="INS_D">INS Delta</option>
+                      </select>
+                      <label class="form_control_1">Ship</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <input type="date" class="form-control"  name="date_of_conduct_of_trials">
+                      <label class="form_control_1">Date of Conduct of Trials</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control"  name="place_of_conduct_of_trials">
+                        <option value="">-- Select --</option>
+                        <option value="MB">Mumbai</option>
+                        <option value="Vska">Visakhapatnam</option>
+                        <option value="K">Kochi</option>
+                        <option value="Karwar">Karwar</option>
+                        <option value="vijay">Sri Vijayapuram</option>
+                        <option value="Okha">Okha</option>
+                        <option value="porbandar">Porbandar</option>
+                      </select>
+                      <label class="form_control_1">Place of Conduct of Trials</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control"  name="occasion_for_conduct_of_trials">
+                        <option value="">-- Select --</option>
+                        <option value="Pre-Refit_Trials">Pre-Refit Trials</option>
+                        <option value="End_Refit_Trials">End of Refit Trials</option>
+                        <option value="Surprise_Checks">Surprise Checks</option>
+                      </select>
+                      <label class="form_control_1">Occasion for Conduct of Trials</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label class="form-label">
+                        Authority for Conduct of Trials
+                    </label>
+                    <!-- Alphanumeric dialogue -->
+                    <textarea class="form-control wrstg-scroll-textarea"  name="authority_remarks" rows="1" placeholder=" "></textarea>
+                    <!-- DD/MM/YYYY calendar -->
+                    <input type="date" class="form-control mb-1"  name="authority_date">
+                    <!-- PDF attachment -->
+                    <input type="file" class="form-control"  name="authority_pdf" accept="application/pdf">
+                  </div>
+
+            </div>
+          </fieldset>
+
+          <fieldset class="custom-fieldset">
+            <legend class="legend-custom text-uppercase">Equipment Status</legend>
+            <div class="table-responsive">
+              <table class="custom_tbl">
+                <thead>
+                  <tr class="custom-header-row">
+                    <th colspan="2">Item</th>
+                    <th colspan="1">Details</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- NBC Category Row -->
+                  <tr>
+                    <td colspan="2" class="fixed-label-cell">NBC Category</td>
+                    <td>
+                      <select class="form-control"  name="nbc_category">
+                        <option value="">-- Select --</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                      </select>
+                    </td>
+                  </tr>
+                  <!-- Total No of Citadel Zones Row -->
+                  <tr>
+                    <td colspan="2" class="fixed-label-cell">Total No of Citadel Zones</td>
+                    <td>
+                      <input type="number" class="form-control"  name="total_citadel_zones">
+                    </td>
+                  </tr>
+                  <!-- No of NBC Filters Row -->
+                  <tr>
+                    <td colspan="2" class="fixed-label-cell">No of NBC Filters</td>
+                    <td>
+                      <input type="number" class="form-control"  name="no_of_nbc_filters">
+                    </td>
+                  </tr>
+                  <!-- NBC Filters Row with nested data -->
+                  <tr>
+                    <td class="fixed-label-cell" rowspan="2">NBC Filters</td>
+                    <td class="fixed-label-cell">Last Renewal Date</td>
+                    <td>
+                      <div class="month-year-picker">
+                        <input type="number"  name="last_renewal_month" class="month-year-input" min="1" max="12" placeholder="MM">
+                        <span class="separator">/</span>
+                        <input type="number" name="last_renewal_year" class="month-year-input" min="2000" max="2099" placeholder="YYYY">
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fixed-label-cell">Next Due on</td>
+                    <td>
+                      <div class="month-year-picker">
+                        <input type="number"  name="next_due_month" class="month-year-input" min="1" max="12" placeholder="MM">
+                        <span class="separator">/</span>
+                        <input type="number"  name="next_due_year" class="month-year-input" min="2000" max="2099" placeholder="YYYY">
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </fieldset>
+
+              <fieldset class="custom-fieldset">
+            <legend class="legend-custom fw-semibold text-uppercase">Trial Status</legend>
+            <div class="table-responsive">
+              <table id="trial_status_tbl" class="custom_tbl">
+                <thead>
+                  <tr class="custom-header-row">
+                    <th rowspan="3">Ser No</th>
+                    <th rowspan="3">Citadel <br>(as per design)</th>
+                    <th colspan="2" rowspan="2">Air pressure <br>(in water column - mm)</th>
+                    <th colspan="8">Remarks</th>
+                    <th rowspan="3">Action</th>
+                  </tr>
+                  <!-- Row 2 -->
+                  <tr class="custom-header-row">
+                    <th colspan="4">Bleed Valve (Auto Mode)</th>
+                    <th colspan="4">SOQC Valve</th>
+                  </tr>
+                  <!-- Row 3 -->
+                  <tr class="custom-header-row">
+                    <th>Design</th>
+                    <th>Achieved</th>
+                    <th colspan="2">No of Ops valves</th>
+                    <th colspan="2">No of Non ops valves</th>
+                    <th colspan="2">No of Ops valves</th>
+                    <th colspan="2">No of Non ops valves</th>
+                  </tr>
+                </thead>
+                <tbody id="trial_status_tbody">
+                  <tr>
+                    <td>1</td>
+                    <td class="description-text">Zone No/cluster No</td>
+                    <td>
+                      <input type="number" class="form-control" name="ts_air_design_1"  >
+                    </td>
+                    <td>
+                      <input type="number" class="form-control" name="ts_air_achieved_1" >
+                    </td>
+                    <td colspan="2">
+                      <input type="number" class="form-control" name="ts_bleed_ops_1">
+                    </td>
+                    <td colspan="2">
+                      <input type="number" class="form-control" name="ts_bleed_non_ops_1">
+                    </td>
+                    <td colspan="2">
+                      <input type="number" class="form-control" name="ts_soqc_ops_1" >
+                    </td>
+                    <td colspan="2">
+                      <input type="number" class="form-control" name="ts_soqc_non_ops_1" >
+                    </td>
+                    <td class="action action-cell-holder">
+                      <div class="action-controls">
+                        <button type="button" class="btn-round btn-add" onclick="addRow('trial_status_tbl')" title="Add Row">+</button>
+                        <button type="button" class="btn-round btn-remove" onclick="removeRow(this, 'trial_status_tbl')" disabled title="Remove Row">-</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </fieldset>
+
+          <fieldset class="custom-fieldset">
+            <legend class="legend-custom text-uppercase">Additional Information</legend>
+            <div class="row g-3">
+              <!-- Any other observations -->
+              <div class="col-md-6 col-12">
+                <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                  <input type="text" class="form-control"  name="other_observations" placeholder="Enter alphanumeric data">
+                  <label class="form_control_1">Any other observations</label>
+                </div>
+              </div>
+              <!-- Overall Remarks -->
+              <div class="col-md-6 col-12">
+                <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                  <select class="form-control"  name="overall_remarks">
+                    <option value="">-- Select --</option>
+                    <option value="SAT">SAT</option>
+                    <option value="SAT_with_Observation">SAT with Observation</option>
+                    <option value="UNSAT">UNSAT</option>
+                  </select>
+                  <label class="form_control_1">Overall Remarks</label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+
+          <!-- Submit -->
+          <div class="d-flex justify-content-center mt-4 gap-2">
+            <button type="submit" class="btn btn-success px-4">Save</button>
+          </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    
+    /* ── Custom MM/YYYY Date Picker for Offline Use ── */
+    const monthYearInputs = [
+        { monthId: 'last_renewal_month', yearId: 'last_renewal_year' },
+        { monthId: 'next_due_month', yearId: 'next_due_year' }
+    ];
+
+    monthYearInputs.forEach(function(inputs) {
+        const monthInput = document.getElementById(inputs.monthId);
+        const yearInput = document.getElementById(inputs.yearId);
+
+        if (monthInput && yearInput) {
+            // Validate month input
+            monthInput.addEventListener('input', function() {
+                let val = parseInt(this.value);
+                if (val > 12) this.value = 12;
+                if (val < 1 && this.value !== '') this.value = 1;
+                if (this.value.length > 2) this.value = this.value.slice(0, 2);
+            });
+
+            monthInput.addEventListener('blur', function() {
+                if (this.value && this.value.length === 1) {
+                    this.value = '0' + this.value;
+                }
+            });
+
+            monthInput.addEventListener('focus', function() {
+                if (this.value.startsWith('0') && this.value.length === 2) {
+                    this.value = this.value.substring(1);
+                }
+            });
+
+            // Validate year input
+            yearInput.addEventListener('input', function() {
+                let val = parseInt(this.value);
+                if (val > 2099) this.value = 2099;
+                if (val < 2000 && this.value !== '') this.value = 2000;
+                if (this.value.length > 4) this.value = this.value.slice(0, 4);
+            });
+
+            // Auto-focus to year field when month is complete
+            monthInput.addEventListener('keyup', function(e) {
+                if (this.value.length === 2 && e.key !== 'Backspace') {
+                    yearInput.focus();
+                }
+            });
+        }
+    });
+
+    /* ── Trial Status: Add Row Functionality ── */
+    const addRowBtn = document.getElementById('add_trial_status_row');
+    if (addRowBtn) {
+        addRowBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            const tbody = document.getElementById('trial_status_tbody');
+            const rowCount = tbody.querySelectorAll('tr').length + 1;
+            
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td>${rowCount}</td>
+                <td class="description-text">Zone No/cluster No</td>
+                <td><input type="number" class="form-control" ></td>
+                <td><input type="number" class="form-control" ></td>
+                <td colspan="2"><input type="number" class="form-control" ></td>
+                <td colspan="2"><input type="number" class="form-control" ></td>
+                <td colspan="2"><input type="number" class="form-control" ></td>
+                <td colspan="2"><input type="number" class="form-control" ></td>
+            `;
+            tbody.appendChild(newRow);
+        });
+    }
+
+    /* ── WRSTGQuarterly init ── */
+    if (window.WRSTGQuarterly) {
+        WRSTGQuarterly.init({
+            formId: 'iccp_form',
+            sections: [],
+            extraTableIds: [],
+            visibilityBindings: [],
+            submitConfirmation: {
+                formId: 'iccp_form',
+                title: 'Submit ICCP Checks?',
+                text: 'Once submitted, it cannot be edited.',
+                confirmButtonText: 'Yes, submit',
+                cancelButtonText: 'Cancel',
+            }
+        });
+    }
+});
+</script>
+{% endblock js %}

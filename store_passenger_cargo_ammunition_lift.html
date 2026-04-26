@@ -1,0 +1,1065 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+{% endblock css %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{% url 'ITTTM:home' %}">ITTTM</a></li>
+          <li class="breadcrumb-item active" aria-current="page"> STORE/ PASSENGER/ CARGO/ AMMUNITION LIFT — Port / Stbd</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="portlet light bordered">
+        <div class="portlet-title">
+          <div class="caption font-green">
+            <span class="caption-subject bold">STORE/ PASSENGER/ CARGO/ AMMUNITION LIFT</span>
+          </div>
+        </div>
+
+        <div class="portlet-body form mt-2 mb-4">
+          <form method="post" id="store_pass_cargo_form" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-body">
+
+              <!-- ══════════════════════════════════════════
+                   HEADER FIELDSET
+              ══════════════════════════════════════════ -->
+              <fieldset class="custom-fieldset">
+                <legend class="legend-custom text-uppercase">Trial Information</legend>
+                <div class="row g-3">
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="spc_class_of_ship">
+                        <option value="">-- Select Class of Ship --</option>
+                        <option value="P15A">P15A</option>
+                        <option value="P17">P17</option>
+                        <option value="P17A">P17A</option>
+                        <option value="P28">P28</option>
+                        <option value="P75">P75</option>
+                        <option value="foreign">Foreign Ship (Enter below)</option>
+                      </select>
+                      <label class="form_control_1">Class of Ship</label>
+                    </div>
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2 hidden-section" id="spc_class_foreign_box">
+                      <input type="text" class="form-control" name="spc_class_of_ship_foreign" placeholder=" ">
+                      <label class="form_control_1">Foreign Ship Class Name</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="spc_ship">
+                        <option value="">-- Select Ship --</option>
+                        <option value="INS_Alpha">INS Alpha</option>
+                        <option value="INS_Bravo">INS Bravo</option>
+                        <option value="INS_Charlie">INS Charlie</option>
+                        <option value="INS_Delta">INS Delta</option>
+                        <option value="foreign">Foreign Ship (Enter below)</option>
+                      </select>
+                      <label class="form_control_1">Ship</label>
+                    </div>
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2 hidden-section" id="spc_ship_foreign_box">
+                      <input type="text" class="form-control" name="spc_ship_foreign" placeholder=" ">
+                      <label class="form_control_1">Foreign Ship Name</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <input type="date" class="form-control" name="spc_date_of_trial">
+                      <label class="form_control_1">Date of Conduct of Trials</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="spc_place_of_trial">
+                        <option value="">-- Select Place --</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Visakhapatnam">Visakhapatnam</option>
+                        <option value="Kochi">Kochi</option>
+                        <option value="Karwar">Karwar</option>
+                        <option value="Sri_Vijayapuram">Sri Vijayapuram</option>
+                        <option value="Porbandar">Porbandar</option>
+                        <option value="Okha">Okha</option>
+                      </select>
+                      <label class="form_control_1">Place of Conduct of Trials</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" name="spc_occasion_of_trial">
+                        <option value="">-- Select Occasion --</option>
+                        <option value="Pre_Refit">Pre-Refit Trials</option>
+                        <option value="End_Refit">End of Refit Trials</option>
+                        <option value="Surprise">Surprise Checks</option>
+                      </select>
+                      <label class="form_control_1">Occasion for Conduct of Trials</label>
+                    </div>
+                  </div>
+
+                </div>
+
+                  <div class="col-md-4">
+                      <label class="form-label">Authority for Conduct of Trials</label>
+
+                      <textarea class="form-control wrstg-scroll-textarea" name="pc_remarks_3" rows="1"></textarea>
+
+                      <input type="date" class="form-control mb-1"
+                              id="meta_authority_date"
+                              name="meta_authority_date">
+
+                      <input type="file" class="form-control"
+                              id="meta_authority_pdf"
+                              name="meta_authority_pdf"
+                              accept="application/pdf">
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- ══════════════════════════════════════════
+                   MAIN TABLE FIELDSET
+              ══════════════════════════════════════════ -->
+              <fieldset class="custom-fieldset">
+                <legend class="legend-custom text-uppercase">STORE/PASSENGER/CARGO/AMMUNITION LIFT — Checks</legend>
+                <div class="table-responsive">
+                  <table class="custom_tbl" id="store_pass_cargo_main_table">
+                    <thead>
+                      <tr class="custom-header-row">
+                        <th class="serial-no">Ser</th>
+                        <th>Parameter (a.)</th>
+                        <th>Checks (b.)</th>
+                        <th>Observation (c.)</th>
+                        <th>Remarks (d.)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+
+                      <!-- ══ Ser 1: Type of Ladder ══ -->
+                      <tr>
+                        <td class="serial-no">1</td>
+                        <td class="fixed-label-cell">Type of Lift</td>
+                        <td class="fixed-label-cell">Select type of lift fitted</td>
+                        <td>
+                          <select class="form-control" name="s1_observation">
+                            <option value="">-- Select --</option>
+                            <option value="Type_A">Type A</option>
+                            <option value="Type_B">Type B</option>
+                            <option value="Type_C">Type C</option>
+                            <option value="Type_D">Type D</option>
+                          </select>
+                        </td>
+                        <td><textarea class="form-control wrstg-scroll-textarea" name="spc_s1_remarks" rows="1"></textarea></td>
+                      </tr>
+
+                      <!-- ══ Ser 2: Make ══ -->
+                      <tr>
+                        <td class="serial-no">2</td>
+                        <td class="fixed-label-cell">Make</td>
+                        <td class="fixed-label-cell">Select make of lift</td>
+                        <td>
+                          <select class="form-control" name="spc_s2_observation">
+                            <option value="">-- Select --</option>
+                            <option value="Make_A">Make A</option>
+                            <option value="Make_B">Make B</option>
+                            <option value="Make_C">Make C</option>
+                          </select>
+                        </td>
+                        <td><textarea class="form-control wrstg-scroll-textarea" name="spc_s2_remarks" rows="1"></textarea></td>
+                      </tr>
+
+                      <!-- ══ Ser 3: Year of Manufacture ══ -->
+                      <tr>
+                        <td class="serial-no">3</td>
+                        <td class="fixed-label-cell">Year of Manufacture</td>
+                        <td class="fixed-label-cell">Select year of manufacture</td>
+                        <td>
+                          <select class="form-control" name="spc_s3_observation">
+                            <option value="">-- Select --</option>
+                            <option value="2015">2015</option>
+                            <option value="2016">2016</option>
+                            <option value="2017">2017</option>
+                            <option value="2018">2018</option>
+                            <option value="2019">2019</option>
+                            <option value="2020">2020</option>
+                            <option value="2021">2021</option>
+                            <option value="2022">2022</option>
+                            <option value="2023">2023</option>
+                            <option value="2024">2024</option>
+                            <option value="2025">2025</option>
+                          </select>
+                        </td>
+                        <td><textarea class="form-control wrstg-scroll-textarea" name="spc_s3_remarks" rows="1"></textarea></td>
+                      </tr>
+
+                      <!-- ══ Ser 4: Load Testing ══ -->
+                      <tr>
+                        <td class="serial-no">4</td>
+                        <td class="fixed-label-cell">Load Testing</td>
+                        <td class="fixed-label-cell">Date of last load test (not to exceed 27 months)</td>
+                        <td>
+                          <input type="date" class="form-control" name="spc_s4_load_test_date" id="spc_s4_load_test_date">
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s4_remarks" id="spc_s4_remarks" readonly placeholder="Auto-calculated">
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 5: Serviceability / Visual Survey of Rope ══ -->
+                      <tr>
+                        <td class="serial-no">5</td>
+                        <td class="fixed-label-cell">Serviceability Checks / Visual Survey of Rope</td>
+                        <td class="fixed-label-cell">Date of last visual survey. To be examined by refitting agencies at intermediate intervals not exceeding 2 years. Check wire rope for signs of excessive wear, corrosion or other defects. Length and Dia of rope.</td>
+                        <td>
+                          <input type="date" class="form-control" name="spc_s5_survey_date" id="spc_s5_survey_date">
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s5_remarks" id="spc_s5_remarks" readonly placeholder="Auto-calculated">
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 6: Destruction Test Certificate ══ -->
+                      <tr>
+                        <td class="serial-no">6</td>
+                        <td class="fixed-label-cell">Destruction Test Certificate</td>
+                        <td class="fixed-label-cell">Check date of destruction test</td>
+                        <td>
+                          <input type="date" class="form-control" name="spc_s6_dest_test_date">
+                        </td>
+                        <td>
+                          <select class="form-control" name="spc_s6_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="SAT">SAT</option>
+                            <option value="UNSAT">UNSAT</option>
+                          </select>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 7: Wire Rope ══ -->
+                      <tr>
+                        <td class="serial-no">7</td>
+                        <td class="fixed-label-cell">Wire Rope</td>
+                        <td class="fixed-label-cell">Date of fitment. (To be maintained as per NHQ/DNA Policy letter NC/Policy/H-104/Equipment dated 09 May 16)</td>
+                        <td>
+                          <input type="date" class="form-control" name="spc_s7_wire_rope_date">
+                        </td>
+                        <td>
+                          <select class="form-control" name="spc_s7_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="SAT">SAT</option>
+                            <option value="UNSAT">UNSAT</option>
+                          </select>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 8: Condition of JB / Control ══ -->
+                      <!-- 8a: Electrical Cable Connections -->
+                      <tr>
+                        <td class="serial-no" rowspan="3">8</td>
+                        <td class="fixed-label-cell" rowspan="3">Condition of JB / Control</td>
+                        <td class="fixed-label-cell">Electrical hygiene, condition of connector lugs. Check tightness of electrical cable connections and fasteners.</td>
+                        <td>
+                          <select class="form-control al-obs-dropdown" name="spc_s8a_observation" data-obs-target="spc_s8a_obs_box" data-remarks-target="spc_s8a_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                          <div class="hidden-section mt-1" id="spc_s8a_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="spc_s8a_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s8a_remarks" id="spc_s8a_remarks" readonly>
+                        </td>
+                      </tr>
+                      <!-- 8b: Status of Switches -->
+                      <tr>
+                        <td class="fixed-label-cell">Status of Switches</td>
+                        <td>
+                          <select class="form-control al-obs-dropdown" name="spc_s8b_observation" data-obs-target="spc_s8b_obs_box" data-remarks-target="spc_s8b_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                          <div class="hidden-section mt-1" id="spc_s8b_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="spc_s8b_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s8b_remarks" id="spc_s8b_remarks" readonly>
+                        </td>
+                      </tr>
+                      <!-- 8c: Status of Indicators -->
+                      <tr>
+                        <td class="fixed-label-cell">Status of Indicators</td>
+                        <td>
+                          <select class="form-control al-obs-dropdown" name="spc_s8c_observation" data-obs-target="spc_s8c_obs_box" data-remarks-target="spc_s8c_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                          <div class="hidden-section mt-1" id="spc_s8c_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="spc_s8c_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s8c_remarks" id="spc_s8c_remarks" readonly>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 9: Condition of Foundations ══ -->
+                      <tr>
+                        <td class="serial-no">9</td>
+                        <td class="fixed-label-cell">Condition of Foundations</td>
+                        <td class="fixed-label-cell">Corrosion / Pitting / Unpainted / Condition of Bond Strap</td>
+                        <td>
+                          <select class="form-control" name="s9_observation" id="spc_s9_observation">
+                            <option value="">-- Select --</option>
+                            <option value="No_Observation">No Observation</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                          <!-- Sub-checkboxes shown when Observation is selected -->
+                          <div class="hidden-section mt-1" id="spc_s9_obs_detail_box">
+                            <div class="checkbox-inline-wrap mt-1">
+                              <label><input type="checkbox" name="spc_s9_corrosion" value="Corrosion"> Corrosion</label>
+                              <label><input type="checkbox" name="spc_s9_pitting" value="Pitting"> Pitting</label>
+                              <label><input type="checkbox" name="spc_s9_unpainted" value="Unpainted"> Unpainted</label>
+                              <label><input type="checkbox" name="spc_s9_others_cb" value="Others"> Others</label>
+                            </div>
+                            <textarea class="form-control wrstg-scroll-textarea mt-1" name="spc_s9_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s9_remarks" id="spc_s9_remarks" readonly>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 10: Lubrication of Mechanical Part ══ -->
+                      <tr>
+                        <td class="serial-no">10</td>
+                        <td class="fixed-label-cell">Lubrication of Mechanical Part</td>
+                        <td class="fixed-label-cell">Check application of grease on mechanical / moving parts</td>
+                        <td>
+                          <select class="form-control al-lub-dropdown" name="spc_s10_observation" data-others-target="spc_s10_others_box" data-remarks-target="spc_s10_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Charged">Charged</option>
+                            <option value="Painted">Painted</option>
+                            <option value="Choked">Choked</option>
+                            <option value="Missing">Missing</option>
+                            <option value="Others">Others</option>
+                          </select>
+                          <div class="hidden-section mt-1" id="spc_s10_others_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="spc_s10_others_detail" rows="2" placeholder="Enter details..."></textarea>
+                          </div>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s10_remarks" id="spc_s10_remarks" readonly>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 11: Lubrication Points ══ -->
+                      <tr>
+                        <td class="serial-no">11</td>
+                        <td class="fixed-label-cell">Lubrication Points</td>
+                        <td class="fixed-label-cell">Condition of greasing points, nipples – clean / painted / choked</td>
+                        <td>
+                          <select class="form-control al-lub-dropdown" name="spc_s11_observation" data-others-target="spc_s11_others_box" data-remarks-target="spc_s11_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Charged">Charged</option>
+                            <option value="Painted">Painted</option>
+                            <option value="Choked">Choked</option>
+                            <option value="Missing">Missing</option>
+                            <option value="Others">Others</option>
+                          </select>
+                          <div class="hidden-section mt-1" id="spc_s11_others_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="spc_s11_others_detail" rows="2" placeholder="Enter details..."></textarea>
+                          </div>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s11_remarks" id="spc_s11_remarks" readonly>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 12: Drive ══ -->
+                      <tr>
+                        <td class="serial-no">12</td>
+                        <td class="fixed-label-cell">Drive</td>
+                        <td class="fixed-label-cell">Check for excessive noise during operation</td>
+                        <td>
+                          <select class="form-control" name="spc_s12_observation" id="spc_s12_observation">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Noise_Observed">Noise Observed</option>
+                          </select>
+                          <div class="hidden-section mt-1" id="spc_s12_noise_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="spc_s12_noise_detail" rows="2" placeholder="Enter noise details..."></textarea>
+                          </div>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s12_remarks" id="spc_s12_remarks" readonly>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 13: Limit Switch / Sensor ══ -->
+                      <tr>
+                        <td class="serial-no">13</td>
+                        <td class="fixed-label-cell">Limit Switch / Sensor</td>
+                        <td class="fixed-label-cell">Functioning of limit switches sensor</td>
+                        <td>
+                          <select class="form-control al-obs-dropdown" name="spc_s13_observation" data-obs-target="spc_s13_obs_box" data-remarks-target="spc_s13_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                          <div class="hidden-section mt-1" id="spc_s13_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="spc_s13_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s13_remarks" id="spc_s13_remarks" readonly>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 14: Insulation Motor ══ -->
+                      <tr>
+                        <td class="serial-no">14</td>
+                        <td class="fixed-label-cell">Insulation Motor</td>
+                        <td class="fixed-label-cell">&gt; 2 M Ohms</td>
+                        <td>
+                          <input type="number" step="0.01" class="form-control" name="spc_s14_insulation_value" id="spc_s14_insulation_value" placeholder="Value in M Ohms">
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s14_remarks" id="spc_s14_remarks" readonly placeholder="Auto-calculated">
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 15: Operational Trials at SWL ══ -->
+                      <tr>
+                        <td class="serial-no">15</td>
+                        <td class="fixed-label-cell">Operational Trials at SWL</td>
+                        <td class="fixed-label-cell">Lifting/ lowering – Electrical/Hydraulic mode</td>
+                        <td>
+                          <select class="form-control al-obs-dropdown" name="spc_s15_observation" data-obs-target="spc_s15_obs_box" data-remarks-target="spc_s15_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="Nil">Nil</option>
+                            <option value="Observation">Observation</option>
+                          </select>
+                          <div class="hidden-section mt-1" id="spc_s15_obs_box">
+                            <textarea class="form-control wrstg-scroll-textarea" name="spc_s15_obs_detail" rows="2" placeholder="Enter observation details..."></textarea>
+                          </div>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s15_remarks" id="spc_s15_remarks" readonly>
+                        </td>
+                      </tr>
+
+                      <!-- ══ CBPM PARAMETERS — Section divider ══ -->
+                      <tr class="section-header-row">
+                        <td colspan="5" class="section-header-row"><b>CBPM PARAMETERS — Lubrication Oil Status</b></td>
+                      </tr>
+
+                      <!-- ══ Ser 16: Oil Level in Gear Box ══ -->
+                      <tr>
+                        <td class="serial-no">16</td>
+                        <td class="fixed-label-cell">Oil Level in Gear Box</td>
+                        <td class="fixed-label-cell">Oil level should be maintained between max and min marking indicated on oil level glass</td>
+                        <td>
+                          <select class="form-control" name="spc_s16_observation" id="spc_s16_observation">
+                            <option value="">-- Select --</option>
+                            <option value="40_100">40–100% filled</option>
+                            <option value="Less_40">Less than 40% filled</option>
+                            <option value="Empty">Empty</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s16_remarks" id="spc_s16_remarks" readonly placeholder="Auto-calculated">
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 17: Oil being used in Gear Box ══ -->
+                      <tr>
+                        <td class="serial-no">17</td>
+                        <td class="fixed-label-cell">Oil being used in Gear Box</td>
+                        <td class="fixed-label-cell">
+                          <select class="form-control" name="spc_s17_oil_type" id="spc_s17_oil_type">
+                            <option value="">-- Select Oil Type --</option>
+                            <option value="OC300">OC300</option>
+                            <option value="SS320">SS320</option>
+                            <option value="Others">Others</option>
+                          </select>
+                        </td>
+                        <td>
+                          <div class="mt-1">
+                            <select class="form-control" name="spc_s17_correct" id="spc_s17_correct">
+                              <option value="">-- Correct Type? --</option>
+                              <option value="Yes">Yes</option>
+                              <option value="No">No</option>
+                            </select>
+                          </div>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s17_remarks" id="spc_s17_remarks" readonly placeholder="Auto-calculated">
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 18: Change of Oil ══ -->
+                      <tr>
+                        <td class="serial-no">18</td>
+                        <td class="fixed-label-cell">Change of Oil (in Drum and Gear Box)</td>
+                        <td class="fixed-label-cell">Last date of oil change</td>
+                        <td>
+                          <!-- Month and Year only picker -->
+                          <input type="month" class="form-control" name="spc_s18_oil_change_date" id="spc_s18_oil_change_date">
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s18_remarks" id="spc_s18_remarks" readonly placeholder="Auto-calculated">
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 19–24 GROUPED BLOCK ══ -->
+                      <tr>
+                        <td class="serial-no" rowspan="6">19</td>
+
+                        <td class="fixed-label-cell" rowspan="6">
+                          Lub Oil Analysis Parameter
+                        </td>
+
+                        <td class="fixed-label-cell" rowspan="6">
+                          Lab Test (report to be enclosed)
+                        </td>
+
+                        <!-- HEADER inside Observation + Remarks -->
+                        <td colspan="2" class="fixed-label-cell text-center">
+                          <b>Parameters</b>
+                        </td>
+                      </tr>
+
+                      <!-- 20 -->
+                      <tr>
+                        <td class="fixed-label-cell">Water Content</td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s20_water_content" placeholder="Alphanumeric value">
+                        </td>
+                      </tr>
+
+                      <!-- 21 -->
+                      <tr>
+                        <td class="fixed-label-cell">Viscosity</td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s21_viscosity" placeholder="Alphanumeric value">
+                        </td>
+                      </tr>
+
+                      <!-- 22 -->
+                      <tr>
+                        <td class="fixed-label-cell">Base Number</td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s22_base_number" placeholder="Alphanumeric value">
+                        </td>
+                      </tr>
+
+                      <!-- 23 -->
+                      <tr>
+                        <td class="fixed-label-cell">Acid Number</td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s23_acid_number" placeholder="Alphanumeric value">
+                        </td>
+                      </tr>
+
+                      <!-- 24 -->
+                      <tr>
+                        <td class="fixed-label-cell">Metal Traces</td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s24_metal_traces" placeholder="Alphanumeric value">
+                        </td>
+                      </tr>
+
+                      <!-- ══ CURRENT / LOAD CHECKS — Section divider ══ -->
+                      <tr class="section-header-row">
+                        <td colspan="5" class="section-header-row"><b>Current / Load Checks</b></td>
+                      </tr>
+                      <!-- Sub-header row -->
+                      <tr class="custom-header-row">
+                        <th class="serial-no">Ser</th>
+                        <th>Parameter (a.)</th>
+                        <th>Reference (As per Masters)</th>
+                        <th>Measured Value</th>
+                        <th>Remarks (SAT / UNSAT)</th>
+                      </tr>
+
+                      <!-- ══ Ser 25: Starting Current ══ -->
+                      <!-- ══ Ser 25: Starting Current ══ -->
+                      <tr>
+                        <td class="serial-no">25</td>
+                        <td class="fixed-label-cell">Starting current</td>
+                        <td class="fixed-label-cell">As per masters</td>
+                        <td><input type="text" class="form-control" name="spc_s25_slide_measured"></td>
+                        <td>
+                          <select class="form-control">
+                            <option>SAT</option>
+                            <option>UNSAT</option>
+                          </select>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td></td> <!-- empty serial -->
+                        <td class="fixed-label-cell">Slide In/Out</td>
+                        <td class="fixed-label-cell">As per masters</td>
+                        <td><input type="text" class="form-control" name="spc_s25_slide_measured"></td>
+                        <td>
+                          <select class="form-control">
+                            <option>SAT</option>
+                            <option>UNSAT</option>
+                          </select>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td></td> <!-- empty serial -->
+                        <td class="fixed-label-cell">Tilt In/Out</td>
+                        <td class="fixed-label-cell">As per masters</td>
+                        <td><input type="text" class="form-control" name="spc_s25_tilt_measured"></td>
+                        <td>
+                          <select class="form-control">
+                            <option>SAT</option>
+                            <option>UNSAT</option>
+                          </select>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td></td> <!-- empty serial -->
+                        <td class="fixed-label-cell">Lowering/Hoisting</td>
+                        <td class="fixed-label-cell">As per masters</td>
+                        <td><input type="text" class="form-control" name="spc_s25_lowering_measured"></td>
+                        <td>
+                          <select class="form-control">
+                            <option>SAT</option>
+                            <option>UNSAT</option>
+                          </select>
+                        </td>
+                      </tr>
+                      <!-- ══ Ser 26: Running Current ══ -->
+
+                      <tr>
+                        <td class="serial-no">26</td>
+                        <td class="fixed-label-cell">Running current</td>
+                        <td class="fixed-label-cell">As per masters</td>
+                        <td><input type="text" class="form-control" name="spc_s26_slide_measured"></td>
+                        <td>
+                          <select class="form-control">
+                            <option>SAT</option>
+                            <option>UNSAT</option>
+                          </select>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td></td> <!-- empty serial -->
+                        <td class="fixed-label-cell">Slide In/Out</td>
+                        <td class="fixed-label-cell">As per masters</td>
+                        <td><input type="text" class="form-control" name="spc_s26_slide_measured"></td>
+                        <td>
+                          <select class="form-control">
+                            <option>SAT</option>
+                            <option>UNSAT</option>
+                          </select>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td></td> <!-- empty serial -->
+                        <td class="fixed-label-cell">Tilt In/Out</td>
+                        <td class="fixed-label-cell">As per masters</td>
+                        <td><input type="text" class="form-control" name="spc_s26_tilt_measured"></td>
+                        <td>
+                          <select class="form-control">
+                            <option>SAT</option>
+                            <option>UNSAT</option>
+                          </select>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td></td> <!-- empty serial -->
+                        <td class="fixed-label-cell">Lowering/Hoisting</td>
+                        <td class="fixed-label-cell">As per masters</td>
+                        <td><input type="text" class="form-control" name="spc_s26_lowering_measured"></td>
+                        <td>
+                          <select class="form-control">
+                            <option>SAT</option>
+                            <option>UNSAT</option>
+                          </select>
+                        </td>
+                      </tr>
+                      
+                      <!-- ══ Ser 27: Log Book ══ -->
+                      <tr>
+                        <td class="serial-no">27</td>
+                        <td class="fixed-label-cell">Log Book Exist</td>
+                        <td class="fixed-label-cell">
+                          <select class="form-control" name="spc_s27_observation" id="spc_s27_reference">
+                            <option value="">-- Select --</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="spc_s27_observation" id="spc_s27_observation">
+                            <option value="">-- Select --</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s27_remarks" id="spc_s27_remarks" readonly placeholder="Auto-calculated">
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 28: Periodicity of Measurement ══ -->
+                      <tr>
+                        <td class="serial-no">28</td>
+                        <td class="fixed-label-cell">Periodicity of Measurement</td>
+                        <td>
+                          <select class="form-control" name="spc_s28_reference" id="spc_s28_reference">
+                            <option value="">-- Select --</option>
+                            <option value="Monthly">Monthly</option>
+                            <option value="Quarterly">Quarterly</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" name="spc_s28_observation" id="spc_s28_observation">
+                            <option value="">-- Select --</option>
+                            <option value="Monthly">Monthly</option>
+                            <option value="Quarterly">Quarterly</option>
+                            <option value="Nil">Nil</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s28_remarks" id="spc_s28_remarks" readonly placeholder="Auto-calculated">
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 29: SPM Check of Motor (CBPM) ══ -->
+                      <tr>
+                        <td class="serial-no">29</td>
+                        <td class="fixed-label-cell">SPM Check of Motor (For Motor Vibration)</td>
+                        <td class="fixed-label-cell">0–20 dBm: Green / Yellow / Red (0–20 / 20–35 / &gt;35)</td>
+                        <td>
+                          <select class="form-control al-spm-dropdown" name="spc_s29_observation" data-remarks-target="spc_s29_remarks">
+                            <option value="">-- Select --</option>
+                            <option value="NA">NA (Motor fitted inside the capstan casing)</option>
+                            <option value="Green">Green (0–20 dBm)</option>
+                            <option value="Yellow">Yellow (20–35 dBm)</option>
+                            <option value="Red">Red (&gt;35 dBm)</option>
+                          </select>
+                        </td>
+                        <td>
+                          <input type="text" class="form-control" name="spc_s29_remarks" id="spc_s29_remarks" readonly placeholder="Auto-calculated">
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 30: Any Other Observations ══ -->
+                      <tr>
+                        <td class="serial-no">30</td>
+                        <td class="fixed-label-cell">Any Other Observations</td>
+                        <td class="fixed-label-cell">Any additional observations</td>
+                        <td colspan="2">
+                          <textarea class="form-control wrstg-scroll-textarea" name="spc_s30_other_obs" rows="2" placeholder="Enter any other observations (alphanumeric)..."></textarea>
+                        </td>
+                      </tr>
+
+                      <!-- ══ Ser 31: Overall Remarks ══ -->
+                      <tr>
+                        <td class="serial-no">31</td>
+                        <td class="fixed-label-cell">Overall Remarks</td>
+                        <td class="fixed-label-cell">Overall assessment</td>
+                        <td>
+                          <select class="form-control" name="spc_s31_observation">
+                            <option value="">-- Select --</option>
+                            <option value="SAT">SAT</option>
+                            <option value="UNSAT">UNSAT</option>
+                            <option value="SAT_with_obs">SAT with Observations</option>
+                          </select>
+                        </td>
+                        <td><textarea class="form-control wrstg-scroll-textarea" name="spc_s31_remarks" rows="2"></textarea></td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+              </fieldset>
+
+              <!-- Submit -->
+              <div class="d-flex justify-content-center mt-4 gap-2">
+                <button type="submit" class="btn btn-success px-4">Save</button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* ════════════════════════════════════════════════════
+       HELPER — show/hide element
+    ════════════════════════════════════════════════════ */
+    function showEl(el) {
+        if (!el) return;
+        el.classList.remove('hidden-section');
+        el.classList.add('visible-section');
+    }
+    function hideEl(el) {
+        if (!el) return;
+        el.classList.add('hidden-section');
+        el.classList.remove('visible-section');
+    }
+    function setReadonly(id, value) {
+        const el = document.getElementById(id);
+        if (el) el.value = value;
+    }
+
+    /* ════════════════════════════════════════════════════
+       FOREIGN SHIP — class & ship name reveal
+    ════════════════════════════════════════════════════ */
+    document.querySelector('[name="spc_class_of_ship"]').addEventListener('change', function () {
+        const box = document.getElementById('spc_class_foreign_box');
+        this.value === 'foreign' ? showEl(box) : hideEl(box);
+    });
+    document.querySelector('[name="spc_ship"]').addEventListener('change', function () {
+        const box = document.getElementById('spc_ship_foreign_box');
+        this.value === 'foreign' ? showEl(box) : hideEl(box);
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 4 — Load Testing (27-month rule)
+    ════════════════════════════════════════════════════ */
+    document.getElementById('spc_s4_load_test_date').addEventListener('change', function () {
+        const selected = new Date(this.value);
+        const now = new Date();
+        const diffMonths = (now.getFullYear() - selected.getFullYear()) * 12
+                         + (now.getMonth() - selected.getMonth());
+        setReadonly('spc_s4_remarks', diffMonths <= 27 ? 'SAT' : 'UNSAT');
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 5 — Serviceability / Visual Survey (24-month rule)
+    ════════════════════════════════════════════════════ */
+    document.getElementById('spc_s5_survey_date').addEventListener('change', function () {
+        const selected = new Date(this.value);
+        const now = new Date();
+        const diffMonths = (now.getFullYear() - selected.getFullYear()) * 12
+                         + (now.getMonth() - selected.getMonth());
+        setReadonly('spc_s5_remarks', diffMonths <= 24 ? 'SAT' : 'UNSAT');
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 8 a/b/c — Nil → SAT  |  Observation → SAT with obs + textarea reveal
+       Pattern reused on Ser 13, 15 via class al-obs-dropdown
+    ════════════════════════════════════════════════════ */
+    document.querySelectorAll('.al-obs-dropdown').forEach(function (sel) {
+        sel.addEventListener('change', function () {
+            const obsBoxId  = this.getAttribute('data-obs-target');
+            const remarksId = this.getAttribute('data-remarks-target');
+            const obsBox    = document.getElementById(obsBoxId);
+            const remarksEl = document.getElementById(remarksId);
+            if (this.value === 'Nil') {
+                hideEl(obsBox);
+                if (remarksEl) remarksEl.value = 'SAT';
+            } else if (this.value === 'Observation') {
+                showEl(obsBox);
+                if (remarksEl) remarksEl.value = 'SAT with Observation';
+            } else {
+                hideEl(obsBox);
+                if (remarksEl) remarksEl.value = '';
+            }
+        });
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 9 — Condition of Foundations
+       No Observation → SAT  |  Observation → show checkboxes + textarea
+    ════════════════════════════════════════════════════ */
+    document.getElementById('spc_s9_observation').addEventListener('change', function () {
+        const box = document.getElementById('spc_s9_obs_detail_box');
+        if (this.value === 'No_Observation') {
+            hideEl(box);
+            setReadonly('spc_s9_remarks', 'SAT');
+        } else if (this.value === 'Observation') {
+            showEl(box);
+            setReadonly('spc_s9_remarks', 'Observation — see details');
+        } else {
+            hideEl(box);
+            setReadonly('spc_s9_remarks', '');
+        }
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 10 & 11 — Lubrication
+       Charged → SAT | Painted/Choked/Missing → UNSAT | Others → show textarea
+    ════════════════════════════════════════════════════ */
+    document.querySelectorAll('.al-lub-dropdown').forEach(function (sel) {
+        sel.addEventListener('change', function () {
+            const othersBoxId = this.getAttribute('data-others-target');
+            const remarksId   = this.getAttribute('data-remarks-target');
+            const othersBox   = document.getElementById(othersBoxId);
+            const remarksEl   = document.getElementById(remarksId);
+            if (this.value === 'Charged') {
+                hideEl(othersBox);
+                if (remarksEl) remarksEl.value = 'SAT';
+            } else if (['Painted', 'Choked', 'Missing'].includes(this.value)) {
+                hideEl(othersBox);
+                if (remarksEl) remarksEl.value = 'UNSAT';
+            } else if (this.value === 'Others') {
+                showEl(othersBox);
+                if (remarksEl) remarksEl.value = 'See details';
+            } else {
+                hideEl(othersBox);
+                if (remarksEl) remarksEl.value = '';
+            }
+        });
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 12 — Drive (Noise)
+       Nil → SAT  |  Noise Observed → UNSAT + textarea
+    ════════════════════════════════════════════════════ */
+    document.getElementById('s12_observation').addEventListener('change', function () {
+        const noiseBox = document.getElementById('spc_s12_noise_box');
+        if (this.value === 'Nil') {
+            hideEl(noiseBox);
+            setReadonly('spc_s12_remarks', 'SAT');
+        } else if (this.value === 'Noise_Observed') {
+            showEl(noiseBox);
+            setReadonly('spc_s12_remarks', 'UNSAT');
+        } else {
+            hideEl(noiseBox);
+            setReadonly('spc_s12_remarks', '');
+        }
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 14 — Insulation Motor
+       >= 2 M Ohms → SAT  |  < 2 M Ohms → UNSAT
+    ════════════════════════════════════════════════════ */
+    document.getElementById('spc_s14_insulation_value').addEventListener('input', function () {
+        const val = parseFloat(this.value);
+        if (!isNaN(val)) {
+            setReadonly('spc_s14_remarks', val >= 2 ? 'SAT' : 'UNSAT');
+        } else {
+            setReadonly('spc_s14_remarks', '');
+        }
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 16 — Oil Level in Gear Box
+       40-100% → SAT | < 40% → SAT with observation | Empty → UNSAT
+    ════════════════════════════════════════════════════ */
+    document.getElementById('spc_s16_observation').addEventListener('change', function () {
+        const map = {
+            '40_100'  : 'SAT',
+            'Less_40' : 'SAT with Observation',
+            'Empty'   : 'UNSAT'
+        };
+        setReadonly('spc_s16_remarks', map[this.value] || '');
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 17 — Oil Type
+       Yes → SAT | No → UNSAT
+    ════════════════════════════════════════════════════ */
+    document.getElementById('spc_s17_correct').addEventListener('change', function () {
+        setReadonly('spc_s17_remarks', this.value === 'Yes' ? 'SAT' : this.value === 'No' ? 'UNSAT' : '');
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 18 — Change of Oil (12-month rule)
+    ════════════════════════════════════════════════════ */
+    document.getElementById('spc_s18_oil_change_date').addEventListener('change', function () {
+        if (!this.value) return;
+        const parts    = this.value.split('-');   // "YYYY-MM"
+        const selected = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, 1);
+        const now      = new Date();
+        const diffMonths = (now.getFullYear() - selected.getFullYear()) * 12
+                         + (now.getMonth() - selected.getMonth());
+        setReadonly('spc_s18_remarks', diffMonths <= 12 ? 'SAT' : 'UNSAT');
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 25 & 30 — SPM Check of Motor
+       NA → NA | Green → SAT | Yellow → SAT with observation | Red → UNSAT
+    ════════════════════════════════════════════════════ */
+    document.querySelectorAll('.al-spm-dropdown').forEach(function (sel) {
+        sel.addEventListener('change', function () {
+            const remarksId = this.getAttribute('data-remarks-target');
+            const remarksEl = document.getElementById(remarksId);
+            const map = {
+                'NA'     : 'NA',
+                'Green'  : 'SAT',
+                'Yellow' : 'SAT with Observation',
+                'Red'    : 'UNSAT'
+            };
+            if (remarksEl) remarksEl.value = map[this.value] || '';
+        });
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 27 — Log Book Exist
+       Yes → SAT | No → UNSAT
+    ════════════════════════════════════════════════════ */
+    document.getElementById('spc_s27_observation').addEventListener('change', function () {
+        setReadonly('spc_s27_remarks', this.value === 'Yes' ? 'SAT' : this.value === 'No' ? 'UNSAT' : '');
+    });
+
+    /* ════════════════════════════════════════════════════
+       SER 28 — Periodicity of Measurement
+       Monthly/Quarterly → SAT | Nil → UNSAT
+    ════════════════════════════════════════════════════ */
+    document.getElementById('spc_s28_observation').addEventListener('change', function () {
+        const sat = ['Monthly', 'Quarterly'];
+        setReadonly('spc_s28_remarks', sat.includes(this.value) ? 'SAT' : this.value === 'Nil' ? 'UNSAT' : '');
+    });
+
+    /* ════════════════════════════════════════════════════
+       WRSTGQuarterly init
+    ════════════════════════════════════════════════════ */
+    if (window.WRSTGQuarterly) {
+        WRSTGQuarterly.init({
+            formId: 'store_pass_cargo_form',
+            sections: [],
+            extraTableIds: [],
+            submitConfirmation: {
+                formId: 'store_pass_cargo_form',
+                title: 'Submit Accommodation Ladder Check?',
+                text: 'Once submitted, it cannot be edited.',
+                confirmButtonText: 'Yes, submit',
+                cancelButtonText: 'Cancel',
+            }
+        });
+    }
+
+});
+</script>
+{% endblock js %}

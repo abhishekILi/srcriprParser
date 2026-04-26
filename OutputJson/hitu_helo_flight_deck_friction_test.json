@@ -1,0 +1,1489 @@
+{
+  "formId": "helo_flight_deck_friction_test",
+  "title": "HELO DECK / FLIGHT DECK FRICTION TEST",
+  "sourceFile": "helo_flight_deck_friction_test.html",
+  "sections": [
+    {
+      "id": "details",
+      "title": "Details",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "select",
+          "name": "class_of_ship",
+          "label": "Class of Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select --",
+              "value": ""
+            },
+            {
+              "label": "P15A",
+              "value": "P15A"
+            },
+            {
+              "label": "P17",
+              "value": "P17"
+            },
+            {
+              "label": "P17A",
+              "value": "P17A"
+            },
+            {
+              "label": "P28",
+              "value": "P28"
+            },
+            {
+              "label": "P75",
+              "value": "P75"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "select",
+          "name": "ship",
+          "label": "Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select --",
+              "value": ""
+            },
+            {
+              "label": "INS Alpha",
+              "value": "INS_A"
+            },
+            {
+              "label": "INS Bravo",
+              "value": "INS_B"
+            },
+            {
+              "label": "INS Charlie",
+              "value": "INS_C"
+            },
+            {
+              "label": "INS Delta",
+              "value": "INS_D"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "date",
+          "name": "date_of_conduct_of_trials",
+          "label": "Date of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "select",
+          "name": "place_of_conduct_of_trials",
+          "label": "Place of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select --",
+              "value": ""
+            },
+            {
+              "label": "Mumbai",
+              "value": "MB"
+            },
+            {
+              "label": "Visakhapatnam",
+              "value": "Vska"
+            },
+            {
+              "label": "Kochi",
+              "value": "K"
+            },
+            {
+              "label": "Karwar",
+              "value": "Karwar"
+            },
+            {
+              "label": "Sri Vijayapuram",
+              "value": "vijay"
+            },
+            {
+              "label": "Okha",
+              "value": "Okha"
+            },
+            {
+              "label": "Porbandar",
+              "value": "porbandar"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "select",
+          "name": "occasion_for_conduct_of_trials",
+          "label": "Occasion for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select --",
+              "value": ""
+            },
+            {
+              "label": "Pre-Refit Trials",
+              "value": "Pre-Refit_Trials"
+            },
+            {
+              "label": "End of Refit Trials",
+              "value": "End_Refit_Trials"
+            },
+            {
+              "label": "Surprise Checks",
+              "value": "Surprise_Checks"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "textarea",
+          "name": "authority_remarks",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "rows": 1
+        },
+        {
+          "type": "date",
+          "name": "authority_date",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "input",
+          "name": "authority_pdf",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "select",
+          "name": "reps_present",
+          "label": "Reps Present",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select --",
+              "value": ""
+            },
+            {
+              "label": "Ship Staff",
+              "value": "Ship Staff"
+            },
+            {
+              "label": "HITU",
+              "value": "HITU"
+            },
+            {
+              "label": "Shipyard / Dockyard",
+              "value": "Shipyard / Dockyard"
+            },
+            {
+              "label": "+ Add Option",
+              "value": "add_option"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "input",
+          "name": "reps_present_data",
+          "label": "Rep Details",
+          "required": false,
+          "disabled": false,
+          "placeholder": "Enter alphanumeric data",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "visual_inspection",
+      "title": "Visual Inspection",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "visual_inspection_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "Visual Inspection",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser No.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Description a.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Total Affected Area(in cm²) b.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Location Affected c.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Frame station wise affected area(in cm²) d.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "visual_inspection_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "visual_inspection_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Structural defects",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_1_cell_3_structural_defects",
+                  "key": "structural_defects",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_1_cell_4_structural_defects",
+                  "key": "structural_defects",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": true,
+                  "lookupKey": "structural_defects",
+                  "prefill": true,
+                  "prefillSource": "context.structural_defects"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_1_cell_5_structural_defects",
+                  "key": "structural_defects",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "visual_inspection_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "visual_inspection_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Rust marks(scattered/ localized)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_2_cell_3_rust_marks",
+                  "key": "rust_marks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_2_cell_4_rust_marks",
+                  "key": "rust_marks",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": true,
+                  "lookupKey": "rust_marks",
+                  "prefill": true,
+                  "prefillSource": "context.rust_marks"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_2_cell_5_rust_marks",
+                  "key": "rust_marks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "visual_inspection_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "visual_inspection_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Pitting (scattered/ localized)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_3_cell_3_pitting",
+                  "key": "pitting",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_3_cell_4_pitting",
+                  "key": "pitting",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": true,
+                  "lookupKey": "pitting",
+                  "prefill": true,
+                  "prefillSource": "context.pitting"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_3_cell_5_pitting",
+                  "key": "pitting",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "visual_inspection_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "visual_inspection_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "4",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Paint blisters",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_4_cell_3_paint_blisters",
+                  "key": "paint_blisters",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_4_cell_4_paint_blisters",
+                  "key": "paint_blisters",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": true,
+                  "lookupKey": "paint_blisters",
+                  "prefill": true,
+                  "prefillSource": "context.paint_blisters"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_4_cell_5_paint_blisters",
+                  "key": "paint_blisters",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "visual_inspection_matrix_1_row_5",
+              "cells": [
+                {
+                  "_id": "visual_inspection_matrix_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "5",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Burn spots",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_5_cell_3_burn_spots",
+                  "key": "burn_spots",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_5_cell_4_burn_spots",
+                  "key": "burn_spots",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": true,
+                  "lookupKey": "burn_spots",
+                  "prefill": true,
+                  "prefillSource": "context.burn_spots"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_5_cell_5_burn_spots",
+                  "key": "burn_spots",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "visual_inspection_matrix_1_row_6",
+              "cells": [
+                {
+                  "_id": "visual_inspection_matrix_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "6",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_6_cell_2_static",
+                  "type": "label",
+                  "value": "Scratch marks/ dents",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_6_cell_3_scratch_marks",
+                  "key": "scratch_marks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_6_cell_4_scratch_marks",
+                  "key": "scratch_marks",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": true,
+                  "lookupKey": "scratch_marks",
+                  "prefill": true,
+                  "prefillSource": "context.scratch_marks"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_6_cell_5_scratch_marks",
+                  "key": "scratch_marks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "visual_inspection_matrix_1_row_7",
+              "cells": [
+                {
+                  "_id": "visual_inspection_matrix_1_row_7_cell_1_static",
+                  "type": "serial",
+                  "value": "7",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_7_cell_2_static",
+                  "type": "label",
+                  "value": "Paint peeling-off/ flaking-off",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_7_cell_3_paint_peeling",
+                  "key": "paint_peeling",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_7_cell_4_paint_peeling",
+                  "key": "paint_peeling",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": true,
+                  "lookupKey": "paint_peeling",
+                  "prefill": true,
+                  "prefillSource": "context.paint_peeling"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_7_cell_5_paint_peeling",
+                  "key": "paint_peeling",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "visual_inspection_matrix_1_row_8",
+              "cells": [
+                {
+                  "_id": "visual_inspection_matrix_1_row_8_cell_1_static",
+                  "type": "serial",
+                  "value": "8",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_8_cell_2_static",
+                  "type": "label",
+                  "value": "Loose adhesion of paint film",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_8_cell_3_loose_adhesion",
+                  "key": "loose_adhesion",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_8_cell_4_loose_adhesion",
+                  "key": "loose_adhesion",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": true,
+                  "lookupKey": "loose_adhesion",
+                  "prefill": true,
+                  "prefillSource": "context.loose_adhesion"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_8_cell_5_loose_adhesion",
+                  "key": "loose_adhesion",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "visual_inspection_matrix_1_row_9",
+              "cells": [
+                {
+                  "_id": "visual_inspection_matrix_1_row_9_cell_1_static",
+                  "type": "serial",
+                  "value": "9",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_9_cell_2_static",
+                  "type": "label",
+                  "value": "Paint cracking",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_9_cell_3_paint_cracking",
+                  "key": "paint_cracking",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_9_cell_4_paint_cracking",
+                  "key": "paint_cracking",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": true,
+                  "lookupKey": "paint_cracking",
+                  "prefill": true,
+                  "prefillSource": "context.paint_cracking"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_9_cell_5_paint_cracking",
+                  "key": "paint_cracking",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "visual_inspection_matrix_1_row_10",
+              "cells": [
+                {
+                  "_id": "visual_inspection_matrix_1_row_10_cell_1_static",
+                  "type": "serial",
+                  "value": "10",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_10_cell_2_static",
+                  "type": "label",
+                  "value": "Paint chipped-off",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_10_cell_3_paint_chipped",
+                  "key": "paint_chipped",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_10_cell_4_paint_chipped",
+                  "key": "paint_chipped",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": true,
+                  "lookupKey": "paint_chipped",
+                  "prefill": true,
+                  "prefillSource": "context.paint_chipped"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_10_cell_5_paint_chipped",
+                  "key": "paint_chipped",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "visual_inspection_matrix_1_row_11",
+              "cells": [
+                {
+                  "_id": "visual_inspection_matrix_1_row_11_cell_1_static",
+                  "type": "serial",
+                  "value": "11",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_11_cell_2_static",
+                  "type": "label",
+                  "value": "Undulations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_11_cell_3_undulations",
+                  "key": "undulations",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_11_cell_4_undulations",
+                  "key": "undulations",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": true,
+                  "lookupKey": "undulations",
+                  "prefill": true,
+                  "prefillSource": "context.undulations"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_11_cell_5_undulations",
+                  "key": "undulations",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "visual_inspection_matrix_1_row_12",
+              "cells": [
+                {
+                  "_id": "visual_inspection_matrix_1_row_12_cell_1_static",
+                  "type": "serial",
+                  "value": "12",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_12_cell_2_static",
+                  "type": "label",
+                  "value": "Patch repairs undertaken by ND(Mbi)/SS",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_12_cell_3_patch_repairs",
+                  "key": "patch_repairs",
+                  "type": "radio",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_12_cell_4_patch_repairs",
+                  "key": "patch_repairs",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "visual_inspection_matrix_1_row_13",
+              "cells": [
+                {
+                  "_id": "visual_inspection_matrix_1_row_13_cell_1_static",
+                  "type": "serial",
+                  "value": "13",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_13_cell_2_static",
+                  "type": "label",
+                  "value": "Any other observation",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_13_cell_3_any_other_observation",
+                  "key": "any_other_observation",
+                  "type": "radio",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "visual_inspection_matrix_1_row_13_cell_4_any_other_observation",
+                  "key": "any_other_observation",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "friction_test_readings",
+      "title": "Friction Test Readings",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "friction_test_readings_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "Friction coefficient readings were recorded at numeric locations on Helo Deck/ Flight Deck in vicinity of helo landing/ contact points. Average deck friction coefficient readings are as follows: -",
+          "topHeaders": [
+            [
+              {
+                "label": "Condition Limiting Values",
+                "colspan": 1,
+                "rowspan": 2,
+                "align": "center"
+              },
+              {
+                "label": "Frame Station - Helo Deck/ Flight Deck",
+                "colspan": 9,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ],
+            [
+              {
+                "label": "209 (P)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "209 (CL)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "209 (S)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "214(P)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "214(CL)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "214(S)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "218(P)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "218(CL)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "218(S)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "friction_test_readings_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "friction_test_readings_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "Wet (≥ 0.60)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_1_cell_2_friction_wet_209p",
+                  "key": "friction_wet_209p",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_1_cell_3_friction_wet_209cl",
+                  "key": "friction_wet_209cl",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_1_cell_4_friction_wet_209s",
+                  "key": "friction_wet_209s",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_1_cell_5_friction_wet_214p",
+                  "key": "friction_wet_214p",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_1_cell_6_friction_wet_214cl",
+                  "key": "friction_wet_214cl",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_1_cell_7_friction_wet_214s",
+                  "key": "friction_wet_214s",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_1_cell_8_friction_wet_218p",
+                  "key": "friction_wet_218p",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_1_cell_9_friction_wet_218cl",
+                  "key": "friction_wet_218cl",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_1_cell_10_friction_wet_218s",
+                  "key": "friction_wet_218s",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "friction_test_readings_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "friction_test_readings_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "Oily (≥ 0.30)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_2_cell_2_friction_oily_209p",
+                  "key": "friction_oily_209p",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_2_cell_3_friction_oily_209cl",
+                  "key": "friction_oily_209cl",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_2_cell_4_friction_oily_209s",
+                  "key": "friction_oily_209s",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_2_cell_5_friction_oily_214p",
+                  "key": "friction_oily_214p",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_2_cell_6_friction_oily_214cl",
+                  "key": "friction_oily_214cl",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_2_cell_7_friction_oily_214s",
+                  "key": "friction_oily_214s",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_2_cell_8_friction_oily_218p",
+                  "key": "friction_oily_218p",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_2_cell_9_friction_oily_218cl",
+                  "key": "friction_oily_218cl",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "friction_test_readings_matrix_1_row_2_cell_10_friction_oily_218s",
+                  "key": "friction_oily_218s",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "additional_information",
+      "title": "Additional Information",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "select",
+          "name": "overall_remarks",
+          "label": "Overall Remarks",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select --",
+              "value": ""
+            },
+            {
+              "label": "SAT",
+              "value": "SAT"
+            },
+            {
+              "label": "SAT with Observation",
+              "value": "SAT_with_Observation"
+            },
+            {
+              "label": "UNSAT",
+              "value": "UNSAT"
+            }
+          ],
+          "isDynamic": false
+        }
+      ],
+      "tables": []
+    }
+  ]
+}

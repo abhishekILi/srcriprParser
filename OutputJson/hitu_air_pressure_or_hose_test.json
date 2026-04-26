@@ -1,0 +1,772 @@
+{
+  "formId": "air_pressure_or_hose_test",
+  "title": "AIR PRESSURE TEST / HOSE TEST",
+  "sourceFile": "air_pressure_or_hose_test.html",
+  "sections": [
+    {
+      "id": "trial_details",
+      "title": "Trial Details",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "select",
+          "name": "meta_class",
+          "label": "Class of Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Class --",
+              "value": ""
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "select",
+          "name": "meta_ship",
+          "label": "Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Ship --",
+              "value": ""
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "date",
+          "name": "meta_date",
+          "label": "Date of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "select",
+          "name": "meta_place",
+          "label": "Place of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Place --",
+              "value": ""
+            },
+            {
+              "label": "Mumbai",
+              "value": "Mumbai"
+            },
+            {
+              "label": "Visakhapatnam",
+              "value": "Visakhapatnam"
+            },
+            {
+              "label": "Kochi",
+              "value": "Kochi"
+            },
+            {
+              "label": "Karwar",
+              "value": "Karwar"
+            },
+            {
+              "label": "Sri Vijayapuram",
+              "value": "Sri Vijayapuram"
+            },
+            {
+              "label": "Porbandar",
+              "value": "Porbandar"
+            },
+            {
+              "label": "Okha",
+              "value": "Okha"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "select",
+          "name": "meta_occasion",
+          "label": "Occasion for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Occasion --",
+              "value": ""
+            },
+            {
+              "label": "Pre-Refit Trials",
+              "value": "Pre-Refit Trials"
+            },
+            {
+              "label": "End of Refit Trials",
+              "value": "End of Refit Trials"
+            },
+            {
+              "label": "Surprise Checks",
+              "value": "Surprise Checks"
+            },
+            {
+              "label": "As per APT Cycle",
+              "value": "As per APT Cycle"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "textarea",
+          "name": "pc_remarks_3",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "rows": 1
+        },
+        {
+          "type": "date",
+          "name": "meta_authority_date",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "input",
+          "name": "meta_authority_pdf",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "apt_hose_test_parameters",
+      "title": "APT / Hose Test Parameters",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "apt_hose_test_parameters_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "APT / Hose Test Parameters",
+          "topHeaders": [
+            [
+              {
+                "label": "Sera.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Descriptionb.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarksc.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "apt_hose_test_parameters_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Type of test",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_1_cell_3_apt_1_rem",
+                  "key": "apt_1_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter type of test",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "apt_hose_test_parameters_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Reference document",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_2_cell_3_apt_2_rem",
+                  "key": "apt_2_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter reference document",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "apt_hose_test_parameters_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Cluster No",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_3_cell_3_apt_3_rem",
+                  "key": "apt_3_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter cluster number ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "apt_hose_test_parameters_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "4",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Compartments located within",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_4_cell_3_apt_4_rem",
+                  "key": "apt_4_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter compartments located",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "apt_hose_test_parameters_matrix_1_row_5",
+              "cells": [
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "5",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Frame station",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_5_cell_3_apt_5_rem",
+                  "key": "apt_5_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter frame station ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "apt_hose_test_parameters_matrix_1_row_6",
+              "cells": [
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "6",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_6_cell_2_static",
+                  "type": "label",
+                  "value": "ITP location",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_6_cell_3_apt_6_rem",
+                  "key": "apt_6_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter ITP location",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "apt_hose_test_parameters_matrix_1_row_7",
+              "cells": [
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_7_cell_1_static",
+                  "type": "serial",
+                  "value": "7",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_7_cell_2_static",
+                  "type": "label",
+                  "value": "Test pressure",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_7_cell_3_apt_7_rem",
+                  "key": "apt_7_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter test pressure",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "apt_hose_test_parameters_matrix_1_row_8",
+              "cells": [
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_8_cell_1_static",
+                  "type": "serial",
+                  "value": "8",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_8_cell_2_static",
+                  "type": "label",
+                  "value": "Last Test date",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_8_cell_3_apt_8_rem",
+                  "key": "apt_8_rem",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "apt_hose_test_parameters_matrix_1_row_9",
+              "cells": [
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_9_cell_1_static",
+                  "type": "serial",
+                  "value": "9",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_9_cell_2_static",
+                  "type": "label",
+                  "value": "Adjacent compartments",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_9_cell_3_apt_9_fwd",
+                  "key": "apt_9_fwd",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Forward compartment",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "apt_hose_test_parameters_matrix_1_row_10",
+              "cells": [
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_10_cell_1_static",
+                  "type": "serial",
+                  "value": "10",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_10_cell_2_static",
+                  "type": "label",
+                  "value": "Date of test",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_10_cell_3_apt_10_rem",
+                  "key": "apt_10_rem",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "apt_hose_test_parameters_matrix_1_row_11",
+              "cells": [
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_11_cell_1_static",
+                  "type": "serial",
+                  "value": "11",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_11_cell_2_static",
+                  "type": "label",
+                  "value": "Drop of Pressure",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_11_cell_3_apt_11_type",
+                  "key": "apt_11_type",
+                  "type": "radio",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "(A) Standard Compartment",
+                      "value": "A"
+                    },
+                    {
+                      "label": "(B) Machinery Compartment",
+                      "value": "B"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "apt_hose_test_parameters_matrix_1_row_12",
+              "cells": [
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_12_cell_1_static",
+                  "type": "serial",
+                  "value": "12",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_12_cell_2_static",
+                  "type": "label",
+                  "value": "Preparation prior APT",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_12_cell_3_apt_12_rem",
+                  "key": "apt_12_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 3,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter preparation details",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "apt_hose_test_parameters_matrix_1_row_13",
+              "cells": [
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_13_cell_1_static",
+                  "type": "serial",
+                  "value": "13",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_13_cell_2_static",
+                  "type": "label",
+                  "value": "Ty blanking",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_13_cell_3_apt_13_rem",
+                  "key": "apt_13_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 3,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter Ty blanking details",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "apt_hose_test_parameters_matrix_1_row_14",
+              "cells": [
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_14_cell_1_static",
+                  "type": "serial",
+                  "value": "14",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_14_cell_2_static",
+                  "type": "label",
+                  "value": "Observations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_14_cell_3_apt_14_rem",
+                  "key": "apt_14_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 3,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter observations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "apt_hose_test_parameters_matrix_1_row_15",
+              "cells": [
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_15_cell_1_static",
+                  "type": "serial",
+                  "value": "15",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_15_cell_2_static",
+                  "type": "label",
+                  "value": "Recommendations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_15_cell_3_apt_15_rem",
+                  "key": "apt_15_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 3,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter recommendations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "apt_hose_test_parameters_matrix_1_row_16",
+              "cells": [
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_16_cell_1_static",
+                  "type": "serial",
+                  "value": "16",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_16_cell_2_static",
+                  "type": "label",
+                  "value": "Overall Status",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "apt_hose_test_parameters_matrix_1_row_16_cell_3_apt_16_rem",
+                  "key": "apt_16_rem",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with TY blanking",
+                      "value": "SAT_TY"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    }
+  ]
+}

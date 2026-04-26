@@ -1,0 +1,502 @@
+{
+  "formId": "float_worthiness_sub",
+  "title": "Float Worthiness — In Submarines",
+  "sourceFile": "float_worthiness_sub.html",
+  "sections": [
+    {
+      "id": "trial_information",
+      "title": "Trial Information",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "select",
+          "name": "fw_class",
+          "label": "Class of Submarine",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "CMMS Linked Class",
+              "value": "CMMS_LINKED"
+            },
+            {
+              "label": "Foreign Visiting Class",
+              "value": "FOREIGN"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "input",
+          "name": "fw_class_foreign",
+          "label": "Class of Submarine",
+          "required": false,
+          "disabled": false,
+          "placeholder": "Enter foreign class",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "select",
+          "name": "fw_submarine",
+          "label": "Submarine",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "CMMS Linked Submarine",
+              "value": "CMMS_LINKED"
+            },
+            {
+              "label": "Foreign Visiting Submarine",
+              "value": "FOREIGN"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "input",
+          "name": "fw_submarine_foreign",
+          "label": "Submarine",
+          "required": false,
+          "disabled": false,
+          "placeholder": "Enter foreign submarine name",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "date",
+          "name": "fw_trial_date",
+          "label": "Date of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "select",
+          "name": "fw_trial_place",
+          "label": "Place of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Mumbai",
+              "value": "Mumbai"
+            },
+            {
+              "label": "Visakhapatnam",
+              "value": "Visakhapatnam"
+            },
+            {
+              "label": "Kochi",
+              "value": "Kochi"
+            },
+            {
+              "label": "Karwar",
+              "value": "Karwar"
+            },
+            {
+              "label": "Sri Vijayapuram",
+              "value": "Sri Vijayapuram"
+            },
+            {
+              "label": "Porbandar",
+              "value": "Porbandar"
+            },
+            {
+              "label": "Okha",
+              "value": "Okha"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "input",
+          "name": "fw_authority_text",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "Alphanumeric details",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "date",
+          "name": "fw_authority_date",
+          "label": "fw_authority_date",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "input",
+          "name": "fw_authority_doc",
+          "label": "fw_authority_doc",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "float_worthiness_checks",
+      "title": "Float Worthiness Checks",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "float_worthiness_checks_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "Float Worthiness Checks",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser No.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Compartment / Location / Equipment (a.)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observations (b.)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarks (c.)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "float_worthiness_checks_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "float_worthiness_checks_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "Visual Inspection of Casing Locations",
+                  "colspan": 4,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "float_worthiness_checks_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "float_worthiness_checks_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "float_worthiness_checks_matrix_1_row_2_cell_2_fw_1_location",
+                  "key": "fw_1_location",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select Location--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Casing Hatch Area",
+                      "value": "Casing Hatch Area"
+                    },
+                    {
+                      "label": "Forward Casing",
+                      "value": "Forward Casing"
+                    },
+                    {
+                      "label": "Aft Casing",
+                      "value": "Aft Casing"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "float_worthiness_checks_matrix_1_row_2_cell_3_fw_1_obs",
+                  "key": "fw_1_obs",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "float_worthiness_checks_matrix_1_row_2_cell_4_fw_1_rem",
+                  "key": "fw_1_rem",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "float_worthiness_checks_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "float_worthiness_checks_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "Internal Underwater Compartment",
+                  "colspan": 4,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "float_worthiness_checks_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "float_worthiness_checks_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "float_worthiness_checks_matrix_1_row_4_cell_2_fw_2_compartment_",
+                  "key": "fw_2_compartment[]",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select Compartment--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Internal Compartment 1",
+                      "value": "Internal Compartment 1"
+                    },
+                    {
+                      "label": "Internal Compartment 2",
+                      "value": "Internal Compartment 2"
+                    },
+                    {
+                      "label": "Internal Compartment 3",
+                      "value": "Internal Compartment 3"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "float_worthiness_checks_matrix_1_row_4_cell_3_fw_2_obs_",
+                  "key": "fw_2_obs[]",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "float_worthiness_checks_matrix_1_row_4_cell_4_fw_2_rem_",
+                  "key": "fw_2_rem[]",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "float_worthiness_checks_matrix_1_row_5",
+              "cells": [
+                {
+                  "_id": "float_worthiness_checks_matrix_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "External Underwater Compartment",
+                  "colspan": 4,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "float_worthiness_checks_matrix_1_row_6",
+              "cells": [
+                {
+                  "_id": "float_worthiness_checks_matrix_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "float_worthiness_checks_matrix_1_row_6_cell_2_fw_3_compartment_",
+                  "key": "fw_3_compartment[]",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select Compartment--",
+                      "value": ""
+                    },
+                    {
+                      "label": "External Compartment 1",
+                      "value": "External Compartment 1"
+                    },
+                    {
+                      "label": "External Compartment 2",
+                      "value": "External Compartment 2"
+                    },
+                    {
+                      "label": "External Compartment 3",
+                      "value": "External Compartment 3"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "float_worthiness_checks_matrix_1_row_6_cell_3_fw_3_obs_",
+                  "key": "fw_3_obs[]",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "float_worthiness_checks_matrix_1_row_6_cell_4_fw_3_rem_",
+                  "key": "fw_3_rem[]",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    }
+  ]
+}

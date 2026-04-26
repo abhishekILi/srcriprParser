@@ -1,0 +1,1305 @@
+{
+  "formId": "inspection_of_fwd_and_aft_battery_pits",
+  "title": "INSPECTION OF FWD AND AFT BATTERY PITS – IN SUBMARINES",
+  "sourceFile": "inspection_of_FWD_and_AFT_battery_pits.html",
+  "sections": [
+    {
+      "id": "section_1",
+      "title": "Section 1",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "select",
+          "name": "meta_class",
+          "label": "Class of Submarine",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Class --",
+              "value": ""
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "select",
+          "name": "meta_ship",
+          "label": "Submarine",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Submarine --",
+              "value": ""
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "date",
+          "name": "meta_date",
+          "label": "Date of Conduct of Trials / Inspection",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "select",
+          "name": "meta_place",
+          "label": "Place of Conduct of Trials / Inspection",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Place --",
+              "value": ""
+            },
+            {
+              "label": "Mumbai",
+              "value": "Mumbai"
+            },
+            {
+              "label": "Visakhapatnam",
+              "value": "Visakhapatnam"
+            },
+            {
+              "label": "Kochi",
+              "value": "Kochi"
+            },
+            {
+              "label": "Karwar",
+              "value": "Karwar"
+            },
+            {
+              "label": "Sri Vijayapuram",
+              "value": "Sri Vijayapuram"
+            },
+            {
+              "label": "Porbandar",
+              "value": "Porbandar"
+            },
+            {
+              "label": "Okha",
+              "value": "Okha"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "textarea",
+          "name": "meta_authority",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "rows": 1
+        },
+        {
+          "type": "date",
+          "name": "meta_authority_date",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "input",
+          "name": "meta_authority_pdf",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "select",
+          "name": "meta_occasion",
+          "label": "Occasion",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Occasion --",
+              "value": ""
+            },
+            {
+              "label": "E-AMP",
+              "value": "E-AMP"
+            },
+            {
+              "label": "SR",
+              "value": "SR"
+            },
+            {
+              "label": "NR",
+              "value": "NR"
+            },
+            {
+              "label": "MR",
+              "value": "MR"
+            },
+            {
+              "label": "Post removal of Batteries",
+              "value": "Post removal of Batteries"
+            },
+            {
+              "label": "Others",
+              "value": "Others"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "textarea",
+          "name": "meta_reps",
+          "label": "Reps Present",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "rows": 1
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "section_2",
+      "title": "Section 2",
+      "sectionType": "hybrid",
+      "fields": [],
+      "tables": [
+        {
+          "id": "section_2_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "Section 2",
+          "topHeaders": [
+            [
+              {
+                "label": "Location",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observations / Status",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "section_2_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_1_cell_1_fwd_location_select",
+                  "key": "fwd_location_select",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "Fwd Battery Pits",
+                      "value": "Fwd Battery Pits "
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "section_2_matrix_1_row_1_cell_2_fwd_obs_status",
+                  "key": "fwd_obs_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "No specific defects observed.",
+                      "value": "no_defects"
+                    },
+                    {
+                      "label": "Observations",
+                      "value": "observations"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "section_2_matrix_1_row_1_cell_3_fwd_obs_status",
+                  "key": "fwd_obs_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "No specific defects observed.",
+                      "value": "no_defects"
+                    },
+                    {
+                      "label": "Observations",
+                      "value": "observations"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "section_2_matrix_1_row_1_cell_4_static",
+                  "type": "label",
+                  "value": "Paint Scheme",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_1_cell_5_fwd_paint_scheme",
+                  "key": "fwd_paint_scheme",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "EP 1",
+                      "value": "EP 1"
+                    },
+                    {
+                      "label": "EP 2",
+                      "value": "EP 2"
+                    },
+                    {
+                      "label": "V-61",
+                      "value": "V-61"
+                    },
+                    {
+                      "label": "SCI 050806",
+                      "value": "SCI 050806"
+                    },
+                    {
+                      "label": "Other",
+                      "value": "Other"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "section_2_matrix_1_row_1_cell_6_static",
+                  "type": "label",
+                  "value": "Average DFT",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_1_cell_7_fwd_dft_kalvari",
+                  "key": "fwd_dft_kalvari",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Less than 270",
+                      "value": "Less than 270"
+                    },
+                    {
+                      "label": "Equal to or More than 270",
+                      "value": "Equal to or More than 270"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "section_2_matrix_1_row_1_cell_8_static",
+                  "type": "label",
+                  "value": "Overall Condition",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_1_cell_9_fwd_overall_cond",
+                  "key": "fwd_overall_cond",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with observation",
+                      "value": "SAT_OBS"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_2_cell_1_fwd_obs_status",
+                  "key": "fwd_obs_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "No specific defects observed.",
+                      "value": "no_defects"
+                    },
+                    {
+                      "label": "Observations",
+                      "value": "observations"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "Paint Scheme",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_3_cell_2_fwd_paint_scheme",
+                  "key": "fwd_paint_scheme",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "EP 1",
+                      "value": "EP 1"
+                    },
+                    {
+                      "label": "EP 2",
+                      "value": "EP 2"
+                    },
+                    {
+                      "label": "V-61",
+                      "value": "V-61"
+                    },
+                    {
+                      "label": "SCI 050806",
+                      "value": "SCI 050806"
+                    },
+                    {
+                      "label": "Other",
+                      "value": "Other"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "Average DFT",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_4_cell_2_fwd_dft_kalvari",
+                  "key": "fwd_dft_kalvari",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Less than 270",
+                      "value": "Less than 270"
+                    },
+                    {
+                      "label": "Equal to or More than 270",
+                      "value": "Equal to or More than 270"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_5",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "Overall Condition",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_5_cell_2_fwd_overall_cond",
+                  "key": "fwd_overall_cond",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with observation",
+                      "value": "SAT_OBS"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_6",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_6_cell_1_aft_location_select",
+                  "key": "aft_location_select",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "Aft Battery Pits",
+                      "value": "Aft Battery Pits"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "section_2_matrix_1_row_6_cell_2_aft_obs_status",
+                  "key": "aft_obs_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "No specific defects observed.",
+                      "value": "no_defects"
+                    },
+                    {
+                      "label": "Observations",
+                      "value": "observations"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "section_2_matrix_1_row_6_cell_3_aft_obs_status",
+                  "key": "aft_obs_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "No specific defects observed.",
+                      "value": "no_defects"
+                    },
+                    {
+                      "label": "Observations",
+                      "value": "observations"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "section_2_matrix_1_row_6_cell_4_static",
+                  "type": "label",
+                  "value": "Paint Scheme",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_6_cell_5_aft_paint_scheme",
+                  "key": "aft_paint_scheme",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "EP 1",
+                      "value": "EP 1"
+                    },
+                    {
+                      "label": "EP 2",
+                      "value": "EP 2"
+                    },
+                    {
+                      "label": "V-61",
+                      "value": "V-61"
+                    },
+                    {
+                      "label": "SCI 050806",
+                      "value": "SCI 050806"
+                    },
+                    {
+                      "label": "Other",
+                      "value": "Other"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "section_2_matrix_1_row_6_cell_6_static",
+                  "type": "label",
+                  "value": "Average DFT",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_6_cell_7_aft_dft_kalvari",
+                  "key": "aft_dft_kalvari",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Less than 270",
+                      "value": "Less than 270"
+                    },
+                    {
+                      "label": "Equal to or More than 270",
+                      "value": "Equal to or More than 270"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "section_2_matrix_1_row_6_cell_8_static",
+                  "type": "label",
+                  "value": "Overall Condition",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_6_cell_9_aft_overall_cond",
+                  "key": "aft_overall_cond",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with Obs",
+                      "value": "SAT_OBS"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_7",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_7_cell_1_aft_obs_status",
+                  "key": "aft_obs_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "No specific defects observed.",
+                      "value": "no_defects"
+                    },
+                    {
+                      "label": "Observations",
+                      "value": "observations"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_8",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_8_cell_1_static",
+                  "type": "serial",
+                  "value": "Paint Scheme",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_8_cell_2_aft_paint_scheme",
+                  "key": "aft_paint_scheme",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "EP 1",
+                      "value": "EP 1"
+                    },
+                    {
+                      "label": "EP 2",
+                      "value": "EP 2"
+                    },
+                    {
+                      "label": "V-61",
+                      "value": "V-61"
+                    },
+                    {
+                      "label": "SCI 050806",
+                      "value": "SCI 050806"
+                    },
+                    {
+                      "label": "Other",
+                      "value": "Other"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_9",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_9_cell_1_static",
+                  "type": "serial",
+                  "value": "Average DFT",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_9_cell_2_aft_dft_kalvari",
+                  "key": "aft_dft_kalvari",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Less than 270",
+                      "value": "Less than 270"
+                    },
+                    {
+                      "label": "Equal to or More than 270",
+                      "value": "Equal to or More than 270"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_10",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_10_cell_1_static",
+                  "type": "serial",
+                  "value": "Overall Condition",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_10_cell_2_aft_overall_cond",
+                  "key": "aft_overall_cond",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with Obs",
+                      "value": "SAT_OBS"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        },
+        {
+          "id": "section_2_matrix_2",
+          "sectionType": "matrixTable",
+          "title": "Section 2",
+          "topHeaders": [],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "section_2_matrix_2_row_1",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_2_row_1_cell_1_fwd_obs_status",
+                  "key": "fwd_obs_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "No specific defects observed.",
+                      "value": "no_defects"
+                    },
+                    {
+                      "label": "Observations",
+                      "value": "observations"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_2_row_2",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_2_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "Paint Scheme",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_2_row_2_cell_2_fwd_paint_scheme",
+                  "key": "fwd_paint_scheme",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "EP 1",
+                      "value": "EP 1"
+                    },
+                    {
+                      "label": "EP 2",
+                      "value": "EP 2"
+                    },
+                    {
+                      "label": "V-61",
+                      "value": "V-61"
+                    },
+                    {
+                      "label": "SCI 050806",
+                      "value": "SCI 050806"
+                    },
+                    {
+                      "label": "Other",
+                      "value": "Other"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_2_row_3",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_2_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "Average DFT",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_2_row_3_cell_2_fwd_dft_kalvari",
+                  "key": "fwd_dft_kalvari",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Less than 270",
+                      "value": "Less than 270"
+                    },
+                    {
+                      "label": "Equal to or More than 270",
+                      "value": "Equal to or More than 270"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_2_row_4",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_2_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "Overall Condition",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_2_row_4_cell_2_fwd_overall_cond",
+                  "key": "fwd_overall_cond",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with observation",
+                      "value": "SAT_OBS"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        },
+        {
+          "id": "section_2_matrix_3",
+          "sectionType": "matrixTable",
+          "title": "Section 2",
+          "topHeaders": [],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "section_2_matrix_3_row_1",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_3_row_1_cell_1_aft_obs_status",
+                  "key": "aft_obs_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "No specific defects observed.",
+                      "value": "no_defects"
+                    },
+                    {
+                      "label": "Observations",
+                      "value": "observations"
+                    }
+                  ],
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_3_row_2",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_3_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "Paint Scheme",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_3_row_2_cell_2_aft_paint_scheme",
+                  "key": "aft_paint_scheme",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "EP 1",
+                      "value": "EP 1"
+                    },
+                    {
+                      "label": "EP 2",
+                      "value": "EP 2"
+                    },
+                    {
+                      "label": "V-61",
+                      "value": "V-61"
+                    },
+                    {
+                      "label": "SCI 050806",
+                      "value": "SCI 050806"
+                    },
+                    {
+                      "label": "Other",
+                      "value": "Other"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_3_row_3",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_3_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "Average DFT",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_3_row_3_cell_2_aft_dft_kalvari",
+                  "key": "aft_dft_kalvari",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Less than 270",
+                      "value": "Less than 270"
+                    },
+                    {
+                      "label": "Equal to or More than 270",
+                      "value": "Equal to or More than 270"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_3_row_4",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_3_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "Overall Condition",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_3_row_4_cell_2_aft_overall_cond",
+                  "key": "aft_overall_cond",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "SAT with Obs",
+                      "value": "SAT_OBS"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1994 @@
+{
+  "formId": "trial_unit",
+  "title": "HULL INSPECTION & TRIALS UNIT",
+  "sourceFile": "trial_unit.html",
+  "sections": [
+    {
+      "id": "1_intermediate_underwater_hull_inspection_iuwhi",
+      "title": "1. INTERMEDIATE UNDERWATER HULL INSPECTION (IUWHI)",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "select",
+          "name": "ship_class",
+          "label": "Class / Name of Ship *",
+          "required": true,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Naval",
+              "value": "Naval"
+            },
+            {
+              "label": "Commercial",
+              "value": "Commercial"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "date",
+          "name": "date_of_inspection",
+          "label": "Date of Inspection *",
+          "required": true,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "input",
+          "name": "authority_for_inspection",
+          "label": "Authority for Inspection *",
+          "required": true,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "authority_signal_upload",
+          "label": "Upload Authority Signal / Document",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "hitu_inspectors",
+          "label": "HITU's Inspectors *",
+          "required": true,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "2_hull_survey_repairs",
+      "title": "2. Hull Survey & Repairs",
+      "sectionType": "simpleTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "2_hull_survey_repairs_table_1",
+          "sectionType": "simpleTable",
+          "title": "2. Hull Survey & Repairs",
+          "topHeaders": [],
+          "columns": [
+            {
+              "key": "col_1",
+              "label": "Ser",
+              "type": "label",
+              "align": "center"
+            },
+            {
+              "key": "col_2",
+              "label": "Parameter",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_3",
+              "label": "Details / Selection",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_4",
+              "label": "Specific Details",
+              "type": "label",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "_id": "2_hull_survey_repairs_table_1_row_1",
+              "cells": [
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Type of Survey",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_1_cell_3_survey_type",
+                  "key": "survey_type",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Visual",
+                      "value": "Visual"
+                    },
+                    {
+                      "label": "USG",
+                      "value": "USG"
+                    },
+                    {
+                      "label": "Hammer",
+                      "value": "Hammer"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_1_cell_4_survey_type_details",
+                  "key": "survey_type_details",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Specific details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "2_hull_survey_repairs_table_1_row_2",
+              "cells": [
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Doubler / Cold Repair",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_2_cell_3_doubler_cold_repair",
+                  "key": "doubler_cold_repair",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_2_cell_4_doubler_cold_repair_obs",
+                  "key": "doubler_cold_repair_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "2_hull_survey_repairs_table_1_row_3",
+              "cells": [
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Plate Renewal",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_3_cell_3_plate_renewal_location",
+                  "key": "plate_renewal_location",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Location / details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_3_cell_4_plate_renewal_doc",
+                  "key": "plate_renewal_doc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "2_hull_survey_repairs_table_1_row_4",
+              "cells": [
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "d",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Misalignment of Rudders (if any)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_4_cell_3_rudder_misalignment",
+                  "key": "rudder_misalignment",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_4_cell_4_rudder_misalignment_obs",
+                  "key": "rudder_misalignment_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "2_hull_survey_repairs_table_1_row_5",
+              "cells": [
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "e",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Hull Repair in Progress at",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_5_cell_3_hull_repair_progress",
+                  "key": "hull_repair_progress",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "2_hull_survey_repairs_table_1_row_5_cell_4_hull_repair_progress_obs",
+                  "key": "hull_repair_progress_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "3_bilge_keel",
+      "title": "3. Bilge Keel",
+      "sectionType": "simpleTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "3_bilge_keel_table_1",
+          "sectionType": "simpleTable",
+          "title": "3. Bilge Keel",
+          "topHeaders": [],
+          "columns": [
+            {
+              "key": "col_1",
+              "label": "Ser",
+              "type": "label",
+              "align": "center"
+            },
+            {
+              "key": "col_2",
+              "label": "Parameter",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_3",
+              "label": "Details / Selection",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_4",
+              "label": "Specific Details",
+              "type": "label",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "_id": "3_bilge_keel_table_1_row_1",
+              "cells": [
+                {
+                  "_id": "3_bilge_keel_table_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Type of Bilge Keel",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_1_cell_3_bilge_keel_type",
+                  "key": "bilge_keel_type",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Box Type",
+                      "value": "Box type"
+                    },
+                    {
+                      "label": "Flat Plate",
+                      "value": "Flat Plate"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_1_cell_4_bilge_keel_details",
+                  "key": "bilge_keel_details",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Specific details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "3_bilge_keel_table_1_row_2",
+              "cells": [
+                {
+                  "_id": "3_bilge_keel_table_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Survey Undertaken",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_2_cell_3_bilge_survey_undertaken",
+                  "key": "bilge_survey_undertaken",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_2_cell_4_bilge_survey_obs",
+                  "key": "bilge_survey_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "3_bilge_keel_table_1_row_3",
+              "cells": [
+                {
+                  "_id": "3_bilge_keel_table_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Plate Renewal Undertaken at",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_3_cell_3_bilge_plate_renewal",
+                  "key": "bilge_plate_renewal",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_3_cell_4_bilge_plate_renewal_obs",
+                  "key": "bilge_plate_renewal_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe location / details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "3_bilge_keel_table_1_row_4",
+              "cells": [
+                {
+                  "_id": "3_bilge_keel_table_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "d",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "NDT Undertaken in Way of Hot Work Locations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_4_cell_3_bilge_ndt",
+                  "key": "bilge_ndt",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Submitted",
+                      "value": "Submitted"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_4_cell_4_bilge_ndt_doc",
+                  "key": "bilge_ndt_doc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "3_bilge_keel_table_1_row_5",
+              "cells": [
+                {
+                  "_id": "3_bilge_keel_table_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "e",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Pressure Test Certificate",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_5_cell_3_pressure_test_cert",
+                  "key": "pressure_test_cert",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Submitted",
+                      "value": "Submitted"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_5_cell_4_pressure_test_cert_doc",
+                  "key": "pressure_test_cert_doc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "3_bilge_keel_table_1_row_6",
+              "cells": [
+                {
+                  "_id": "3_bilge_keel_table_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "f",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_6_cell_2_static",
+                  "type": "label",
+                  "value": "QC Certificate",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_6_cell_3_qc_certificate",
+                  "key": "qc_certificate",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Submitted",
+                      "value": "Submitted"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "3_bilge_keel_table_1_row_6_cell_4_qc_cert_doc",
+                  "key": "qc_cert_doc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "4_test_undertaken_to_prove_the_efficacy_of_hull_repairs",
+      "title": "4. Test Undertaken to Prove the Efficacy of Hull Repairs",
+      "sectionType": "simpleTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "4_test_undertaken_to_prove_the_efficacy_of_hull_repairs_table_1",
+          "sectionType": "simpleTable",
+          "title": "4. Test Undertaken to Prove the Efficacy of Hull Repairs",
+          "topHeaders": [],
+          "columns": [
+            {
+              "key": "col_1",
+              "label": "Ser",
+              "type": "label",
+              "align": "center"
+            },
+            {
+              "key": "col_2",
+              "label": "Parameter",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_3",
+              "label": "Details / Selection",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_4",
+              "label": "Specific Details",
+              "type": "label",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "_id": "4_test_undertaken_to_prove_the_efficacy_of_hull_repairs_table_1_row_1",
+              "cells": [
+                {
+                  "_id": "4_test_undertaken_to_prove_the_efficacy_of_hull_repairs_table_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "4_test_undertaken_to_prove_the_efficacy_of_hull_repairs_table_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Pressure Testing of Tanks in Way of Hot Work",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "4_test_undertaken_to_prove_the_efficacy_of_hull_repairs_table_1_row_1_cell_3_pressure_test_tanks",
+                  "key": "pressure_test_tanks",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Undertaken",
+                      "value": "Undertaken"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "4_test_undertaken_to_prove_the_efficacy_of_hull_repairs_table_1_row_1_cell_4_pressure_test_tanks_obs",
+                  "key": "pressure_test_tanks_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe pending details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "4_test_undertaken_to_prove_the_efficacy_of_hull_repairs_table_1_row_2",
+              "cells": [
+                {
+                  "_id": "4_test_undertaken_to_prove_the_efficacy_of_hull_repairs_table_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "4_test_undertaken_to_prove_the_efficacy_of_hull_repairs_table_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Pressure Testing of Sea Tubes in Way of Hot Work",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "4_test_undertaken_to_prove_the_efficacy_of_hull_repairs_table_1_row_2_cell_3_pressure_test_sea_tubes",
+                  "key": "pressure_test_sea_tubes",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Undertaken",
+                      "value": "Undertaken"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "4_test_undertaken_to_prove_the_efficacy_of_hull_repairs_table_1_row_2_cell_4_pressure_test_sea_tubes_obs",
+                  "key": "pressure_test_sea_tubes_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe pending details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "4_test_undertaken_to_prove_the_efficacy_of_hull_repairs_table_1_row_3",
+              "cells": [
+                {
+                  "_id": "4_test_undertaken_to_prove_the_efficacy_of_hull_repairs_table_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "4_test_undertaken_to_prove_the_efficacy_of_hull_repairs_table_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "NDT Undertaken in Way of Hot Work Locations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "4_test_undertaken_to_prove_the_efficacy_of_hull_repairs_table_1_row_3_cell_3_ndt_hot_work",
+                  "key": "ndt_hot_work",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Undertaken",
+                      "value": "Undertaken"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "4_test_undertaken_to_prove_the_efficacy_of_hull_repairs_table_1_row_3_cell_4_ndt_hot_work_obs",
+                  "key": "ndt_hot_work_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe pending details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "5_checks_on_iccp_system",
+      "title": "5. Checks on ICCP System",
+      "sectionType": "simpleTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "5_checks_on_iccp_system_table_1",
+          "sectionType": "simpleTable",
+          "title": "5. Checks on ICCP System",
+          "topHeaders": [],
+          "columns": [
+            {
+              "key": "col_1",
+              "label": "Ser",
+              "type": "label",
+              "align": "center"
+            },
+            {
+              "key": "col_2",
+              "label": "Parameter",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_3",
+              "label": "Details / Selection",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_4",
+              "label": "Specific Details / Upload",
+              "type": "label",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "_id": "5_checks_on_iccp_system_table_1_row_1",
+              "cells": [
+                {
+                  "_id": "5_checks_on_iccp_system_table_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_checks_on_iccp_system_table_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Dry Dock Checks Completed (SAT / UNSAT)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_checks_on_iccp_system_table_1_row_1_cell_3_iccp_dry_dock_checks",
+                  "key": "iccp_dry_dock_checks",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Completed",
+                      "value": "Completed"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "5_checks_on_iccp_system_table_1_row_1_cell_4_iccp_dry_dock_result",
+                  "key": "iccp_dry_dock_result",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "5_checks_on_iccp_system_table_1_row_2",
+              "cells": [
+                {
+                  "_id": "5_checks_on_iccp_system_table_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_checks_on_iccp_system_table_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "MLAB / WECORS / OEM Report to be Obtained from Ship",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_checks_on_iccp_system_table_1_row_2_cell_3_mlab_wecors_report",
+                  "key": "mlab_wecors_report",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Submitted",
+                      "value": "Submitted"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "5_checks_on_iccp_system_table_1_row_2_cell_4_mlab_wecors_doc",
+                  "key": "mlab_wecors_doc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_checks_on_iccp_system_table_1_row_3",
+              "cells": [
+                {
+                  "_id": "5_checks_on_iccp_system_table_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_checks_on_iccp_system_table_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Inspection of ICCP Cofferdams has been Offered / Cleared by HITU(V)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_checks_on_iccp_system_table_1_row_3_cell_3_iccp_cofferdam",
+                  "key": "iccp_cofferdam",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Cleared",
+                      "value": "Cleared"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "5_checks_on_iccp_system_table_1_row_3_cell_4_iccp_cofferdam_obs",
+                  "key": "iccp_cofferdam_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe pending details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_checks_on_iccp_system_table_1_row_4",
+              "cells": [
+                {
+                  "_id": "5_checks_on_iccp_system_table_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "d",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_checks_on_iccp_system_table_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Filling of NMRL Approved Potting Compound",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_checks_on_iccp_system_table_1_row_4_cell_3_nmrl_potting",
+                  "key": "nmrl_potting",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Undertaken",
+                      "value": "Undertaken"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "5_checks_on_iccp_system_table_1_row_4_cell_4_nmrl_potting_obs",
+                  "key": "nmrl_potting_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe pending details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "6_documents_to_be_submitted",
+      "title": "6. Documents to be Submitted",
+      "sectionType": "simpleTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "6_documents_to_be_submitted_table_1",
+          "sectionType": "simpleTable",
+          "title": "6. Documents to be Submitted",
+          "topHeaders": [],
+          "columns": [
+            {
+              "key": "col_1",
+              "label": "Ser",
+              "type": "label",
+              "align": "center"
+            },
+            {
+              "key": "col_2",
+              "label": "Document",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_3",
+              "label": "Status / Upload",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_4",
+              "label": "Specific Details",
+              "type": "label",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "_id": "6_documents_to_be_submitted_table_1_row_1",
+              "cells": [
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "UW Hull Survey Report",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_1_cell_3_uw_hull_survey_report",
+                  "key": "uw_hull_survey_report",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Submitted",
+                      "value": "Submitted"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_1_cell_4_uw_hull_survey_doc",
+                  "key": "uw_hull_survey_doc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "6_documents_to_be_submitted_table_1_row_2",
+              "cells": [
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Endoscopy Report",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_2_cell_3_endoscopy_report",
+                  "key": "endoscopy_report",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Submitted",
+                      "value": "Submitted"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_2_cell_4_endoscopy_doc",
+                  "key": "endoscopy_doc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "6_documents_to_be_submitted_table_1_row_3",
+              "cells": [
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Internal Hull Survey Report & Renewal Details in Way of Bilge Keel",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_3_cell_3_internal_hull_survey",
+                  "key": "internal_hull_survey",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Submitted",
+                      "value": "Submitted"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_3_cell_4_internal_hull_doc",
+                  "key": "internal_hull_doc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "6_documents_to_be_submitted_table_1_row_4",
+              "cells": [
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "d",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "List of Repair / Renewal Area",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_4_cell_3_repair_renewal_list",
+                  "key": "repair_renewal_list",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Submitted",
+                      "value": "Submitted"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_4_cell_4_repair_renewal_doc",
+                  "key": "repair_renewal_doc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "6_documents_to_be_submitted_table_1_row_5",
+              "cells": [
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "e",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Pressure Test Certificates and NDT Certificates of QC",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_5_cell_3_pressure_ndt_cert",
+                  "key": "pressure_ndt_cert",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Submitted",
+                      "value": "Submitted"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_5_cell_4_pressure_ndt_doc",
+                  "key": "pressure_ndt_doc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "6_documents_to_be_submitted_table_1_row_6",
+              "cells": [
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "f",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_6_cell_2_static",
+                  "type": "label",
+                  "value": "Hose Test Certificate",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_6_cell_3_hose_test_cert",
+                  "key": "hose_test_cert",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Submitted",
+                      "value": "Submitted"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_6_cell_4_hose_test_doc",
+                  "key": "hose_test_doc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "6_documents_to_be_submitted_table_1_row_7",
+              "cells": [
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_7_cell_1_static",
+                  "type": "serial",
+                  "value": "g",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_7_cell_2_static",
+                  "type": "label",
+                  "value": "Dry Dock Checks Report of ICCP System by WECORS and MLAB",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_7_cell_3_iccp_dd_report",
+                  "key": "iccp_dd_report",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Submitted",
+                      "value": "Submitted"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "6_documents_to_be_submitted_table_1_row_7_cell_4_iccp_dd_report_doc",
+                  "key": "iccp_dd_report_doc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "7_defect_rectification_preservation_of_internal_u_w_compartments_tanks",
+      "title": "7. Defect Rectification / Preservation of Internal U/W Compartments / Tanks",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "textarea",
+          "name": "defect_rectification",
+          "label": "defect_rectification",
+          "required": false,
+          "disabled": false,
+          "placeholder": "Enter details of defect rectification / preservation of internal U/W compartments / tanks...",
+          "value": "",
+          "rows": 4
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "8_new_observation",
+      "title": "8. New Observation",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "textarea",
+          "name": "new_observation",
+          "label": "new_observation",
+          "required": false,
+          "disabled": false,
+          "placeholder": "Enter new observations...",
+          "value": "",
+          "rows": 4
+        },
+        {
+          "type": "input",
+          "name": "action_taken_report",
+          "label": "Upload Action Taken / Planned Report submitted by Yard on PUWHI Observations",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "digital_signatures",
+      "title": "Digital Signatures",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "input",
+          "name": "sig_ship_name",
+          "label": "Name",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "sig_ship_rank",
+          "label": "Rank",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "sig_ship_dsg",
+          "label": "Designation",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "sig_ref_name",
+          "label": "Name",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "sig_ref_rank",
+          "label": "Rank",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "sig_ref_dsg",
+          "label": "Designation",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "sig_hitu_name",
+          "label": "Name",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "sig_hitu_rank",
+          "label": "Rank",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "sig_hitu_dsg",
+          "label": "Designation",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "check_off_list_for_intermediate_uw_inspection",
+      "title": "▼ Check-Off List for Intermediate UW Inspection",
+      "sectionType": "hybrid",
+      "fields": [],
+      "tables": []
+    }
+  ]
+}

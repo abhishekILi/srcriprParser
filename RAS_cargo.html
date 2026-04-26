@@ -1,0 +1,1098 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+{% endblock css %}
+
+{% block content %}
+<div class="container-fluid" style="background-color: transparent;">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet light bordered">
+                <div class="portlet-title">
+                    <div class="caption font-green">
+                        <span class="caption-subject bold">RAS/ CARGO WINCH – PORT/ STBD</span>
+                    </div>
+                </div>
+
+                <div class="portlet-body form mt-2 mb-4">
+                    <form method="post" id="ew_system_checks_form">
+                        {% csrf_token %}
+                        <div class="form-body">
+
+                            <!-- ══════════════════════════════════════
+                                HEADER INFORMATION
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <div class="row g-3">
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <select class="form-control" name="ship_class" required>
+                                                <option value="">--Select--</option>
+                                                <option value="Naval">Naval</option>
+                                                <option value="Commercial">Commercial</option>
+                                                {% for ship in ship_options %}
+                                                <option value="{{ ship.value }}">{{ ship.label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            <label class="form_control_1">Class of Ship <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <select class="form-control" name="ship" required>
+                                                <option value="">--Select--</option>
+                                                <option value="INS KOCHI">INS KOCHI</option>
+                                                <option value="INS RANVEER">INS RANVEER</option>
+                                                {% for ship in ship_options %}
+                                                <option value="{{ ship.value }}">{{ ship.label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            <label class="form_control_1">Ship <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <input type="date" class="form-control" name="Date_of_conduct_of_trials" required>
+                                            <label class="form_control_1">Date of conduct of trials <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <select class="form-control" name="place_trail" required>
+                                                <option value="">--Select--</option>
+                                                <option value="Mumbai">Mumbai</option>
+                                                <option value="Visakhapatnam">Visakhapatnam</option>
+                                                <option value="Kochi">Kochi</option>
+                                                <option value="Karwar">Karwar</option>
+                                                <option value="Sri Vijayapuram">Sri Vijayapuram</option>
+                                                <option value="Porbandar">Porbandar</option>
+                                                <option value="Okha">Okha</option>
+                                                {% for ship in ship_options %}
+                                                <option value="{{ ship.value }}">{{ ship.label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            <label class="form_control_1">Place of conduct to Trials <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <select class="form-control" name="occasions_trail" required>
+                                                <option value="">--Select--</option>
+                                                <option value="Pre-Refit Trials">Pre-Refit Trials</option>
+                                                <option value="End of Refit Trials">End of Refit Trials</option>
+                                                <option value="Surprise Checks">Surprise Checks</option>
+                                                {% for ship in ship_options %}
+                                                <option value="{{ ship.value }}">{{ ship.label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            <label class="form_control_1">Occasion for conduct of Trials <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                   
+
+                                     <div class="col-md-4">
+                                                                    <label class="form-label">
+                                                                            Authority for Conduct of Trials
+                                                                    </label>
+                                                                    <!-- Alphanumeric dialogue -->
+                                                                    <textarea class="form-control wrstg-scroll-textarea" name="pc_remarks_3" rows="1" placeholder=" "></textarea>
+                                                                    <!-- DD/MM/YYYY calendar -->
+                                                                    <input type="date" class="form-control mb-1"
+                                                                                                id="meta_authority_date"
+                                                                                                name="meta_authority_date">
+                                                                    <!-- PDF attachment -->
+                                                                    <input type="file" class="form-control"
+                                                                                                id="meta_authority_pdf"
+                                                                                                name="meta_authority_pdf"
+                                                                                                accept="application/pdf">
+                                        </div>
+
+
+
+                                   
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                CHECK LIST
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">CHECK LIST</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl" id="checklist_general_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th style="text-align: center;">Parameter (a)</th>
+                                                <th style="width:22%;">Checks (b)</th>
+                                                <th style="width:18%;">Observation (c)</th>
+                                                <th style="text-align: center;">Remarks (d)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <!-- 1. Type of Winch -->
+                                            <tr>
+                                                <td class="serial-no">1</td>
+                                                <td>Type of Winch</td>
+                                                <td>
+                                                    <select class="form-control" name="type_winch">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Electrical">Electrical</option>
+                                                        <option value="Hydraulic">Hydraulic</option>
+                                                        <option value="Electro-Hydraulic">Electro-Hydraulic</option>
+                                                        <option value="Manual">Manual</option>
+                                                    </select>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="type_winch_obs" rows="1" placeholder=" "></textarea></td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="type_winch_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+
+                                            <!-- 2. Make -->
+                                            <tr>
+                                                <td class="serial-no">2</td>
+                                                <td>Make</td>
+                                                <td>
+                                                    <select class="form-control" name="make">
+                                                        <option value="">--Select--</option>
+                                                        <option value="BHEL">BHEL</option>
+                                                        <option value="L&T">L&T</option>
+                                                        <option value="Rolls-Royce">Rolls-Royce</option>
+                                                        <option value="MacGregor">MacGregor</option>
+                                                        <option value="Rapp Marine">Rapp Marine</option>
+                                                        <option value="TTS Marine">TTS Marine</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="make_obs" rows="1" placeholder=" "></textarea></td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="make_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+
+                                            <!-- 3. Year of Manufacture -->
+                                            <tr>
+                                                <td class="serial-no">3</td>
+                                                <td>Year of Manufacture</td>
+                                                <td>
+                                                    <select class="form-control" name="year_mfg">
+                                                        <option value="">--Select Year--</option>
+                                                        <option>2024</option><option>2023</option><option>2022</option>
+                                                        <option>2021</option><option>2020</option><option>2019</option>
+                                                        <option>2018</option><option>2017</option><option>2016</option>
+                                                        <option>2015</option><option>2014</option><option>2013</option>
+                                                        <option>2012</option><option>2011</option><option>2010</option>
+                                                        <option value="Before 2010">Before 2010</option>
+                                                    </select>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="year_mfg_obs" rows="1" placeholder=" "></textarea></td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="year_mfg_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+
+                                            <!-- 4. Load Testing -->
+                                            <tr>
+                                                <td class="serial-no">4</td>
+                                                <td>Load Testing</td>
+                                                <td>Date of last load test (Not to exceed 27 months)</td>
+                                                <td>
+                                                    <input type="date" class="form-control" name="load_test_date" id="load_test_date" onchange="autoSetLoadTestStatus()">
+                                                </td>
+                                                
+                                                <td>
+                                                    <select class="form-control" name="load_test_status" id="load_test_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 5. Serviceability / Visual Survey -->
+                                            <tr>
+                                                <td class="serial-no">5</td>
+                                                <td>Serviceability Checks / Visual Survey of Rope</td>
+                                                <td>Date of last visual survey (not to exceed 24 months). Check wire rope for wear, corrosion or defects. Length and Dia of rope.</td>
+                                                <td>
+                                                    <input type="date" class="form-control mb-1" name="visual_survey_date" id="visual_survey_date" onchange="autoSetVisualSurveyStatus()">
+                                                </td>
+                                               
+                                                <td>
+                                                    <select class="form-control" name="visual_survey_status" id="visual_survey_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 6. Destruction Test Certificate -->
+                                            <tr>
+                                                <td class="serial-no">6</td>
+                                                <td>Destruction Test Certificate</td>
+                                                <td>Check date of destruction test</td>
+                                                <td>
+                                                    <input type="date" class="form-control mb-1" name="dest_test_date">
+                                                    
+                                                </td>
+                                                
+                                                <td><select class="form-control" name="dest_test_status" onchange="mapSatUnsat(this, 'dest_cert_badge')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select></td>
+                                            </tr>
+
+                                            <!-- 7. Wire Rope -->
+                                            <tr>
+                                                <td class="serial-no">7</td>
+                                                <td>Wire Rope</td>
+                                                <td>Date of fitment (NHQ/DNA Policy NC/Policy/H-104/Equipment dated 09 May 16)</td>
+
+                                                <td>
+                                                    <input type="date" class="form-control mb-1" name="wire_rope_date">
+                                                    
+                                                </td>
+                                                
+                                                <td>
+                                                   
+                                                    <select class="form-control" name="wire_rope_status" onchange="mapSatUnsat(this, 'wire_rope_badge')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 8. Condition of JB / Control -->
+                                            <tr>
+                                                <td class="serial-no" rowspan="3" >8</td>
+                                                <td rowspan="3">Condition of JB / Control</td>
+                                                <td>Electrical hygiene, condition of connector lugs, tightness of electrical cable connections and fasteners</td>
+                                                <td>
+                                                    
+                                                    <select class="form-control mb-1" name="jb_elec" onchange="autoSetJBElecStatus()">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                
+                                                <td>
+                                                    <select class="form-control" name="jb_elec_status" id="jb_elec_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="SAT with obs/UNSAT">SAT with obs/UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            
+                                            <tr>
+                                               
+                                                <td>Status of Switches</td>
+                                                <td>
+                                                    <select class="form-control mb-1" name="switch_status" onchange="autoSetSwitchStatus()">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select></td>
+                                                    
+                                                <td>
+                                                    <select class="form-control" name="switch_status_dropdown" id="switch_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="SAT with obs/UNSAT">SAT with obs/UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                
+                                            <tr>
+                                               
+                                                <td>Status of Indicators</td>
+                                                <td>
+                                                    <select class="form-control" name="indicator_status" onchange="autoSetIndicatorStatus()">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                        
+                                                    </select>
+                                                    
+                                                </td>
+                                                
+                                                <td>
+                                                    <select class="form-control" name="indicator_status_dropdown" id="indicator_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="SAT with obs/UNSAT">SAT with obs/UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 9. Condition of Foundations -->
+                                             <tr>
+                                                <td class="serial-no">9</td>
+                                                <td>Condition of Foundations</td>
+                                                <td>Corrosion / Pitting / Unpainted / Condition of Bond Strap</td>
+                                                <td>
+                                                    <select class="form-control mb-1" name="foundation" onchange="autoSetFoundationStatus()">
+                                                        <option value="">--Select--</option>
+                                                        <option value="No Observation">No Observation</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                    <div id="foundation_obs_box" style="display:none;">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" name="fnd_corrosion" id="fnd_corrosion">
+                                                            <label class="form-check-label" for="fnd_corrosion">Corrosion</label>
+                                                        </div>
+                                                       
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" name="fnd_pitting" id="fnd_pitting">
+                                                            <label class="form-check-label" for="fnd_pitting">Pitting</label>
+                                                        </div>
+                                                        
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" name="fnd_unpainted" id="fnd_unpainted">
+                                                            <label class="form-check-label" for="fnd_unpainted">Unpainted</label>
+                                                        </div>
+                                                        
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" name="fnd_others" id="fnd_others">
+                                                            <label class="form-check-label" for="fnd_others">Others</label>
+                                                        </div>
+                                                       
+                                                    </div>
+                                                </td>
+                                               
+                                                <td>
+                                                    <select class="form-control" name="foundation_status" id="foundation_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                </td>
+                                            </tr> 
+
+                                            <tr>
+                                                <td class="serial-no">10</td>
+                                                <td>Lubrication of Mechanical Part</td>
+                                                <td>Check application of grease on mechanical / moving parts</td>
+                                                <td>
+                                                    <select class="form-control" name="lub_mech" onchange="autoSetLubMechStatus()">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Charged">Charged</option>
+                                                        <option value="Painted">Painted</option>
+                                                        <option value="Choked">Choked</option>
+                                                        <option value="Missing">Missing</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                    <div id="lub_mech_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="lub_mech_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                                
+                                                <td>
+                                                    <select class="form-control" name="lub_mech_status" id="lub_mech_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+
+
+                                            <tr>
+                                                <td class="serial-no">11</td>
+                                                <td>Lubrication Points</td>
+                                                <td>Condition of greasing points, nipples – clean / painted / choked></td>
+                                                <td>
+                                                    <select class="form-control" name="lub_pts" onchange="autoSetLubPtsStatus()">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Charged">Charged</option>
+                                                        <option value="Painted">Painted</option>
+                                                        <option value="Choked">Choked</option>
+                                                        <option value="Missing">Missing</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                    <div id="lub_pts_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="lub_pts_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                                
+                                                <td>
+                                                    <select class="form-control" name="lub_pts_status" id="lub_pts_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 12. Drive -->
+                                            <tr>
+                                                <td class="serial-no">12</td>
+                                                <td>Drive</td>
+                                                <td>Check for excessive noise during operation</td>
+                                                <td>
+                                                    <select class="form-control" name="drive_noise" onchange="autoSetDriveStatus()">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Noise Observed">Noise Observed</option>
+                                                    </select>
+                                                    <div id="drive_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="drive_obs_txt" rows="1" placeholder="Describe noise observation..."></textarea>
+                                                    </div>
+                                                </td>
+                                                
+                                                <td>
+                                                    <select class="form-control" name="drive_status" id="drive_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 13. Limit Switch / Sensor -->
+                                            <tr>
+                                                <td class="serial-no">13</td>
+                                                <td>Limit Switch / Sensor</td>
+                                                <td>Functioning of limit switches / sensor</td>
+                                                <td>
+                                                    <select class="form-control" name="limit_sw" onchange="autoSetLimitSwitchStatus()">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                    <div id="limit_sw_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="limit_sw_obs_txt" rows="1" placeholder="Describe observation..."></textarea>
+                                                    </div>
+                                                </td>
+                                                
+                                                <td>
+                                                    <select class="form-control" name="limit_sw_status" id="limit_sw_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="SAT with obs/UNSAT">SAT with obs/UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 14. Insulation -->
+                                            <tr>
+                                                <td class="serial-no">14</td>
+                                                <td>Insulation</td>
+                                                <td>Motor &gt; 2 M Ohms</td>
+                                                <td>
+                                                    <input type="number" class="form-control" name="insulation_val" step="0.01" min="0" placeholder="Value in M Ohms" onchange="autoSetInsulationStatus()">
+                                                </td>
+                                                
+                                                <td>
+                                                    <select class="form-control" name="insulation_status" id="insulation_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 15. Operational Trials at SWL -->
+                                            <tr>
+                                                <td class="serial-no">15</td>
+                                                <td>Operational Trials at SWL</td>
+                                                <td>Lifting / Lowering – Electrical / Hydraulic mode</td>
+                                                <td>
+                                                    <select class="form-control" name="op_trials" onchange="autoSetOpTrialsStatus()">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Nil">Nil</option>
+                                                        <option value="Observation">Observation</option>
+                                                    </select>
+                                                    <div id="op_trials_obs_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mt-1" name="op_trials_obs_txt" rows="1" placeholder="Describe observation..."></textarea>
+                                                    </div>
+                                                </td>
+                                                
+                                                <td>
+                                                    <select class="form-control" name="op_trials_status" id="op_trials_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="SAT with obs/UNSAT">SAT with obs/UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <!-- ── CBPM SECTION HEADER ── -->
+                                            <tr class="group-header-row">
+                                                <td colspan="5" class="group-header-cell text-uppercase font-weight-bold">CBPM Parameters – Lubrication Oil Status</td>
+                                            </tr>
+
+                                            <!-- 16. Oil Level in Gear Box -->
+                                            <tr>
+                                                <td class="serial-no">16</td>
+                                                <td>Oil Level in Gear Box</td>
+                                                <td>Oil level should be maintained between max and min marking on oil level glass</td>
+                                                <td>
+                                                    <select class="form-control" name="oil_level" onchange="autoSetOilLevelStatus()">
+                                                        <option value="">--Select--</option>
+                                                        <option value="40-100% filled">40–100% Filled</option>
+                                                        <option value="Less than 40% filled">Less than 40% Filled</option>
+                                                        <option value="Empty">Empty</option>
+                                                    </select>
+                                                </td>
+                                               
+                                                <td>
+                                                    <select class="form-control" name="oil_level_status" id="oil_level_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="SAT with observation">SAT with observation</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 17. Oil Being Used -->
+                                            <tr>
+                                                <td class="serial-no">17</td>
+                                                <td>Oil Being Used in Gear Box</td>
+                                                <td>
+                                                    <select class="form-control mb-1" name="oil_type">
+                                                        <option value="">--Select Oil Type--</option>
+                                                        <option value="OC300">OC300</option>
+                                                        <option value="SS320">SS320</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                    
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="oil_correct" onchange="autoSetOilTypeStatus()">
+                                                        <option value="">--Correct Oil?--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="No">No</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="oil_type_status" id="oil_type_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 18. Change of Oil -->
+                                            <tr>
+                                                <td class="serial-no">18</td>
+                                                <td>Change of Oil (Drum and Gear Box)</td>
+                                                <td>Last date of oil change (not to exceed 12 months)</td>
+                                                <td>
+                                                    <input type="date" class="form-control" name="oil_change_date" onchange="autoSetOilChangeStatus()">
+                                                </td>
+                                                
+                                                <td>
+                                                    <select class="form-control" name="oil_change_status" id="oil_change_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <!-- ── LUB OIL ANALYSIS SUB-HEADER ── -->
+                                            <tr class="group-header-row">
+                                                <td colspan="5" class="group-header-cell text-uppercase font-weight-bold">Lub Oil Analysis Parameters &nbsp;(Lab Test – report to be enclosed)</td>
+                                            </tr>
+
+                                            <!-- 19 -->
+                                            <tr>
+                                                <td class="serial-no">19</td>
+                                                <td rowspan="6">Lub oil analysisparameter</td>
+                                                <td rowspan="6">Lab test report to be attached. Fill measured values below (Ser 20–24)</td>
+                                                <td colspan="2" >Parameter</td>
+                                                
+                                            </tr>
+
+                                            <!-- 20. Water Content -->
+                                            <tr>
+                                                <td class="serial-no">20</td>
+                                                <td>Water Content</td>
+                                                <td><input type="text" class="form-control" name="water_content" placeholder="Enter value"></td>
+                                               
+                                            </tr>
+
+                                            <!-- 21. Viscosity -->
+                                            <tr>
+                                                <td class="serial-no">21</td>
+                                                <td>Viscosity</td>
+                                                <td><input type="text" class="form-control" name="viscosity" placeholder="Enter value"></td>
+                                                
+
+                                            <!-- 22. Base Number -->
+                                            <tr>
+                                                <td class="serial-no">22</td>
+                                                <td>Base Number</td>
+                                                <td><input type="text" class="form-control" name="base_number" placeholder="Enter value"></td>
+                                                
+                                            </tr>
+
+                                            <!-- 23. Acid Number -->
+                                            <tr>
+                                                <td class="serial-no">23</td>
+                                                <td>Acid Number</td>
+                                                <td><input type="text" class="form-control" name="acid_number" placeholder="Enter value"></td>
+                                               
+                                            </tr>
+
+                                            <!-- 24. Metal Traces -->
+                                            <tr>
+                                                <td class="serial-no">24</td>
+                                                <td>Metal Traces</td>
+                                                <td><input type="text" class="form-control" name="metal_traces" placeholder="Enter value"></td>
+                                                
+
+                                            <!-- ── CURRENT / LOAD SECTION HEADER ── -->
+                                            <tr class="group-header-row">
+                                                <td colspan="5" class="group-header-cell text-uppercase font-weight-bold">Current / Load Checks</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td></td>
+                                                <td></td>
+                                                <td><b>Reference</b></td>
+                                                <td><b>Measured</b></td>
+                                                <td></td> 
+
+
+                                            <!-- 25. Starting Current -->
+                                            <tr>
+                                                <td class="serial-no">25</td>
+                                                <td>Starting Current</td>
+                                                <td>Reference: As per masters</td>
+                                                <td>
+                                                    <input type="text" class="form-control mb-1" name="start_curr_ref" placeholder="">
+                                                    
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="start_curr_status" onchange="mapSatUnsat(this, 'start_curr_badge')">
+                                                        <option value="">--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                   
+                                                </td>
+                                                
+                                            </tr>
+
+                                            <!-- 26. Running Current -->
+                                            <tr>
+                                                <td class="serial-no">26</td>
+                                                <td>Running Current</td>
+                                                <td>Reference: As per masters</td>
+                                                <td>
+                                                    <input type="text" class="form-control mb-1" name="run_curr_ref" placeholder="">
+                                                    
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="run_curr_status" onchange="mapSatUnsat(this, 'run_curr_badge')">
+                                                        <option value="">--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    
+                                                </td>
+                                              
+                                            </tr>
+
+                                            <!-- 27. Log Book -->
+                                            <tr>
+                                                <td class="serial-no">27</td>
+                                                <td>Log Book Exists</td>
+                                                <td>
+                                                    <select class="form-control" name="logbook" onchange="mapYesNo(this, 'logbook_status')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="No">No</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="logbook" onchange="mapYesNo(this, 'logbook_status')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="No">No</option>
+                                                    </select>
+                                                </td>
+                                                
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="logbook_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+
+                                            <!-- 28. Periodicity -->
+                                            <tr>
+                                                <td class="serial-no">28</td>
+                                                <td>Periodicity of Measurement</td>
+                                                <td>
+                                                    <select class="form-control" name="periodicity" onchange="checkPeriodicity(this)">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Monthly">Monthly</option>
+                                                        <option value="Quarterly">Quarterly</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="form-control" name="periodicity" onchange="checkPeriodicity(this)">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Monthly">Monthly</option>
+                                                        <option value="Quarterly">Quarterly</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                </td>
+                                               
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="periodicity_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+
+                                            <!-- 29. SPM Check -->
+                                            <tr>
+                                                <td class="serial-no">29</td>
+                                                <td>SPM Check of Motor (Motor Vibration)</td>
+                                                <td>0–20 dBm = Green &nbsp;|&nbsp; 20–35 dBm = Yellow &nbsp;|&nbsp; &gt;35 dBm = Red</td>
+                                                <td>
+                                                    <select class="form-control" name="spm_check" onchange="autoSetSPMStatus()">
+                                                        <option value="">--Select--</option>
+                                                        <option value="NA">NA (Motor fitted inside capstan casing)</option>
+                                                        <option value="Green">Green (0–20 dBm)</option>
+                                                        <option value="Yellow">Yellow (20–35 dBm)</option>
+                                                        <option value="Red">Red (&gt;35 dBm)</option>
+                                                    </select>
+                                                </td>
+                                                
+                                                <td>
+                                                    <select class="form-control" name="spm_status" id="spm_status_dropdown">
+                                                        <option value="">--Select--</option>
+                                                        <option value="N/A">N/A</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="SAT with observation">SAT with observation</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 30. Any Other Observations -->
+                                            <tr>
+                                                <td class="serial-no">30</td>
+                                                <td>Any Other Observations</td>
+                                                <td colspan="3">
+                                                    <textarea class="form-control wrstg-scroll-textarea" name="other_obs" rows="2" placeholder="Enter any other observations (alphanumeric)..."></textarea>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 31. Overall Remarks -->
+                                            <tr>
+                                                <td class="serial-no">31</td>
+                                                <td><strong>Overall Remarks</strong></td>
+                                                <td colspan="3">
+                                                    <select class="form-control" name="overall_status" onchange="mapSatUnsat(this, 'overall_badge')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                        <option value="SAT with observations">SAT with Observations</option>
+                                                    </select>
+                                                </td>
+                                               
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <div class="d-flex justify-content-center mt-4 gap-2">
+                                <button type="submit" class="btn btn-success px-4">Save</button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .group-header-cell {
+        background-color: #e9ecef;
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+    .custom_tbl {
+        table-layout: fixed;
+        width: 100%;
+    }
+    .custom_tbl td,
+    .custom_tbl th {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        white-space: normal;
+    }
+</style>
+
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+
+<script>
+    /* ── Helper Functions ── */
+    function monthsBetween(dateStr) {
+        if (!dateStr) return null;
+        var d = new Date(dateStr), now = new Date();
+        return (now.getFullYear() - d.getFullYear()) * 12 + (now.getMonth() - d.getMonth());
+    }
+
+    function setDropdownValue(dropdownId, value) {
+        var dropdown = document.getElementById(dropdownId);
+        if (dropdown) {
+            dropdown.value = value;
+        }
+    }
+
+    /* ── Auto-Set Functions Based on PDF Conditions ── */
+
+    // Ser 4: Load Testing (< 27 months = SAT, > 27 months = UNSAT)
+    function autoSetLoadTestStatus() {
+        var input = document.querySelector('input[name="load_test_date"]');
+        var months = monthsBetween(input.value);
+        if (months === null) {
+            setDropdownValue('load_test_status_dropdown', '');
+        } else if (months <= 27) {
+            setDropdownValue('load_test_status_dropdown', 'SAT');
+        } else {
+            setDropdownValue('load_test_status_dropdown', 'UNSAT');
+        }
+    }
+
+    // Ser 5: Visual Survey (< 24 months = SAT, > 24 months = UNSAT)
+    function autoSetVisualSurveyStatus() {
+        var input = document.querySelector('input[name="visual_survey_date"]');
+        var months = monthsBetween(input.value);
+        if (months === null) {
+            setDropdownValue('visual_survey_status_dropdown', '');
+        } else if (months <= 24) {
+            setDropdownValue('visual_survey_status_dropdown', 'SAT');
+        } else {
+            setDropdownValue('visual_survey_status_dropdown', 'UNSAT');
+        }
+    }
+
+    // Ser 8a: JB Electrical (Nil = SAT, Observation = SAT with obs/UNSAT)
+    function autoSetJBElecStatus() {
+        var select = document.querySelector('select[name="jb_elec"]');
+        if (select.value === 'Nil') {
+            setDropdownValue('jb_elec_status_dropdown', 'SAT');
+        } else if (select.value === 'Observation') {
+            setDropdownValue('jb_elec_status_dropdown', 'SAT with obs/UNSAT');
+        } else {
+            setDropdownValue('jb_elec_status_dropdown', '');
+        }
+    }
+
+    // Ser 8b: Switch Status (Nil = SAT, Observation = SAT with obs/UNSAT)
+    function autoSetSwitchStatus() {
+        var select = document.querySelector('select[name="switch_status"]');
+        if (select.value === 'Nil') {
+            setDropdownValue('switch_status_dropdown', 'SAT');
+        } else if (select.value === 'Observation') {
+            setDropdownValue('switch_status_dropdown', 'SAT with obs/UNSAT');
+        } else {
+            setDropdownValue('switch_status_dropdown', '');
+        }
+    }
+
+    // Ser 8c: Indicator Status (Nil = SAT, Observation = SAT with obs/UNSAT)
+    function autoSetIndicatorStatus() {
+        var select = document.querySelector('select[name="indicator_status"]');
+        if (select.value === 'Nil') {
+            setDropdownValue('indicator_status_dropdown', 'SAT');
+        } else if (select.value === 'Observation') {
+            setDropdownValue('indicator_status_dropdown', 'SAT with obs/UNSAT');
+        } else {
+            setDropdownValue('indicator_status_dropdown', '');
+        }
+    }
+
+    // Ser 9: Foundation (No Observation = SAT, Observation = Observation)
+    function autoSetFoundationStatus() {
+        var select = document.querySelector('select[name="foundation"]');
+        var box = document.getElementById('foundation_obs_box');
+        if (select.value === 'No Observation') {
+            setDropdownValue('foundation_status_dropdown', 'SAT');
+            box.style.display = 'none';
+        } else if (select.value === 'Observation') {
+            setDropdownValue('foundation_status_dropdown', 'Observation');
+            box.style.display = 'block';
+        } else {
+            setDropdownValue('foundation_status_dropdown', '');
+            box.style.display = 'none';
+        }
+    }
+
+    // Ser 10: Lubrication of Mechanical Part (Charged = SAT, Painted/Choked/Missing = UNSAT, Others = Others)
+    function autoSetLubMechStatus() {
+        var select = document.querySelector('select[name="lub_mech"]');
+        var box = document.getElementById('lub_mech_obs_box');
+        if (select.value === 'Charged') {
+            setDropdownValue('lub_mech_status_dropdown', 'SAT');
+            box.style.display = 'none';
+        } else if (select.value === 'Painted' || select.value === 'Choked' || select.value === 'Missing') {
+            setDropdownValue('lub_mech_status_dropdown', 'UNSAT');
+            box.style.display = 'none';
+        } else if (select.value === 'Others') {
+            setDropdownValue('lub_mech_status_dropdown', 'Others');
+            box.style.display = 'block';
+        } else {
+            setDropdownValue('lub_mech_status_dropdown', '');
+            box.style.display = 'none';
+        }
+    }
+
+    // Ser 11: Lubrication Points (Charged = SAT, Painted/Choked/Missing = UNSAT, Others = Others)
+    function autoSetLubPtsStatus() {
+        var select = document.querySelector('select[name="lub_pts"]');
+        var box = document.getElementById('lub_pts_obs_box');
+        if (select.value === 'Charged') {
+            setDropdownValue('lub_pts_status_dropdown', 'SAT');
+            box.style.display = 'none';
+        } else if (select.value === 'Painted' || select.value === 'Choked' || select.value === 'Missing') {
+            setDropdownValue('lub_pts_status_dropdown', 'UNSAT');
+            box.style.display = 'none';
+        } else if (select.value === 'Others') {
+            setDropdownValue('lub_pts_status_dropdown', 'Others');
+            box.style.display = 'block';
+        } else {
+            setDropdownValue('lub_pts_status_dropdown', '');
+            box.style.display = 'none';
+        }
+    }
+
+    // Ser 12: Drive (Nil = SAT, Noise Observed = UNSAT)
+    function autoSetDriveStatus() {
+        var select = document.querySelector('select[name="drive_noise"]');
+        var box = document.getElementById('drive_obs_box');
+        if (select.value === 'Nil') {
+            setDropdownValue('drive_status_dropdown', 'SAT');
+            box.style.display = 'none';
+        } else if (select.value === 'Noise Observed') {
+            setDropdownValue('drive_status_dropdown', 'UNSAT');
+            box.style.display = 'block';
+        } else {
+            setDropdownValue('drive_status_dropdown', '');
+            box.style.display = 'none';
+        }
+    }
+
+    // Ser 13: Limit Switch (Nil = SAT, Observation = SAT with obs/UNSAT)
+    function autoSetLimitSwitchStatus() {
+        var select = document.querySelector('select[name="limit_sw"]');
+        var box = document.getElementById('limit_sw_obs_box');
+        if (select.value === 'Nil') {
+            setDropdownValue('limit_sw_status_dropdown', 'SAT');
+            box.style.display = 'none';
+        } else if (select.value === 'Observation') {
+            setDropdownValue('limit_sw_status_dropdown', 'SAT with obs/UNSAT');
+            box.style.display = 'block';
+        } else {
+            setDropdownValue('limit_sw_status_dropdown', '');
+            box.style.display = 'none';
+        }
+    }
+
+    // Ser 14: Insulation (>= 2 M Ohms = SAT, < 2 M Ohms = UNSAT)
+    function autoSetInsulationStatus() {
+        var input = document.querySelector('input[name="insulation_val"]');
+        var value = parseFloat(input.value);
+        if (isNaN(value)) {
+            setDropdownValue('insulation_status_dropdown', '');
+        } else if (value >= 2) {
+            setDropdownValue('insulation_status_dropdown', 'SAT');
+        } else {
+            setDropdownValue('insulation_status_dropdown', 'UNSAT');
+        }
+    }
+
+    // Ser 15: Operational Trials (Nil = SAT, Observation = SAT with obs/UNSAT)
+    function autoSetOpTrialsStatus() {
+        var select = document.querySelector('select[name="op_trials"]');
+        var box = document.getElementById('op_trials_obs_box');
+        if (select.value === 'Nil') {
+            setDropdownValue('op_trials_status_dropdown', 'SAT');
+            box.style.display = 'none';
+        } else if (select.value === 'Observation') {
+            setDropdownValue('op_trials_status_dropdown', 'SAT with obs/UNSAT');
+            box.style.display = 'block';
+        } else {
+            setDropdownValue('op_trials_status_dropdown', '');
+            box.style.display = 'none';
+        }
+    }
+
+    // Ser 16: Oil Level (40-100% = SAT, Less than 40% = SAT with observation, Empty = UNSAT)
+    function autoSetOilLevelStatus() {
+        var select = document.querySelector('select[name="oil_level"]');
+        if (select.value === '40-100% filled') {
+            setDropdownValue('oil_level_status_dropdown', 'SAT');
+        } else if (select.value === 'Less than 40% filled') {
+            setDropdownValue('oil_level_status_dropdown', 'SAT with observation');
+        } else if (select.value === 'Empty') {
+            setDropdownValue('oil_level_status_dropdown', 'UNSAT');
+        } else {
+            setDropdownValue('oil_level_status_dropdown', '');
+        }
+    }
+
+    // Ser 17: Oil Type (Yes = SAT, No = UNSAT)
+    function autoSetOilTypeStatus() {
+        var select = document.querySelector('select[name="oil_correct"]');
+        if (select.value === 'Yes') {
+            setDropdownValue('oil_type_status_dropdown', 'SAT');
+        } else if (select.value === 'No') {
+            setDropdownValue('oil_type_status_dropdown', 'UNSAT');
+        } else {
+            setDropdownValue('oil_type_status_dropdown', '');
+        }
+    }
+
+    // Ser 18: Oil Change (< 12 months = SAT, > 12 months = UNSAT)
+    function autoSetOilChangeStatus() {
+        var input = document.querySelector('input[name="oil_change_date"]');
+        var months = monthsBetween(input.value);
+        if (months === null) {
+            setDropdownValue('oil_change_status_dropdown', '');
+        } else if (months <= 12) {
+            setDropdownValue('oil_change_status_dropdown', 'SAT');
+        } else {
+            setDropdownValue('oil_change_status_dropdown', 'UNSAT');
+        }
+    }
+
+    // Ser 29: SPM Check (NA = N/A, Green = SAT, Yellow = SAT with observation, Red = UNSAT)
+    function autoSetSPMStatus() {
+        var select = document.querySelector('select[name="spm_check"]');
+        if (select.value === 'NA') {
+            setDropdownValue('spm_status_dropdown', 'N/A');
+        } else if (select.value === 'Green') {
+            setDropdownValue('spm_status_dropdown', 'SAT');
+        } else if (select.value === 'Yellow') {
+            setDropdownValue('spm_status_dropdown', 'SAT with observation');
+        } else if (select.value === 'Red') {
+            setDropdownValue('spm_status_dropdown', 'UNSAT');
+        } else {
+            setDropdownValue('spm_status_dropdown', '');
+        }
+    }
+</script>
+
+{% endblock js %}

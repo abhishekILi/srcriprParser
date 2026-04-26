@@ -1,0 +1,451 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<style>
+  /* ===== FIELDSET & LEGEND ===== */
+  .custom-fieldset {
+    border: 1px solid #d9d9d9;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+  }
+
+  .legend-custom {
+    font-size: 14px;
+    font-weight: 700;
+    padding: 0 8px;
+    width: auto;
+    margin-bottom: 10px;
+    color: #333;
+  }
+
+  /* ===== FORM CONTROLS ===== */
+  .form-control {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 13px;
+    padding: 5px 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #333;
+    font-family: inherit;
+  }
+
+  select.form-control {
+    height: 34px;
+    cursor: pointer;
+  }
+
+  textarea.form-control {
+    min-height: 60px;
+    resize: vertical;
+    background-color: #fff !important;
+  }
+
+  input[type="date"].form-control {
+    height: 34px;
+  }
+
+  .form-control:focus,
+  select.form-control:focus,
+  textarea.form-control:focus,
+  input.form-control:focus {
+    outline: none;
+    border: 1px solid #aaa;
+    box-shadow: none;
+  }
+
+  /* ===== ADDRESS INPUTS ===== */
+  .address-wrap input.form-control {
+    margin-bottom: 6px;
+  }
+
+  .address-wrap input.form-control:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ===== SECTION 1 TABLE ===== */
+  .sec1-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #ddd;
+  }
+
+  .sec1-tbl td {
+    border: 1px solid #ddd;
+    padding: 10px 12px;
+    vertical-align: middle;
+  }
+
+  .sec1-tbl td:first-child {
+    width: 30%;
+    font-weight: 500;
+    color: #333;
+  }
+
+  .sec1-tbl td:last-child {
+    width: 70%;
+  }
+
+  /* ===== SECTION 2 TABLE ===== */
+  .sec2-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #ddd;
+  }
+
+  .sec2-tbl td {
+    border: 1px solid #ddd;
+    padding: 10px 12px;
+    vertical-align: top;
+  }
+
+  .sec2-tbl td:first-child {
+    width: 30%;
+    font-weight: 500;
+    vertical-align: middle;
+    color: #333;
+  }
+
+  .sec2-tbl td:last-child {
+    width: 70%;
+  }
+
+  .sec2-tbl .sub-item {
+    margin-bottom: 12px;
+  }
+
+  .sec2-tbl .sub-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .sub-label {
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: #333;
+  }
+
+  /* ===== TOGGLE BOX ===== */
+  .toggle-box {
+    display: none;
+    margin-top: 8px;
+  }
+
+  .toggle-box textarea.form-control {
+    border: 1px solid #ddd !important;
+  }
+
+  .toggle-box input[type="file"] {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 4px;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+    font-size: 13px;
+  }
+
+  /* ===== SECTION 4 ===== */
+  .undocking-select {
+    max-width: 400px;
+  }
+
+  /* ===== SIGNATURE TABLE ===== */
+  .sig-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #ddd;
+  }
+
+  .sig-tbl th {
+
+    border: 1px solid var(--matcdf-tblborder, #ddd);
+    padding: 10px 12px;
+    text-align: center;
+    vertical-align: middle;
+    background-color: var(--matcdf-tblheader);
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+
+  }
+
+  .sig-tbl td {
+    border: 1px solid var(--matcdf-tblborder, #ddd);
+    padding: 8px 10px;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .sig-tbl .form-control {
+    text-align: center;
+  }
+</style>
+{% endblock css %}
+
+{% block content %}
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="portlet light bordered">
+
+        <div class="portlet-title">
+          <div class="caption font-green">
+            <span class="caption-subject bold">
+              HULL INSPECTION & TRIALS UNIT
+            </span>
+          </div>
+        </div>
+
+        <div class="portlet-body form">
+          <form method="post" id="ael_form">
+            {% csrf_token %}
+            <div class="form-body">
+
+              <!-- ================= ADDRESS ================= -->
+              <fieldset class="custom-fieldset">
+                <legend class="legend-custom">ADDRESS</legend>
+                <div class="address-wrap">
+                  <input class="form-control" placeholder="Address Line 1">
+
+                </div>
+              </fieldset>
+
+              <!-- ================= SECTION 1 ================= -->
+              <fieldset class="custom-fieldset">
+                <legend class="legend-custom">1. FINAL UNDERWATER HULL INSPECTION</legend>
+                <fieldset class="custom-fieldset">
+                  <div class="row g-3">
+
+                    <div class="col-md-4 col-12">
+                      <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                        <select class="form-control" name="class_of_ship">
+                          <option value="">--Select--</option>
+                          <option value="Foreign">Foreign Ship (Visiting)</option>
+                        </select>
+                        <label class="form_control_1">Class of Ship</label>
+                      </div>
+                    </div>
+
+                    <div class="col-md-4 col-12">
+                      <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                        <select class="form-control" name="ship">
+                          <option value="">--Select--</option>
+                          <option value="Foreign">Foreign Ship (Visiting)</option>
+                        </select>
+                        <label class="form_control_1">Ship</label>
+                      </div>
+                    </div>
+
+                    <div class="col-md-4 col-12">
+                      <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                        <input type="date" class="form-control" name="fw_meta_date">
+                        <label class="form_control_1">Date of Inspection</label>
+                      </div>
+                    </div>
+
+                    <div class="col-md-4 col-12">
+                      <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                        <select class="form-control" name="occasion_of_inspection">
+                          <option value="">--Select--</option>
+
+
+                        </select>
+                        <label class="form_control_1">
+                          HITU's Inspectors
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="col-md-4 col-12">
+                      <div class="form-group mt-2 mb-2">
+                        <label class="form_control_1">
+                          Authority for Inspection
+                        </label>
+                        <!-- Alphanumeric dialogue -->
+                        <textarea class="form-control wrstg-scroll-textarea" name="pc_remarks_3" rows="1"
+                          placeholder=" " style="background:transparent !important; min-height:34px;"></textarea>
+                        <!-- DD/MM/YYYY calendar -->
+                        <input type="date" class="form-control mb-1" id="meta_authority_date"
+                          name="meta_authority_date">
+                        <!-- PDF attachment -->
+                        <input type="file" class="form-control" id="meta_authority_pdf" name="meta_authority_pdf"
+                          accept="application/pdf">
+                      </div>
+                    </div>
+                  </div>
+                </fieldset>
+              </fieldset>
+
+              <!-- ================= SECTION 2 ================= -->
+              <fieldset class="custom-fieldset">
+                <legend class="legend-custom">2. DEFECTS / OBSERVATIONS</legend>
+                <table class="sec2-tbl">
+
+                  <!-- (a) -->
+                  <tr>
+                    <td>(a) Confirmation on observations / defects of intermediate U/W hull inspection – List attached
+                    </td>
+                    <td>
+                      <select class="form-control" name="iuwhi_defects" onchange="toggleBox(this,'a_box')">
+                        <option value="">-- Select --</option>
+                        <option value="Liquidated">Liquidated (upload action taken/ planned report of IUWHI submitted by
+                          Yard)</option>
+                        <option value="Pending">Pending (dialogue box to appear)</option>
+                      </select>
+                      <div id="a_box" class="toggle-box">
+                        <input type="file" name="iuwhi_doc"
+                          style="width:100%; border:1px solid #ddd; border-radius:4px; padding:4px; margin-bottom:8px; font-size:13px; box-sizing:border-box;">
+                        <textarea class="form-control" name="iuwhi_remarks"></textarea>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- (b) -->
+                  <tr>
+                    <td>(b) SS to confirm all internal U/W compartments defects have been liquidated-</td>
+                    <td>
+                      <select class="form-control" name="internal_defects" onchange="toggleBox(this,'b_box')">
+                        <option value="">-- Select --</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Pending">Pending</option>
+                      </select>
+                      <div id="b_box" class="toggle-box">
+                        <textarea class="form-control" name="internal_defects_remarks"></textarea>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- (c) -->
+                  <tr>
+                    <td>(c) SS to confirm</td>
+                    <td>
+                      <div class="sub-item">
+                        <div class="sub-label">(i) Fitment of all U/W and overboard discharge valves – </div>
+                        <select class="form-control" name="valve_fitment" onchange="toggleBox(this,'c1_box')">
+                          <option value="">-- Select --</option>
+                          <option value="Completed">Completed</option>
+                          <option value="Pending">Pending</option>
+                        </select>
+                        <div id="c1_box" class="toggle-box">
+                          <textarea class="form-control" name="valve_fitment_remarks"></textarea>
+                        </div>
+                      </div>
+                      <div class="sub-item">
+                        <div class="sub-label">(ii) Ship is in the same trim condition as at the time of docking –
+                        </div>
+                        <select class="form-control" name="trim_condition">
+                          <option value="">-- Select --</option>
+                          <option value="Yes">Yes</option>
+                          <option value="No">No</option>
+                        </select>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- (d) -->
+                  <tr>
+                    <td>(d) Refit authority to confirm no doublers existing on the U/W hull- </td>
+                    <td>
+                      <select class="form-control" name="doublers_hull" onchange="toggleBox(this,'d_box')">
+                        <option value="">-- Select --</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="No">No</option>
+                      </select>
+                      <div id="d_box" class="toggle-box">
+                        <textarea class="form-control" name="doublers_remarks"></textarea>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- (e) -->
+                  <tr>
+                    <td>(e) Fresh defects / observations</td>
+                    <td>
+                      <textarea class="form-control" name="fresh_defects"></textarea>
+                    </td>
+                  </tr>
+
+                </table>
+              </fieldset>
+
+              <!-- ================= SECTION 3 ================= -->
+              <fieldset class="custom-fieldset">
+                <legend class="legend-custom">3. CHECK</legend>
+                <p style="margin:4px 0; font-size:13px; color:#333;">
+                  SS to undertake W/T integrity check of SONAR dome during check flood.
+                </p>
+              </fieldset>
+
+              <!-- ================= SECTION 4 ================= -->
+              <fieldset class="custom-fieldset">
+                <legend class="legend-custom">4. UNDOCKING STATUS</legend>
+                <select class="form-control undocking-select" name="undocking_status">
+                  <option value="">-- Select --</option>
+                  <option value="cleared">Ship cleared for undocking - Subject to liquidation of defects / observations
+                    listed at para 2 above</option>
+                  <option value="not_cleared">Ship not cleared for undocking, Re-offer for inspection</option>
+                </select>
+              </fieldset>
+
+              <!-- ================= SIGNATURE ================= -->
+              <!-- ================= SIGNATURE ================= -->
+              <fieldset class="custom-fieldset">
+                <legend class="legend-custom text-uppercase">SIGNATURE</legend>
+                <div class="table-responsive">
+                  <table class="sig-tbl">
+                    <thead>
+                      <tr>
+                        <th> Signature Ship Staff</th>
+                        <th> Signature Refitting Authority</th>
+                        <th> Signature HITU Inspector</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><input class="form-control" name="ss_name" placeholder="Name"></td>
+                        <td><input class="form-control" name="ra_name" placeholder="Name"></td>
+                        <td><input class="form-control" name="hitu_name" placeholder="Name"></td>
+                      </tr>
+                      <tr>
+                        <td><input class="form-control" name="ss_rank" placeholder="Rank"></td>
+                        <td><input class="form-control" name="ra_rank" placeholder="Rank"></td>
+                        <td><input class="form-control" name="hitu_rank" placeholder="Rank"></td>
+                      </tr>
+                      <tr>
+                        <td><input class="form-control" name="ss_dsg" placeholder="Designation"></td>
+                        <td><input class="form-control" name="ra_dsg" placeholder="Designation"></td>
+                        <td><input class="form-control" name="hitu_dsg" placeholder="Designation"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </fieldset>
+
+              <!-- ================= SUBMIT ================= -->
+              <div style="text-align:center; margin-top:10px;">
+                <button type="submit" class="btn btn-primary">Submit</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}
+
+{% block js %}
+<script>
+  function toggleBox(select, id) {
+    var box = document.getElementById(id);
+    box.style.display = (select.value === 'Pending' || select.value === 'No') ? 'block' : 'none';
+  }
+</script>
+{% endblock js %}

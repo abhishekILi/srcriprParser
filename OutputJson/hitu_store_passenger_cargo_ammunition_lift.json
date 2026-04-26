@@ -1,0 +1,2790 @@
+{
+  "formId": "store_passenger_cargo_ammunition_lift",
+  "title": "STORE/ PASSENGER/ CARGO/ AMMUNITION LIFT",
+  "sourceFile": "store_passenger_cargo_ammunition_lift.html",
+  "sections": [
+    {
+      "id": "trial_information",
+      "title": "Trial Information",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "select",
+          "name": "spc_class_of_ship",
+          "label": "Class of Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Class of Ship --",
+              "value": ""
+            },
+            {
+              "label": "P15A",
+              "value": "P15A"
+            },
+            {
+              "label": "P17",
+              "value": "P17"
+            },
+            {
+              "label": "P17A",
+              "value": "P17A"
+            },
+            {
+              "label": "P28",
+              "value": "P28"
+            },
+            {
+              "label": "P75",
+              "value": "P75"
+            },
+            {
+              "label": "Foreign Ship (Enter below)",
+              "value": "foreign"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "input",
+          "name": "spc_class_of_ship_foreign",
+          "label": "Foreign Ship Class Name",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "select",
+          "name": "spc_ship",
+          "label": "Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Ship --",
+              "value": ""
+            },
+            {
+              "label": "INS Alpha",
+              "value": "INS_Alpha"
+            },
+            {
+              "label": "INS Bravo",
+              "value": "INS_Bravo"
+            },
+            {
+              "label": "INS Charlie",
+              "value": "INS_Charlie"
+            },
+            {
+              "label": "INS Delta",
+              "value": "INS_Delta"
+            },
+            {
+              "label": "Foreign Ship (Enter below)",
+              "value": "foreign"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "input",
+          "name": "spc_ship_foreign",
+          "label": "Foreign Ship Name",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "date",
+          "name": "spc_date_of_trial",
+          "label": "Date of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "select",
+          "name": "spc_place_of_trial",
+          "label": "Place of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Place --",
+              "value": ""
+            },
+            {
+              "label": "Mumbai",
+              "value": "Mumbai"
+            },
+            {
+              "label": "Visakhapatnam",
+              "value": "Visakhapatnam"
+            },
+            {
+              "label": "Kochi",
+              "value": "Kochi"
+            },
+            {
+              "label": "Karwar",
+              "value": "Karwar"
+            },
+            {
+              "label": "Sri Vijayapuram",
+              "value": "Sri_Vijayapuram"
+            },
+            {
+              "label": "Porbandar",
+              "value": "Porbandar"
+            },
+            {
+              "label": "Okha",
+              "value": "Okha"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "select",
+          "name": "spc_occasion_of_trial",
+          "label": "Occasion for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Occasion --",
+              "value": ""
+            },
+            {
+              "label": "Pre-Refit Trials",
+              "value": "Pre_Refit"
+            },
+            {
+              "label": "End of Refit Trials",
+              "value": "End_Refit"
+            },
+            {
+              "label": "Surprise Checks",
+              "value": "Surprise"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "textarea",
+          "name": "pc_remarks_3",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "rows": 1
+        },
+        {
+          "type": "date",
+          "name": "meta_authority_date",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "input",
+          "name": "meta_authority_pdf",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "store_passenger_cargo_ammunition_lift_checks",
+      "title": "STORE/PASSENGER/CARGO/AMMUNITION LIFT — Checks",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "store_passenger_cargo_ammunition_lift_checks_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "STORE/PASSENGER/CARGO/AMMUNITION LIFT — Checks",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Parameter (a.)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Checks (b.)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observation (c.)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarks (d.)",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Type of Lift",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_1_cell_3_static",
+                  "type": "label",
+                  "value": "Select type of lift fitted",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_1_cell_4_s1_observation",
+                  "key": "s1_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Type A",
+                      "value": "Type_A"
+                    },
+                    {
+                      "label": "Type B",
+                      "value": "Type_B"
+                    },
+                    {
+                      "label": "Type C",
+                      "value": "Type_C"
+                    },
+                    {
+                      "label": "Type D",
+                      "value": "Type_D"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_1_cell_5_spc_s1_remarks",
+                  "key": "spc_s1_remarks",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Make",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_2_cell_3_static",
+                  "type": "label",
+                  "value": "Select make of lift",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_2_cell_4_spc_s2_observation",
+                  "key": "spc_s2_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Make A",
+                      "value": "Make_A"
+                    },
+                    {
+                      "label": "Make B",
+                      "value": "Make_B"
+                    },
+                    {
+                      "label": "Make C",
+                      "value": "Make_C"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_2_cell_5_spc_s2_remarks",
+                  "key": "spc_s2_remarks",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Year of Manufacture",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_3_cell_3_static",
+                  "type": "label",
+                  "value": "Select year of manufacture",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_3_cell_4_spc_s3_observation",
+                  "key": "spc_s3_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "2015",
+                      "value": "2015"
+                    },
+                    {
+                      "label": "2016",
+                      "value": "2016"
+                    },
+                    {
+                      "label": "2017",
+                      "value": "2017"
+                    },
+                    {
+                      "label": "2018",
+                      "value": "2018"
+                    },
+                    {
+                      "label": "2019",
+                      "value": "2019"
+                    },
+                    {
+                      "label": "2020",
+                      "value": "2020"
+                    },
+                    {
+                      "label": "2021",
+                      "value": "2021"
+                    },
+                    {
+                      "label": "2022",
+                      "value": "2022"
+                    },
+                    {
+                      "label": "2023",
+                      "value": "2023"
+                    },
+                    {
+                      "label": "2024",
+                      "value": "2024"
+                    },
+                    {
+                      "label": "2025",
+                      "value": "2025"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_3_cell_5_spc_s3_remarks",
+                  "key": "spc_s3_remarks",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "4",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Load Testing",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_4_cell_3_static",
+                  "type": "label",
+                  "value": "Date of last load test (not to exceed 27 months)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_4_cell_4_spc_s4_load_test_date",
+                  "key": "spc_s4_load_test_date",
+                  "type": "date",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_4_cell_5_spc_s4_remarks",
+                  "key": "spc_s4_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_5",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "5",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Serviceability Checks / Visual Survey of Rope",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_5_cell_3_static",
+                  "type": "label",
+                  "value": "Date of last visual survey. To be examined by refitting agencies at intermediate intervals not exceeding 2 years. Check wire rope for signs of excessive wear, corrosion or other defects. Length and Dia of rope.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_5_cell_4_spc_s5_survey_date",
+                  "key": "spc_s5_survey_date",
+                  "type": "date",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_5_cell_5_spc_s5_remarks",
+                  "key": "spc_s5_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_6",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "6",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_6_cell_2_static",
+                  "type": "label",
+                  "value": "Destruction Test Certificate",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_6_cell_3_static",
+                  "type": "label",
+                  "value": "Check date of destruction test",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_6_cell_4_spc_s6_dest_test_date",
+                  "key": "spc_s6_dest_test_date",
+                  "type": "date",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_6_cell_5_spc_s6_remarks",
+                  "key": "spc_s6_remarks",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_7",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_7_cell_1_static",
+                  "type": "serial",
+                  "value": "7",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_7_cell_2_static",
+                  "type": "label",
+                  "value": "Wire Rope",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_7_cell_3_static",
+                  "type": "label",
+                  "value": "Date of fitment. (To be maintained as per NHQ/DNA Policy letter NC/Policy/H-104/Equipment dated 09 May 16)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_7_cell_4_spc_s7_wire_rope_date",
+                  "key": "spc_s7_wire_rope_date",
+                  "type": "date",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_7_cell_5_spc_s7_remarks",
+                  "key": "spc_s7_remarks",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_8",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_8_cell_1_static",
+                  "type": "serial",
+                  "value": "8",
+                  "colspan": 1,
+                  "rowspan": 3,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_8_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of JB / Control",
+                  "colspan": 1,
+                  "rowspan": 3,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_8_cell_3_static",
+                  "type": "label",
+                  "value": "Electrical hygiene, condition of connector lugs. Check tightness of electrical cable connections and fasteners.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_8_cell_4_spc_s8a_observation",
+                  "key": "spc_s8a_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_8_cell_5_spc_s8a_remarks",
+                  "key": "spc_s8a_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_9",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_9_cell_1_static",
+                  "type": "serial",
+                  "value": "Status of Switches",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_9_cell_2_spc_s8b_observation",
+                  "key": "spc_s8b_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_9_cell_3_spc_s8b_remarks",
+                  "key": "spc_s8b_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_10",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_10_cell_1_static",
+                  "type": "serial",
+                  "value": "Status of Indicators",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_10_cell_2_spc_s8c_observation",
+                  "key": "spc_s8c_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_10_cell_3_spc_s8c_remarks",
+                  "key": "spc_s8c_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_11",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_11_cell_1_static",
+                  "type": "serial",
+                  "value": "9",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_11_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Foundations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_11_cell_3_static",
+                  "type": "label",
+                  "value": "Corrosion / Pitting / Unpainted / Condition of Bond Strap",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_11_cell_4_s9_observation",
+                  "key": "s9_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "No Observation",
+                      "value": "No_Observation"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_11_cell_5_spc_s9_remarks",
+                  "key": "spc_s9_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_12",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_12_cell_1_static",
+                  "type": "serial",
+                  "value": "10",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_12_cell_2_static",
+                  "type": "label",
+                  "value": "Lubrication of Mechanical Part",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_12_cell_3_static",
+                  "type": "label",
+                  "value": "Check application of grease on mechanical / moving parts",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_12_cell_4_spc_s10_observation",
+                  "key": "spc_s10_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Charged",
+                      "value": "Charged"
+                    },
+                    {
+                      "label": "Painted",
+                      "value": "Painted"
+                    },
+                    {
+                      "label": "Choked",
+                      "value": "Choked"
+                    },
+                    {
+                      "label": "Missing",
+                      "value": "Missing"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_12_cell_5_spc_s10_remarks",
+                  "key": "spc_s10_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_13",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_13_cell_1_static",
+                  "type": "serial",
+                  "value": "11",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_13_cell_2_static",
+                  "type": "label",
+                  "value": "Lubrication Points",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_13_cell_3_static",
+                  "type": "label",
+                  "value": "Condition of greasing points, nipples – clean / painted / choked",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_13_cell_4_spc_s11_observation",
+                  "key": "spc_s11_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Charged",
+                      "value": "Charged"
+                    },
+                    {
+                      "label": "Painted",
+                      "value": "Painted"
+                    },
+                    {
+                      "label": "Choked",
+                      "value": "Choked"
+                    },
+                    {
+                      "label": "Missing",
+                      "value": "Missing"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_13_cell_5_spc_s11_remarks",
+                  "key": "spc_s11_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_14",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_14_cell_1_static",
+                  "type": "serial",
+                  "value": "12",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_14_cell_2_static",
+                  "type": "label",
+                  "value": "Drive",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_14_cell_3_static",
+                  "type": "label",
+                  "value": "Check for excessive noise during operation",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_14_cell_4_spc_s12_observation",
+                  "key": "spc_s12_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Noise Observed",
+                      "value": "Noise_Observed"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_14_cell_5_spc_s12_remarks",
+                  "key": "spc_s12_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_15",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_15_cell_1_static",
+                  "type": "serial",
+                  "value": "13",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_15_cell_2_static",
+                  "type": "label",
+                  "value": "Limit Switch / Sensor",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_15_cell_3_static",
+                  "type": "label",
+                  "value": "Functioning of limit switches sensor",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_15_cell_4_spc_s13_observation",
+                  "key": "spc_s13_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_15_cell_5_spc_s13_remarks",
+                  "key": "spc_s13_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_16",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_16_cell_1_static",
+                  "type": "serial",
+                  "value": "14",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_16_cell_2_static",
+                  "type": "label",
+                  "value": "Insulation Motor",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_16_cell_3_static",
+                  "type": "label",
+                  "value": "> 2 M Ohms",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_16_cell_4_spc_s14_insulation_value",
+                  "key": "spc_s14_insulation_value",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Value in M Ohms",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_16_cell_5_spc_s14_remarks",
+                  "key": "spc_s14_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_17",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_17_cell_1_static",
+                  "type": "serial",
+                  "value": "15",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_17_cell_2_static",
+                  "type": "label",
+                  "value": "Operational Trials at SWL",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_17_cell_3_static",
+                  "type": "label",
+                  "value": "Lifting/ lowering – Electrical/Hydraulic mode",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_17_cell_4_spc_s15_observation",
+                  "key": "spc_s15_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_17_cell_5_spc_s15_remarks",
+                  "key": "spc_s15_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_18",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_18_cell_1_static",
+                  "type": "serial",
+                  "value": "CBPM PARAMETERS — Lubrication Oil Status",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_19",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_19_cell_1_static",
+                  "type": "serial",
+                  "value": "16",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_19_cell_2_static",
+                  "type": "label",
+                  "value": "Oil Level in Gear Box",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_19_cell_3_static",
+                  "type": "label",
+                  "value": "Oil level should be maintained between max and min marking indicated on oil level glass",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_19_cell_4_spc_s16_observation",
+                  "key": "spc_s16_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "40–100% filled",
+                      "value": "40_100"
+                    },
+                    {
+                      "label": "Less than 40% filled",
+                      "value": "Less_40"
+                    },
+                    {
+                      "label": "Empty",
+                      "value": "Empty"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_19_cell_5_spc_s16_remarks",
+                  "key": "spc_s16_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_20",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_20_cell_1_static",
+                  "type": "serial",
+                  "value": "17",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_20_cell_2_static",
+                  "type": "label",
+                  "value": "Oil being used in Gear Box",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_20_cell_3_spc_s17_oil_type",
+                  "key": "spc_s17_oil_type",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select Oil Type --",
+                      "value": ""
+                    },
+                    {
+                      "label": "OC300",
+                      "value": "OC300"
+                    },
+                    {
+                      "label": "SS320",
+                      "value": "SS320"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_20_cell_4_spc_s17_correct",
+                  "key": "spc_s17_correct",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Correct Type? --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_20_cell_5_spc_s17_remarks",
+                  "key": "spc_s17_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_21",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_21_cell_1_static",
+                  "type": "serial",
+                  "value": "18",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_21_cell_2_static",
+                  "type": "label",
+                  "value": "Change of Oil (in Drum and Gear Box)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_21_cell_3_static",
+                  "type": "label",
+                  "value": "Last date of oil change",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_21_cell_4_spc_s18_oil_change_date",
+                  "key": "spc_s18_oil_change_date",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_21_cell_5_spc_s18_remarks",
+                  "key": "spc_s18_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_22",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_22_cell_1_static",
+                  "type": "serial",
+                  "value": "19",
+                  "colspan": 1,
+                  "rowspan": 6,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_22_cell_2_static",
+                  "type": "label",
+                  "value": "Lub Oil Analysis Parameter",
+                  "colspan": 1,
+                  "rowspan": 6,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_22_cell_3_static",
+                  "type": "label",
+                  "value": "Lab Test (report to be enclosed)",
+                  "colspan": 1,
+                  "rowspan": 6,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_22_cell_4_static",
+                  "type": "label",
+                  "value": "Parameters",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_23",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_23_cell_1_static",
+                  "type": "serial",
+                  "value": "Water Content",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_23_cell_2_spc_s20_water_content",
+                  "key": "spc_s20_water_content",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Alphanumeric value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_24",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_24_cell_1_static",
+                  "type": "serial",
+                  "value": "Viscosity",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_24_cell_2_spc_s21_viscosity",
+                  "key": "spc_s21_viscosity",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Alphanumeric value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_25",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_25_cell_1_static",
+                  "type": "serial",
+                  "value": "Base Number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_25_cell_2_spc_s22_base_number",
+                  "key": "spc_s22_base_number",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Alphanumeric value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_26",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_26_cell_1_static",
+                  "type": "serial",
+                  "value": "Acid Number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_26_cell_2_spc_s23_acid_number",
+                  "key": "spc_s23_acid_number",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Alphanumeric value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_27",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_27_cell_1_static",
+                  "type": "serial",
+                  "value": "Metal Traces",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_27_cell_2_spc_s24_metal_traces",
+                  "key": "spc_s24_metal_traces",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Alphanumeric value",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_28",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_28_cell_1_static",
+                  "type": "serial",
+                  "value": "Current / Load Checks",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_29",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_29_cell_1_static",
+                  "type": "serial",
+                  "value": "Ser",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_29_cell_2_static",
+                  "type": "label",
+                  "value": "Parameter (a.)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_29_cell_3_static",
+                  "type": "label",
+                  "value": "Reference (As per Masters)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_29_cell_4_static",
+                  "type": "label",
+                  "value": "Measured Value",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_29_cell_5_static",
+                  "type": "label",
+                  "value": "Remarks (SAT / UNSAT)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_30",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_30_cell_1_static",
+                  "type": "serial",
+                  "value": "25",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_30_cell_2_static",
+                  "type": "label",
+                  "value": "Starting current",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_30_cell_3_static",
+                  "type": "label",
+                  "value": "As per masters",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_30_cell_4_spc_s25_slide_measured",
+                  "key": "spc_s25_slide_measured",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_30_cell_5_field_5",
+                  "key": "field_5",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_31",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_31_cell_1_static",
+                  "type": "serial",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_31_cell_2_static",
+                  "type": "label",
+                  "value": "Slide In/Out",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_31_cell_3_static",
+                  "type": "label",
+                  "value": "As per masters",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_31_cell_4_spc_s25_slide_measured",
+                  "key": "spc_s25_slide_measured",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_31_cell_5_field_5",
+                  "key": "field_5",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_32",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_32_cell_1_static",
+                  "type": "serial",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_32_cell_2_static",
+                  "type": "label",
+                  "value": "Tilt In/Out",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_32_cell_3_static",
+                  "type": "label",
+                  "value": "As per masters",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_32_cell_4_spc_s25_tilt_measured",
+                  "key": "spc_s25_tilt_measured",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_32_cell_5_field_5",
+                  "key": "field_5",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_33",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_33_cell_1_static",
+                  "type": "serial",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_33_cell_2_static",
+                  "type": "label",
+                  "value": "Lowering/Hoisting",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_33_cell_3_static",
+                  "type": "label",
+                  "value": "As per masters",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_33_cell_4_spc_s25_lowering_measured",
+                  "key": "spc_s25_lowering_measured",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_33_cell_5_field_5",
+                  "key": "field_5",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_34",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_34_cell_1_static",
+                  "type": "serial",
+                  "value": "26",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_34_cell_2_static",
+                  "type": "label",
+                  "value": "Running current",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_34_cell_3_static",
+                  "type": "label",
+                  "value": "As per masters",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_34_cell_4_spc_s26_slide_measured",
+                  "key": "spc_s26_slide_measured",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_34_cell_5_field_5",
+                  "key": "field_5",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_35",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_35_cell_1_static",
+                  "type": "serial",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_35_cell_2_static",
+                  "type": "label",
+                  "value": "Slide In/Out",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_35_cell_3_static",
+                  "type": "label",
+                  "value": "As per masters",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_35_cell_4_spc_s26_slide_measured",
+                  "key": "spc_s26_slide_measured",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_35_cell_5_field_5",
+                  "key": "field_5",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_36",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_36_cell_1_static",
+                  "type": "serial",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_36_cell_2_static",
+                  "type": "label",
+                  "value": "Tilt In/Out",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_36_cell_3_static",
+                  "type": "label",
+                  "value": "As per masters",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_36_cell_4_spc_s26_tilt_measured",
+                  "key": "spc_s26_tilt_measured",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_36_cell_5_field_5",
+                  "key": "field_5",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_37",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_37_cell_1_static",
+                  "type": "serial",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_37_cell_2_static",
+                  "type": "label",
+                  "value": "Lowering/Hoisting",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_37_cell_3_static",
+                  "type": "label",
+                  "value": "As per masters",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_37_cell_4_spc_s26_lowering_measured",
+                  "key": "spc_s26_lowering_measured",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_37_cell_5_field_5",
+                  "key": "field_5",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_38",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_38_cell_1_static",
+                  "type": "serial",
+                  "value": "27",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_38_cell_2_static",
+                  "type": "label",
+                  "value": "Log Book Exist",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_38_cell_3_spc_s27_observation",
+                  "key": "spc_s27_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_38_cell_4_spc_s27_observation",
+                  "key": "spc_s27_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_38_cell_5_spc_s27_remarks",
+                  "key": "spc_s27_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_39",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_39_cell_1_static",
+                  "type": "serial",
+                  "value": "28",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_39_cell_2_static",
+                  "type": "label",
+                  "value": "Periodicity of Measurement",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_39_cell_3_spc_s28_reference",
+                  "key": "spc_s28_reference",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Monthly",
+                      "value": "Monthly"
+                    },
+                    {
+                      "label": "Quarterly",
+                      "value": "Quarterly"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_39_cell_4_spc_s28_observation",
+                  "key": "spc_s28_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Monthly",
+                      "value": "Monthly"
+                    },
+                    {
+                      "label": "Quarterly",
+                      "value": "Quarterly"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_39_cell_5_spc_s28_remarks",
+                  "key": "spc_s28_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_40",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_40_cell_1_static",
+                  "type": "serial",
+                  "value": "29",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_40_cell_2_static",
+                  "type": "label",
+                  "value": "SPM Check of Motor (For Motor Vibration)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_40_cell_3_static",
+                  "type": "label",
+                  "value": "0–20 dBm: Green / Yellow / Red (0–20 / 20–35 / >35)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_40_cell_4_spc_s29_observation",
+                  "key": "spc_s29_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "NA (Motor fitted inside the capstan casing)",
+                      "value": "NA"
+                    },
+                    {
+                      "label": "Green (0–20 dBm)",
+                      "value": "Green"
+                    },
+                    {
+                      "label": "Yellow (20–35 dBm)",
+                      "value": "Yellow"
+                    },
+                    {
+                      "label": "Red (>35 dBm)",
+                      "value": "Red"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_40_cell_5_spc_s29_remarks",
+                  "key": "spc_s29_remarks",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Auto-calculated",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_41",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_41_cell_1_static",
+                  "type": "serial",
+                  "value": "30",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_41_cell_2_static",
+                  "type": "label",
+                  "value": "Any Other Observations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_41_cell_3_static",
+                  "type": "label",
+                  "value": "Any additional observations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_41_cell_4_spc_s30_other_obs",
+                  "key": "spc_s30_other_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter any other observations (alphanumeric)...",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_42",
+              "cells": [
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_42_cell_1_static",
+                  "type": "serial",
+                  "value": "31",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_42_cell_2_static",
+                  "type": "label",
+                  "value": "Overall Remarks",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_42_cell_3_static",
+                  "type": "label",
+                  "value": "Overall assessment",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_42_cell_4_spc_s31_observation",
+                  "key": "spc_s31_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    },
+                    {
+                      "label": "SAT with Observations",
+                      "value": "SAT_with_obs"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "store_passenger_cargo_ammunition_lift_checks_matrix_1_row_42_cell_5_spc_s31_remarks",
+                  "key": "spc_s31_remarks",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    }
+  ]
+}

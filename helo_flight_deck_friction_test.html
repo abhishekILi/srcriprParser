@@ -1,0 +1,516 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+
+{% endblock css %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{% url 'ITTTM:home' %}">ITTTM</a></li>
+          <li class="breadcrumb-item active" aria-current="page">HITU</li>
+
+          <li class="breadcrumb-item active" aria-current="page">Helo Deck / Flight Deck Friction Test</li>
+          
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="portlet light bordered">
+        <div class="portlet-title">
+          <div class="caption font-green">
+            <span class="caption-subject bold">HELO DECK / FLIGHT DECK FRICTION TEST</span>
+          </div>
+        </div>
+
+        <div class="portlet-body form mt-2 mb-4">
+          <form method="post" id="helo_flight_deck_friction_test_form">
+            {% csrf_token %}
+            <div class="form-body">
+
+              <!--HEADER — Ship / Inspection Info-->
+
+              <fieldset class="custom-fieldset">
+                <legend class="legend-custom text-uppercase">Details</legend>
+                <div class="row g-3">
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control"  name="class_of_ship">
+                        <option value="">-- Select --</option>
+                        <option value="P15A">P15A</option>
+                        <option value="P17">P17</option>
+                        <option value="P17A">P17A</option>
+                        <option value="P28">P28</option>
+                        <option value="P75">P75</option>
+                      </select>
+                      <label class="form_control_1">Class of Ship</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control"  name="ship">
+                        <option value="">-- Select --</option>
+                        <option value="INS_A">INS Alpha</option>
+                        <option value="INS_B">INS Bravo</option>
+                        <option value="INS_C">INS Charlie</option>
+                        <option value="INS_D">INS Delta</option>
+                      </select>
+                      <label class="form_control_1">Ship</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <input type="date" class="form-control"  name="date_of_conduct_of_trials">
+                      <label class="form_control_1">Date of Conduct of Trials</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control"  name="place_of_conduct_of_trials">
+                        <option value="">-- Select --</option>
+                        <option value="MB">Mumbai</option>
+                        <option value="Vska">Visakhapatnam</option>
+                        <option value="K">Kochi</option>
+                        <option value="Karwar">Karwar</option>
+                        <option value="vijay">Sri Vijayapuram</option>
+                        <option value="Okha">Okha</option>
+                        <option value="porbandar">Porbandar</option>
+                      </select>
+                      <label class="form_control_1">Place of Conduct of Trials</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control"  name="occasion_for_conduct_of_trials">
+                        <option value="">-- Select --</option>
+                        <option value="Pre-Refit_Trials">Pre-Refit Trials</option>
+                        <option value="End_Refit_Trials">End of Refit Trials</option>
+                        <option value="Surprise_Checks">Surprise Checks</option>
+                      </select>
+                      <label class="form_control_1">Occasion for Conduct of Trials</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label class="form-label">
+                        Authority for Conduct of Trials
+                    </label>
+                    <!-- Alphanumeric dialogue -->
+                    <textarea class="form-control wrstg-scroll-textarea" name="authority_remarks" rows="1" placeholder=" "></textarea>
+                    <!-- DD/MM/YYYY calendar -->
+                    <input type="date" class="form-control mb-1"   name="authority_date">
+                    <!-- PDF attachment -->
+                    <input type="file" class="form-control"  name="authority_pdf" accept="application/pdf">
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control"  name="reps_present">
+                        <option value="">-- Select --</option>
+                        <option value="Ship Staff">Ship Staff</option>
+                        <option value="HITU">HITU</option>
+                        <option value="Shipyard / Dockyard">Shipyard / Dockyard</option>
+                        <option value="add_option">+ Add Option</option>
+                      </select>
+                      <label class="form_control_1">Reps Present</label>
+                    </div>
+
+                    <!-- Alphanumeric input for selected rep -->
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2"  style="display: none;">
+                      <input type="text" class="form-control" id="reps_present_data" name="reps_present_data" placeholder="Enter alphanumeric data">
+                      <label class="form_control_1">Rep Details</label>
+                    </div>
+                  </div>
+
+            </div>
+          </fieldset>
+
+          <fieldset class="custom-fieldset">
+            <legend class="legend-custom text-uppercase">Visual Inspection</legend>
+            <div class="table-responsive">
+              <table class="custom_tbl">
+                <thead>
+                  <tr class="custom-header-row">
+                    <th>Ser No.</th>
+                    <th>Description <br>a.</th>
+                    <th>Total Affected <br> Area(in cm²) <br>b.</th>
+                    <th>Location <br>Affected <br>c.</th>
+                    <th>Frame station wise <br>affected area(in cm²) <br>d.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Row 1: Structural defects -->
+                  <tr>
+                    <td>1</td>
+                    <td class="description-text">Structural defects</td>
+                    <td>
+                      <input type="number" class="form-control"  name="structural_defects">
+                    </td>
+                    <td>
+                      <select class="form-control"  name="structural_defects">
+                        <option value="">-- Select --</option>
+                      </select>
+                    </td>
+                    <td colspan="2">
+                      <input type="number" class="form-control"  name="structural_defects">
+                    </td>
+                  </tr>
+
+                  <!-- Row 2: Rust marks -->
+                  <tr>
+                    <td>2</td>
+                    <td class="description-text">Rust marks(scattered/ localized)</td>
+                      <td>
+                        <input type="number" class="form-control"  name="rust_marks">
+                    </td>
+                    <td>
+                      <select class="form-control"  name="rust_marks">
+                        <option value="">-- Select --</option>
+                      </select>
+                    </td>
+                    <td colspan="2">
+                      <input type="number" class="form-control"  name="rust_marks">
+                    </td>
+                  </tr>
+
+                  <!-- Row 3: Pitting -->
+                  <tr>
+                    <td>3</td>
+                    <td class="description-text">Pitting (scattered/ localized)</td>
+                    <td>
+                      <input type="number" class="form-control"  name="pitting">
+                    </td>
+                    <td>
+                      <select class="form-control"   name="pitting">
+                        <option value="">-- Select --</option>
+                      </select>
+                    </td>
+                    <td colspan="2">
+                      <input type="number" class="form-control"  name="pitting">
+                    </td>
+                  </tr>
+
+                  <!-- Row 4: Paint blisters -->
+                  <tr>
+                    <td>4</td>
+                    <td class="description-text">Paint blisters</td>
+                      <td>
+                        <input type="number" class="form-control"  name="paint_blisters">
+                    </td>
+                    <td>
+                      <select class="form-control"  name="paint_blisters">
+                        <option value="">-- Select --</option>
+                      </select>
+                    </td>
+                    <td colspan="2">
+                      <input type="number" class="form-control"  name="paint_blisters">
+                    </td>
+                  </tr>
+
+                  <!-- Row 5: Burn spots -->
+                  <tr>
+                    <td>5</td>
+                    <td class="description-text">Burn spots</td>
+                    <td>
+                      <input type="number" class="form-control"  name="burn_spots">
+                    </td>
+                    <td>
+                      <select class="form-control"  name="burn_spots">
+                        <option value="">-- Select --</option>
+                      </select>
+                    </td>
+                    <td colspan="2">
+                      <input type="number" class="form-control"  name="burn_spots">
+                    </td>
+                  </tr>
+
+                  <!-- Row 6: Scratch marks/ dents -->
+                  <tr>
+                    <td>6</td>
+                    <td class="description-text">Scratch marks/ dents</td>
+                    <td>
+                      <input type="number" class="form-control"  name="scratch_marks">
+                    </td>
+                    <td>
+                      <select class="form-control"  name="scratch_marks">
+                        <option value="">-- Select --</option>
+                      </select>
+                    </td>
+                    <td colspan="2">
+                      <input type="number" class="form-control"  name="scratch_marks">
+                    </td>
+                  </tr>
+
+                  <!-- Row 7: Paint peeling-off/ flaking-off -->
+                  <tr>
+                    <td>7</td>
+                    <td class="description-text">Paint peeling-off/ flaking-off</td>
+                    <td>
+                      <input type="number" class="form-control"   name="paint_peeling">
+                    </td>
+                    <td>
+                      <select class="form-control"   name="paint_peeling">
+                        <option value="">-- Select --</option>
+                      </select>
+                    </td>
+                    <td colspan="2">
+                      <input type="number" class="form-control"   name="paint_peeling">
+                    </td>
+                  </tr>
+
+                  <!-- Row 8: Loose adhesion of paint film -->
+                  <tr>
+                    <td>8</td>
+                    <td class="description-text">Loose adhesion of paint film</td>
+                    <td>
+                      <input type="number" class="form-control"  name="loose_adhesion">
+                    </td>
+                    <td>
+                      <select class="form-control"  name="loose_adhesion">
+                        <option value="">-- Select --</option>
+                      </select>
+                    </td>
+                    <td colspan="2">
+                      <input type="number" class="form-control"  name="loose_adhesion">
+                    </td>
+                  </tr>
+
+                  <!-- Row 9: Paint cracking -->
+                  <tr>
+                    <td>9</td>
+                    <td class="description-text">Paint cracking</td>
+                    <td>
+                      <input type="number" class="form-control"  name="paint_cracking">
+                    </td>
+                    <td>
+                      <select class="form-control"  name="paint_cracking">
+                        <option value="">-- Select --</option>
+                      </select>
+                    </td>
+                    <td colspan="2">
+                      <input type="number" class="form-control"  name="paint_cracking">
+                    </td>
+                  </tr>
+
+                  <!-- Row 10: Paint chipped-off -->
+                  <tr>
+                    <td>10</td>
+                    <td class="description-text">Paint chipped-off</td>
+                    <td>
+                      <input type="number" class="form-control"   name="paint_chipped">
+                    </td>
+                    <td>
+                      <select class="form-control"   name="paint_chipped">
+                        <option value="">-- Select --</option>
+                      </select>
+                    </td>
+                    <td colspan="2">
+                      <input type="number" class="form-control" name="paint_chipped">
+                    </td>
+                  </tr>
+
+                  <!-- Row 11: Undulations -->
+                  <tr>
+                    <td>11</td>
+                    <td class="description-text">Undulations</td>
+                    <td>
+                      <input type="number" class="form-control"  name="undulations">
+                    </td>
+                    <td>
+                      <select class="form-control"  name="undulations">
+                        <option value="">-- Select --</option>
+                      </select>
+                    </td>
+                    <td colspan="2">
+                      <input type="number" class="form-control"  name="undulations">
+                    </td>
+                  </tr>
+
+                  <!-- Row 12: Patch repairs undertaken by ND(Mbi)/SS -->
+                  <tr>
+                    <td>12</td>
+                    <td class="description-text">Patch repairs undertaken by ND(Mbi)/SS</td>
+                    <td>
+                      <div class="yes-no-container">
+                        <div>
+                          <input type="radio"  name="patch_repairs" value="Yes">
+                          <label>Yes</label>
+                        </div>
+                        <div>
+                          <input type="radio" name="patch_repairs" value="No">
+                          <label >No</label>
+                        </div>
+                      </div>
+                    </td>
+                    <td colspan="2">
+                      <input type="number" class="form-control"  name="patch_repairs">
+                    </td>
+                  </tr>
+
+                  <!-- Row 13: Any other observation -->
+                  <tr>
+                    <td>13</td>
+                    <td class="description-text">Any other observation</td>
+                    <td>
+                      <div class="yes-no-container">
+                        <div>
+                          <input type="radio"  name="any_other_observation" value="Yes">
+                          <label for="eq_status_13_yes">Yes</label>
+                        </div>
+                        <div>
+                          <input type="radio" id="eq_status_13_no" name="any_other_observation" value="No">
+                          <label for="eq_status_13_no">No</label>
+                        </div>
+                      </div>
+                    </td>
+                    <td colspan="2">
+                      <input type="number" class="form-control"  name="any_other_observation">
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </fieldset>
+
+          <fieldset class="custom-fieldset">
+            <legend class="legend-custom fw-semibold text-uppercase">Friction Test Readings</legend>
+            <div class="table-responsive">
+              <table id="friction_readings_table" class="custom_tbl">
+                <p>Friction coefficient readings were recorded at numeric locations on Helo Deck/ Flight Deck in vicinity of helo landing/ contact points. Average deck friction coefficient readings are as follows: -</p>
+                <thead>
+                  <tr class="custom-header-row">
+                    <th rowspan="2">Condition <br>Limiting Values</th>
+                    <th colspan="9">Frame Station - Helo Deck/ Flight Deck</th>
+                  </tr>
+                  <tr class="custom-header-row">
+                    <th>209 <br>(P)</th>
+                    <th>209 <br>(CL)</th>
+                    <th>209 <br>(S)</th>
+                    <th>214<br>(P)</th>
+                    <th>214<br>(CL)</th>
+                    <th>214<br>(S)</th>
+                    <th>218<br>(P)</th>
+                    <th>218<br>(CL)</th>
+                    <th>218<br>(S)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Wet Condition Row -->
+                  <tr>
+                    <td class="description-text">Wet (≥ 0.60)</td>
+                    <td>
+                      <input type="number" class="form-control"  name="friction_wet_209p">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control"  name="friction_wet_209cl">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control"  name="friction_wet_209s">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control"   name="friction_wet_214p">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control"  name="friction_wet_214cl">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control"  name="friction_wet_214s">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control"  name="friction_wet_218p">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control"  name="friction_wet_218cl">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control"  name="friction_wet_218s">
+                    </td>
+                  </tr>
+
+                  <!-- Oily Condition Row -->
+                  <tr>
+                    <td class="description-text">Oily (≥ 0.30)</td>
+                    <td>
+                      <input type="number" class="form-control"    name="friction_oily_209p">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control"    name="friction_oily_209cl">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control"    name="friction_oily_209s">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control"    name="friction_oily_214p">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control"    name="friction_oily_214cl">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control"    name="friction_oily_214s">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control"    name="friction_oily_218p">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control"    name="friction_oily_218cl">
+                    </td>
+                    <td>
+                      <input type="number" class="form-control"    name="friction_oily_218s">
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </fieldset>
+
+
+          <fieldset class="custom-fieldset">
+            <legend class="legend-custom text-uppercase">Additional Information</legend>
+            <div class="row g-3">
+              <!-- Overall Remarks -->
+              <div class="col-md-6 col-12">
+                <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                  <select class="form-control" id="overall_remarks" name="overall_remarks">
+                    <option value="">-- Select --</option>
+                    <option value="SAT">SAT</option>
+                    <option value="SAT_with_Observation">SAT with Observation</option>
+                    <option value="UNSAT">UNSAT</option>
+                  </select>
+                  <label class="form_control_1">Overall Remarks</label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+
+          <!-- Submit -->
+          <div class="d-flex justify-content-center mt-4 gap-2">
+            <button type="submit" class="btn btn-success px-4">Save</button>
+          </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+
+{% endblock js %}

@@ -1,0 +1,1161 @@
+{
+  "formId": "prewetting_system_trails",
+  "title": "PREWETTING SYSTEM TRIALS – HARBOUR CHECKS / SEA CHECKS",
+  "sourceFile": "prewetting_system_trails.html",
+  "sections": [
+    {
+      "id": "trial_details",
+      "title": "Trial Details",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "select",
+          "name": "meta_class",
+          "label": "Class of Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Class --",
+              "value": ""
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "select",
+          "name": "meta_ship",
+          "label": "Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Ship --",
+              "value": ""
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "date",
+          "name": "meta_date",
+          "label": "Date of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "select",
+          "name": "meta_place",
+          "label": "Place of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Place --",
+              "value": ""
+            },
+            {
+              "label": "Mumbai",
+              "value": "Mumbai"
+            },
+            {
+              "label": "Visakhapatnam",
+              "value": "Visakhapatnam"
+            },
+            {
+              "label": "Kochi",
+              "value": "Kochi"
+            },
+            {
+              "label": "Karwar",
+              "value": "Karwar"
+            },
+            {
+              "label": "Sri Vijayapuram",
+              "value": "Sri Vijayapuram"
+            },
+            {
+              "label": "Porbandar",
+              "value": "Porbandar"
+            },
+            {
+              "label": "Okha",
+              "value": "Okha"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "select",
+          "name": "meta_occasion",
+          "label": "Occasion for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select Occasion --",
+              "value": ""
+            },
+            {
+              "label": "Pre-Refit Trials",
+              "value": "Pre-Refit Trials"
+            },
+            {
+              "label": "End of Refit Trials",
+              "value": "End of Refit Trials"
+            },
+            {
+              "label": "Surprise Checks",
+              "value": "Surprise Checks"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "textarea",
+          "name": "pc_remarks_3",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "rows": 1
+        },
+        {
+          "type": "date",
+          "name": "meta_authority_date",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "input",
+          "name": "meta_authority_pdf",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "prewetting_system_inspection_parameters",
+      "title": "Prewetting System Inspection Parameters",
+      "sectionType": "hybrid",
+      "fields": [],
+      "tables": [
+        {
+          "id": "prewetting_system_inspection_parameters_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "Prewetting System Inspection Parameters",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser No.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Parametersa.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Checksb.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observationc.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarks",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ],
+            [
+              {
+                "label": "Zone No",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "No of Nozzles",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "No of Nozzles Jammed / Defective",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "prewetting_system_inspection_parameters_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "Operational Status",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "prewetting_system_inspection_parameters_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Remote mode",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_2_cell_3_static",
+                  "type": "label",
+                  "value": "Check if system can be operated remotely from DCHQ / Ops Room",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_2_cell_4_prewet_1_obs",
+                  "key": "prewet_1_obs",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Offered",
+                      "value": "Offered"
+                    },
+                    {
+                      "label": "Not Offered",
+                      "value": "Not Offered"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_2_cell_5_prewet_1_rem",
+                  "key": "prewet_1_rem",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "prewetting_system_inspection_parameters_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Local Mode / Manual mode",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_3_cell_3_static",
+                  "type": "label",
+                  "value": "Check operation of system locally",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_3_cell_4_prewet_2_obs",
+                  "key": "prewet_2_obs",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Offered",
+                      "value": "Offered"
+                    },
+                    {
+                      "label": "Not Offered",
+                      "value": "Not Offered"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_3_cell_5_prewet_2_rem",
+                  "key": "prewet_2_rem",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "prewetting_system_inspection_parameters_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "Machinery Status",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "prewetting_system_inspection_parameters_matrix_1_row_5",
+              "cells": [
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Number of Fireman running",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_5_cell_3_static",
+                  "type": "label",
+                  "value": "Functioning of Firemain",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_5_cell_4_prewet_3_obs_",
+                  "key": "prewet_3_obs[]",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter details ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_5_cell_5_prewet_3_rem",
+                  "key": "prewet_3_rem",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "prewetting_system_inspection_parameters_matrix_1_row_6",
+              "cells": [
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "4",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_6_cell_2_static",
+                  "type": "label",
+                  "value": "Fire-main pressure",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_6_cell_3_static",
+                  "type": "label",
+                  "value": "Checks for operating pressure from DCHQ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_6_cell_4_prewet_4_obs",
+                  "key": "prewet_4_obs",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Numeric value",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_6_cell_5_prewet_4_rem",
+                  "key": "prewet_4_rem",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "prewetting_system_inspection_parameters_matrix_1_row_7",
+              "cells": [
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_7_cell_1_static",
+                  "type": "serial",
+                  "value": "System Checks",
+                  "colspan": 5,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "prewetting_system_inspection_parameters_matrix_1_row_8",
+              "cells": [
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_8_cell_1_static",
+                  "type": "serial",
+                  "value": "5",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_8_cell_2_static",
+                  "type": "label",
+                  "value": "Nozzle checks",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_8_cell_3_static",
+                  "type": "label",
+                  "value": "Check for chokes, defects, No. of nozzles in the section",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_8_cell_4_prewet_5_zone_",
+                  "key": "prewet_5_zone[]",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Zone No",
+                  "inputType": "text",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_8_cell_5_static",
+                  "type": "label",
+                  "value": "Zone No",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_8_cell_6_static",
+                  "type": "label",
+                  "value": "No of Nozzles",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_8_cell_7_static",
+                  "type": "label",
+                  "value": "No of Nozzles Jammed / Defective",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_8_cell_8_static",
+                  "type": "label",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_8_cell_9_prewet_5_zone_",
+                  "key": "prewet_5_zone[]",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Zone No",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_8_cell_10_prewet_5_total_",
+                  "key": "prewet_5_total[]",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Numeric",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_8_cell_11_prewet_5_defective_",
+                  "key": "prewet_5_defective[]",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Numeric",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_8_cell_12_static",
+                  "type": "label",
+                  "value": "✕",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "prewetting_system_inspection_parameters_matrix_1_row_9",
+              "cells": [
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_9_cell_1_static",
+                  "type": "serial",
+                  "value": "Zone No",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_9_cell_2_static",
+                  "type": "label",
+                  "value": "No of Nozzles",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_9_cell_3_static",
+                  "type": "label",
+                  "value": "No of Nozzles Jammed / Defective",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_9_cell_4_static",
+                  "type": "label",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "prewetting_system_inspection_parameters_matrix_1_row_10",
+              "cells": [
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_10_cell_1_prewet_5_zone_",
+                  "key": "prewet_5_zone[]",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Zone No",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_10_cell_2_prewet_5_total_",
+                  "key": "prewet_5_total[]",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Numeric",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_10_cell_3_prewet_5_defective_",
+                  "key": "prewet_5_defective[]",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Numeric",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_10_cell_4_static",
+                  "type": "label",
+                  "value": "✕",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "prewetting_system_inspection_parameters_matrix_1_row_11",
+              "cells": [
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_11_cell_1_static",
+                  "type": "serial",
+                  "value": "6",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_11_cell_2_static",
+                  "type": "label",
+                  "value": "Spared area checks",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_11_cell_3_static",
+                  "type": "label",
+                  "value": "Checks for proper area coverage",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_11_cell_4_prewet_6_obs_",
+                  "key": "prewet_6_obs[]",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Zone Number – enter details ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_11_cell_5_prewet_6_rem",
+                  "key": "prewet_6_rem",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    },
+                    {
+                      "label": "SAT with observations",
+                      "value": "SAT_OBS"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "prewetting_system_inspection_parameters_matrix_1_row_12",
+              "cells": [
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_12_cell_1_static",
+                  "type": "serial",
+                  "value": "7",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_12_cell_2_static",
+                  "type": "label",
+                  "value": "Leakages",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_12_cell_3_static",
+                  "type": "label",
+                  "value": "Check for leakage from nozzles / unions / lines etc.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_12_cell_4_prewet_7_obs_",
+                  "key": "prewet_7_obs[]",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Zone Number – enter details ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_12_cell_5_prewet_7_rem",
+                  "key": "prewet_7_rem",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    },
+                    {
+                      "label": "SAT with observations",
+                      "value": "SAT_OBS"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "prewetting_system_inspection_parameters_matrix_1_row_13",
+              "cells": [
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_13_cell_1_static",
+                  "type": "serial",
+                  "value": "8",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_13_cell_2_static",
+                  "type": "label",
+                  "value": "Mode of operation checks",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_13_cell_3_static",
+                  "type": "label",
+                  "value": "Checks for operational state in different modes",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_13_cell_4_prewet_8_obs",
+                  "key": "prewet_8_obs",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select mode --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Manual mode",
+                      "value": "Manual mode"
+                    },
+                    {
+                      "label": "Remote mode",
+                      "value": "Remote mode"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_13_cell_5_prewet_8_rem",
+                  "key": "prewet_8_rem",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    },
+                    {
+                      "label": "SAT with observations",
+                      "value": "SAT_OBS"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "prewetting_system_inspection_parameters_matrix_1_row_14",
+              "cells": [
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_14_cell_1_static",
+                  "type": "serial",
+                  "value": "9",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_14_cell_2_static",
+                  "type": "label",
+                  "value": "Overall Remarks",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_matrix_1_row_14_cell_3_prewet_9_rem",
+                  "key": "prewet_9_rem",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    },
+                    {
+                      "label": "SAT with observations",
+                      "value": "SAT_OBS"
+                    }
+                  ],
+                  "colspan": 3,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        },
+        {
+          "id": "prewetting_system_inspection_parameters_table_2",
+          "sectionType": "simpleTable",
+          "title": "Prewetting System Inspection Parameters",
+          "topHeaders": [],
+          "columns": [
+            {
+              "key": "col_1",
+              "label": "Zone No",
+              "type": "label",
+              "align": "center"
+            },
+            {
+              "key": "col_2",
+              "label": "No of Nozzles",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_3",
+              "label": "No of Nozzles Jammed / Defective",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_4",
+              "label": "Column 4",
+              "type": "label",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "_id": "prewetting_system_inspection_parameters_table_2_row_1",
+              "cells": [
+                {
+                  "_id": "prewetting_system_inspection_parameters_table_2_row_1_cell_1_prewet_5_zone_",
+                  "key": "prewet_5_zone[]",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Zone No",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_table_2_row_1_cell_2_prewet_5_total_",
+                  "key": "prewet_5_total[]",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Numeric",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_table_2_row_1_cell_3_prewet_5_defective_",
+                  "key": "prewet_5_defective[]",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Numeric",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "prewetting_system_inspection_parameters_table_2_row_1_cell_4_static",
+                  "type": "label",
+                  "value": "✕",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    }
+  ]
+}

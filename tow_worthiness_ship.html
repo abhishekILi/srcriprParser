@@ -1,0 +1,380 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+<style>
+.remarks-field {
+    visibility: hidden;
+    height: 36px;
+    margin: 0;
+    padding: 4px 12px;
+}
+.remarks-field.visible {
+    visibility: visible;
+}
+</style>
+{% endblock css %}
+
+
+{% block content %}
+<div class="container-fluid" style="background-color: transparent;">
+  <div class="row">
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{% url 'ITTTM:home' %}">ITTTM</a></li>
+          <li class="breadcrumb-item active" aria-current="page">HITU</li>
+          <li class="breadcrumb-item active" aria-current="page">Tow Worthiness – Ships</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="portlet light bordered">
+        <div class="portlet-title">
+          <div class="caption font-green">
+            <span class="caption-subject bold">TOW WORTHINESS – SHIPS</span>
+          </div>
+        </div>
+
+        <div class="portlet-body form mt-2 mb-4">
+          <form method="post" id="tow_worthiness_ship_form">
+            {% csrf_token %}
+
+            <!-- ── Header Fields ──────────────────────────────────── -->
+            <fieldset class="custom-fieldset">
+              <div class="row g-2">
+
+                <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" id="class_of_ship_select" name="class_of_ship">
+                        <option value="">-- Select --</option>
+                        <option value="P15A">P15A</option>
+                        <option value="P17">P17</option>
+                        <option value="P17A">P17A</option>
+                        <option value="P28">P28</option>
+                        <option value="P75">P75</option>
+                      </select>
+                      <label class="form_control_1">Class of Ship</label>
+                    </div>
+                  </div>
+
+                <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" id="ship_select" name="ship">
+                        <option value="">-- Select --</option>
+                        <option value="INS_A">INS Alpha</option>
+                        <option value="INS_B">INS Bravo</option>
+                        <option value="INS_C">INS Charlie</option>
+                        <option value="INS_D">INS Delta</option>
+                      </select>
+                      <label class="form_control_1">Ship</label>
+                    </div>
+                  </div>
+
+                <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <input type="date" class="form-control" id="date_of_conduct_of_trials_input" name="date_of_conduct_of_trials">
+                      <label class="form_control_1">Date of Conduct of Trials</label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <select class="form-control" id="place_of_conduct_of_trials_select" name="place_of_conduct_of_trials">
+                        <option value="">-- Select --</option>
+                        <option value="MB">Mumbai</option>
+                        <option value="Vska">Visakhapatnam</option>
+                        <option value="K">Kochi</option>
+                        <option value="Karwar">Karwar</option>
+                        <option value="vijay">Sri Vijayapuram</option>
+                        <option value="Okha">Okha</option>
+                        <option value="porbandar">Porbandar</option>
+                      </select>
+                      <label class="form_control_1">Place of Conduct of Trials</label>
+
+                    </div>
+                  </div>
+
+                <div class="col-md-4 col-12">
+                    <label class="form-label">
+                        Authority for Conduct of Trials
+                    </label>
+                    <!-- Alphanumeric dialogue -->
+                    <textarea class="form-control wrstg-scroll-textarea"  name="authority_remarks" rows="1" placeholder=" "></textarea>
+                    <!-- DD/MM/YYYY calendar -->
+                    <input type="date" class="form-control mb-1"  name="authority_date">
+                    <!-- PDF attachment -->
+                    <input type="file" class="form-control"  name="authority_pdf" accept="application/pdf">
+                </div>
+
+              </div>
+            </fieldset>
+
+            <fieldset class="custom-fieldset">
+                <!-- <legend class="legend-custom text-uppercase">Visual Inspection</legend> -->
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                        <tr class="custom-header-row">
+                        <th>Ser No.</th>
+                        <th>Checks<br>a.</th>
+                        <th colspan="3">Observations<br>b.</th>
+                        
+                      </tr>
+                    </thead>
+                    <tbody>
+
+                      
+                      
+                      <!-- Row 1: Visual Inspection of Internal U/W Compartments -->
+                      <tr>
+                        <td>1</td>
+                        <td class="description-text">Visual Inspection of Internal U/W Compartments</td>
+                        <td colspan="3">
+                          <input type="file" class="form-control"  name="visual_inspection_pdf" accept="application/pdf">
+                        </td>
+                      </tr>
+
+                      <!-- Row 2: Chalk Test WT/ GT Doors, Hatches, Port Holes/ Scuttles -->
+                      <tr>
+                        <td>2</td>
+                        <td class="description-text">Chalk Test WT/ GT Doors, Hatches, Port Holes/ Scuttles</td>
+                        <td>
+                          <select class="form-control" id="chalk_test_type" name="chalk_test_type">
+                            <option value="">-- Select --</option>
+                            <option value="WT /GT Door">WT /GT Door</option>
+                            <option value="WT Hatches">WT Hatches</option>
+                            <option value="EEH/EES">EEH/EES</option>
+                            <option value="Port Holes/ Scuttles">Port Holes/ Scuttles</option>
+                          </select>
+                        </td>
+                        <td colspan="2">
+                          <textarea class="form-control wrstg-scroll-textarea" id="chalk_test_remarks" name="chalk_test_remarks" rows="1" placeholder=" "></textarea>
+                        </td>
+                      </tr>
+
+                      <!-- Row 3: Towing Arrangements -->
+                      <tr>
+                        <td>3</td>
+                        <td class="description-text">Towing Arrangements</td>
+                        <td>
+                          <textarea class="form-control wrstg-scroll-textarea"  name="towing_arrangements" rows="1" placeholder=" "></textarea>
+                        </td>
+                        <td>
+                          <input type="number" class="form-control"  name="towing_area">
+                        </td>
+                        <td>
+                          <textarea class="form-control wrstg-scroll-textarea"  name="towing_remarks" rows="1" placeholder=" "></textarea>
+                        </td>
+                      </tr>
+                      <!-- Row 4: Twin Towing Bollards -->
+                      <tr>
+                        <td>4</td>
+                        <td class="description-text">Twin Towing Bollards</td>
+                        <td colspan="3">
+                          <textarea class="form-control wrstg-scroll-textarea"  name="twin_towing_bollards" rows="1" placeholder=" "></textarea>
+                        </td>
+                      </tr>
+
+                      <!-- Row 5: Ventilation Openings -->
+                      <tr>
+                        <td>5</td>
+                        <td class="description-text">Ventilation Openings on Weather Deck and Trunkings Piercing WT Boundaries</td>
+                        <td colspan="3">
+                          <textarea class="form-control wrstg-scroll-textarea"  name="ventilation_openings" rows="1" placeholder=" "></textarea>
+                        </td>
+                      </tr>
+
+                      <!-- Row 6: Loose Items -->
+                      <tr>
+                        <td>6</td>
+                        <td class="description-text">Loose Items on Weather Deck and Internal Compartments</td>
+                        <td colspan="3">
+                          <textarea class="form-control wrstg-scroll-textarea"  name="loose_items" rows="1" placeholder=" "></textarea>
+                        </td>
+                      </tr>
+
+                      <!-- Row 7: Structural Openings -->
+                      <tr>
+                        <td>7</td>
+                        <td class="description-text">Structural Openings/ Soft Patches</td>
+                        <td colspan="3">
+                          <textarea class="form-control wrstg-scroll-textarea"  name="structural_openings" rows="1" placeholder=" "></textarea>
+                        </td>
+                      </tr>
+
+                      <!-- Row 8: Tank Manhole Covers -->
+                      <tr>
+                        <td>8</td>
+                        <td class="description-text">Securing of Tank Manhole Covers</td>
+                        <td colspan="3">
+                          <textarea class="form-control wrstg-scroll-textarea"  name="tank_manhole_covers" rows="1" placeholder=" "></textarea>
+                        </td>
+                      </tr>
+                      <!-- Row 9: Weather Deck/Superstructure -->
+                      <tr>
+                        <td>9</td>
+                        <td class="description-text">Weather Deck/ Superstructure</td>
+                        <td colspan="3">
+                          <textarea class="form-control wrstg-scroll-textarea"  name="weather_deck_superstructure" rows="1" placeholder=" "></textarea>
+                        </td>
+                      </tr>
+                      <!-- Row 10: Stability Data -->
+                      <tr>
+                        <td>10</td>
+                        <td class="description-text">Stability Data</td>
+                        <td colspan="3">
+                          <textarea class="form-control wrstg-scroll-textarea"  name="stability_data" rows="1" placeholder=" "></textarea>
+                        </td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+              </fieldset>
+
+
+              <fieldset class="custom-fieldset">
+                <legend class="legend-custom text-uppercase">Enclosure to Oi/C HITU(Mbi)</legend>
+                <div class="row g-2">
+
+                  <div class="col-md-4 col-12">
+                    <label class="form-label">Fax</label>
+                    <textarea class="form-control wrstg-scroll-textarea"  name="enclosure_fax" rows="1" placeholder=" "></textarea>
+                  </div>
+
+                  <div class="col-md-4 col-12">
+                    <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                      <input type="date" class="form-control" name="enclosure_date">
+                      <label class="form_control_1">Date</label>
+                    </div>
+                  </div>
+
+                </div>
+              </fieldset>
+
+            <fieldset class="custom-fieldset">
+                <!-- <legend class="legend-custom text-uppercase">Visual Inspection</legend> -->
+                <div class="table-responsive">
+                  <table class="custom_tbl">
+                    <thead>
+                        <tr class="custom-header-row">
+                        <th>Ser No.</th>
+                        <th>Compartment / Location / Equipment<br>a.</th>
+                        <th>Observations<br>b.</th>
+                        <th>Remarks<br>c.</th> 
+                      </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="2">1</td>
+                            <td colspan="3" class="description-text"><b>Visual Inspection of  Weather Deck</b></td>                     
+                        </tr>
+
+                        <tr>
+                          <td>
+                            <label class="form-label">Location</label>
+                            <select class="form-control"  name="location_1">
+                              <option value="">-- Select --</option>
+                              <option value="Foxle">Foxle</option>
+                              <option value="Catwalk">Catwalk</option>
+                              <option value="Helo Deck">Helo Deck</option>
+                              <option value="Wether Deck">Wether Deck</option>
+                              <option value="Boat Deck">Boat Deck</option>
+                              <option value="Bridge Top">Bridge Top</option>
+                              <option value="Weather Deck">Weather Deck</option>
+                              <option value="Other locations">Other locations</option>
+                            </select>
+                          </td>
+                          <td>
+                            <select class="form-control observation-select"  name="observation_1">
+                              <option value="">-- Select --</option>
+                              <option value="Nil">Nil</option>
+                              <option value="Observation">Observation</option>
+                            </select>
+                          </td>
+                          <td>
+                            <textarea class="form-control wrstg-scroll-textarea remarks-field"  name="remarks_1" rows="1" placeholder=" "></textarea>
+                          </td>
+                        </tr>
+                                                
+                        <tr>
+                            <td rowspan="2">2</td>
+                            <td colspan="3" class="description-text"><b>Internal Underwater Hull, Tanks and Compartment</b></td>                     
+                        
+                        </tr>
+                        <tr>
+                          <td>
+                            <label class="form-label">Compartment Name</label>
+                            <textarea class="form-control wrstg-scroll-textarea"  name="compartment_name_2" rows="1" placeholder=" "></textarea>
+                          </td>
+                          <td>
+                            <select class="form-control observation-select" id="observation_2" name="observation_2">
+                              <option value="">-- Select --</option>
+                              <option value="Nil">Nil</option>
+                              <option value="Observation">Observation</option>
+                            </select>
+                          </td>
+                          <td>
+                            <textarea class="form-control wrstg-scroll-textarea remarks-field"  name="remarks_2" rows="1" placeholder=" "></textarea>
+                          </td>
+                        </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+              </fieldset>
+
+            <div class="d-flex justify-content-center mt-4">
+              <button type="submit" class="btn btn-primary px-5">Submit</button>
+            </div>
+
+          </form>
+        </div><!-- /portlet-body -->
+      </div><!-- /portlet -->
+    </div>
+  </div>
+</div>
+{% endblock content %}
+
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+<script>
+// Toggle remarks textarea visibility based on observation selection
+document.addEventListener('DOMContentLoaded', function() {
+    const observationSelects = document.querySelectorAll('.observation-select');
+    
+    observationSelects.forEach(select => {
+        // Set initial state
+        handleObservationChange(select);
+        
+        // Add change listener
+        select.addEventListener('change', function() {
+            handleObservationChange(this);
+        });
+    });
+    
+    function handleObservationChange(selectElement) {
+        const selectedValue = selectElement.value;
+        const selectId = selectElement.id;
+        const remarksId = selectId.replace('observation_', 'remarks_');
+        const remarksField = document.getElementById(remarksId);
+        
+        if (remarksField) {
+            if (selectedValue === 'Observation') {
+                remarksField.classList.add('visible');
+                remarksField.focus();
+            } else {
+                remarksField.classList.remove('visible');
+                remarksField.value = ''; // Clear the text when hiding
+            }
+        }
+    }
+});
+</script>
+{% endblock js %}

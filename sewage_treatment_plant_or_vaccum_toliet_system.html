@@ -1,0 +1,1164 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+<style>
+  .lst-table {
+    table-layout: fixed;
+    width: 100%;
+    min-width: 1400px;
+  }
+  .lst-table th,
+  .lst-table td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    vertical-align: top;
+    font-size: 14px;
+    line-height: 1.35;
+    padding: 6px;
+  }
+  .lst-table input,
+  .lst-table textarea,
+  .lst-table select {
+    width: 100%;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .lst-table textarea {
+    resize: vertical;
+    min-height: 60px;
+  }
+  .lst-table .serial-no  { width: 6%;  text-align: center; font-weight: 700; }
+  .lst-table .param-col  { width: 22%; }
+  .lst-table .check-col  { width: 24%; }
+  .lst-table .obs-col    { width: 22%; }
+  .lst-table .remarks-col{ width: 26%; }
+  .lst-table input::placeholder,
+  .lst-table textarea::placeholder { color: #5f6b7a; opacity: 1; }
+  .subhead-row td { background: #eef5ff; font-weight: 700; font-size: 15px; }
+  /* Yes/No and Ops/Non-ops radio containers */
+  .yn-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .yn-container label {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  /* Dialogue / observation boxes */
+  .dialogue-box-wrap { margin-top: 6px; }
+  .dialogue-box-wrap.d-none { display: none; }
+  /* Dynamic add/remove rows */
+  .dynamic-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-bottom: 6px;
+  }
+  .dynamic-row textarea,
+  .dynamic-row input { flex: 1; }
+  .dynamic-row .btn-remove { flex-shrink: 0; margin-top: 2px; }
+  /* Auto-populated readonly remarks */
+  .readonly-remarks { background: #f5f7fa; }
+  /* check text pre-line */
+  .check-text { white-space: pre-line; }
+</style>
+{% endblock css %}
+
+{% block content %}
+
+<div class="container-fluid" style="background-color: transparent;">
+  <div class="row">
+
+    <!-- Breadcrumb -->
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{% url 'ITTTM:home' %}">ITTTM</a></li>
+          <li class="breadcrumb-item active" aria-current="page">HITU</li>
+          <li class="breadcrumb-item active" aria-current="page">STP / VTS Protocol Sheets</li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="col-md-12">
+      <div class="portlet light bordered">
+        <div class="portlet-title">
+          <div class="caption font-green">
+            <span class="caption-subject bold">
+              SEWAGE TREATMENT PLANT / VACUUM TOILET SYSTEM – PROTOCOL SHEET
+            </span>
+          </div>
+        </div>
+
+        <div class="portlet-body form mt-2 mb-4">
+          <form method="post" id="stp_vts_protocol_form" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- ══════════════════════════════════════════
+                 HEADER META
+            ══════════════════════════════════════════ -->
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">Trial Details</legend>
+
+              <div class="row mb-3">
+
+                <!-- Class of Ship -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Class of Ship</label>
+                  <select class="form-select" id="meta_class" name="meta_class">
+                    <option value="">-- Select Class --</option>
+                    {# Linked with CMMS #}
+                  </select>
+                </div>
+
+                <!-- Ship -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Ship</label>
+                  <select class="form-select" id="meta_ship" name="meta_ship">
+                    <option value="">-- Select Ship --</option>
+                    {# Linked with CMMS #}
+                  </select>
+                </div>
+
+                <!-- Date of Conduct of Trials -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Date of Conduct of Trials</label>
+                  <input type="date" class="form-control" id="meta_date" name="meta_date">
+                </div>
+
+              </div><!-- /row -->
+
+              <div class="row mb-3">
+
+                <!-- Place of Conduct of Trials -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Place of Conduct of Trials</label>
+                  <select class="form-select" id="meta_place" name="meta_place">
+                    <option value="">-- Select Place --</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Visakhapatnam">Visakhapatnam</option>
+                    <option value="Kochi">Kochi</option>
+                    <option value="Karwar">Karwar</option>
+                    <option value="Sri Vijayapuram">Sri Vijayapuram</option>
+                    <option value="Porbandar">Porbandar</option>
+                    <option value="Okha">Okha</option>
+                  </select>
+                </div>
+
+                <!-- Occasion for Conduct of Trials -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Occasion for Conduct of Trials</label>
+                  <select class="form-select" id="meta_occasion" name="meta_occasion">
+                    <option value="">-- Select Occasion --</option>
+                    <option value="Pre-Refit Trials">Pre-Refit Trials</option>
+                    <option value="End of Refit Trials">End of Refit Trials</option>
+                    <option value="Surprise Checks">Surprise Checks</option>
+                  </select>
+                </div>
+
+                <!-- Authority for Conduct of Trials -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold">Authority for Conduct of Trials</label>
+                  <textarea class="form-control wrstg-scroll-textarea" name="pc_remarks_3" rows="1" placeholder=" "></textarea>
+                  <input type="date" class="form-control mb-1"
+                         id="meta_authority_date" name="meta_authority_date">
+                  <input type="file" class="form-control"
+                         id="meta_authority_pdf" name="meta_authority_pdf"
+                         accept="application/pdf">
+                </div>
+
+              </div><!-- /row -->
+            </fieldset>
+            <!-- ══ END HEADER META ══ -->
+
+            <!-- ══════════════════════════════════════════
+                 MAIN INSPECTION TABLE
+            ══════════════════════════════════════════ -->
+            <fieldset class="custom-fieldset">
+              {% comment %} <legend class="legend-custom text-uppercase">STP / VTS Inspection Parameters</legend> {% endcomment %}
+
+              <div class="table-responsive">
+                <table class="custom_tbl lst-table" id="stp_tbl_main">
+                  <thead class="table-dark-head">
+                    <tr>
+                      <th class="serial-no">Ser No.</th>
+                      <th class="param-col">Parameter<br><small>a.</small></th>
+                      <th class="check-col">Checks<br><small>b.</small></th>
+                      <th class="obs-col">Observations<br><small>c.</small></th>
+                      <th class="remarks-col">Remarks<br><small>d.</small></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+
+                    <!-- ══ Plant Definition ══ -->
+                    <tr class="subhead-row">
+                      <td colspan="5">Plant Definition</td>
+                    </tr>
+
+                    <!-- Ser 1 – Make -->
+                    <tr>
+                      <td class="serial-no">1</td>
+                      <td>Make</td>
+                      <td colspan="3">
+                        <select class="form-select" id="stp_1_obs" name="stp_1_obs"
+                                style="max-width:360px;">
+                          <option value="">-- Select (Link with CMMS) --</option>
+                          {# Populated from CMMS #}
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 2 – Model -->
+                    <tr>
+                      <td class="serial-no">2</td>
+                      <td>Model</td>
+                      <td colspan="3">
+                        <select class="form-select" id="stp_2_obs" name="stp_2_obs"
+                                style="max-width:360px;">
+                          <option value="">-- Select (Link with CMMS) --</option>
+                          {# Populated from CMMS #}
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- ══ Operational Status ══ -->
+                    <tr class="subhead-row">
+                      <td colspan="5">Operational Status</td>
+                    </tr>
+
+                    <!-- Ser 3 – Remote Indicator Panel (DCHQ) (Fixed H2S Sensors)
+                         Sub-rows: 3a Electrical hygiene | 3b Switches | 3c Indicators -->
+                    <tr>
+                      <td class="serial-no" rowspan="3">3</td>
+                      <td rowspan="3">
+                        Remote Indicator Panel (DCHQ)<br>(Fixed H2S Sensors)
+                      </td>
+                      <!-- 3a -->
+                      <td>
+                        Electrical hygiene<br>
+                        <small>(Carbon deposit on connectors, pitted lugs. Check tightness
+                        of<BR> electrical cable connections and fasteners)</small>
+                      </td>
+                      <td>
+                        <div class="yn-container">
+                          <label><input type="radio" name="stp_3a_obs" value="Yes"> Yes</label>
+                          <label><input type="radio" name="stp_3a_obs" value="No"> No</label>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_3a_rem" id="stp_3a_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="SAT_OBS">SAT with Observation</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                        <div class="dialogue-box-wrap d-none" id="stp_3a_dialog_wrap">
+                          <textarea class="form-control mt-1" name="stp_3a_dialog" rows="2"
+                            placeholder="Enter observation details"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+                    <!-- 3b -->
+                    <tr>
+                      <td>Functioning of Switches</td>
+                      <td>
+                        <div class="yn-container">
+                          <label><input type="radio" name="stp_3b_obs" value="Ops"> Ops</label>
+                          <label><input type="radio" name="stp_3b_obs" value="Non Ops"> Non Ops</label>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_3b_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <!-- 3c -->
+                    <tr>
+                      <td>Functioning of Indicators</td>
+                      <td>
+                        <div class="yn-container">
+                          <label><input type="radio" name="stp_3c_obs" value="Ops"> Ops</label>
+                          <label><input type="radio" name="stp_3c_obs" value="Non Ops"> Non Ops</label>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_3c_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 4 – Local Control Panel
+                         Sub-rows: 4a Electrical hygiene | 4b Watertight | 4c Locking |
+                                   4d Switches | 4e Indicators -->
+                    <tr>
+                      <td class="serial-no" rowspan="5">4</td>
+                      <td rowspan="5">Local Control Panel</td>
+                      <!-- 4a -->
+                      <td>
+                        Electrical hygiene<br>
+                        <small>(Carbon deposit on connectors, pitted lugs. Check tightness
+                        of <BR>electrical cable connections and fasteners)</small>
+                      </td>
+                      <td>
+                        <div class="yn-container">
+                          <label><input type="radio" name="stp_4a_obs" value="Yes"> Yes</label>
+                          <label><input type="radio" name="stp_4a_obs" value="No"> No</label>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_4a_rem" id="stp_4a_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="SAT_OBS">SAT with Observation</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                        <div class="dialogue-box-wrap d-none" id="stp_4a_dialog_wrap">
+                          <textarea class="form-control mt-1" name="stp_4a_dialog" rows="2"
+                            placeholder="Enter observation details"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+                    <!-- 4b -->
+                    <tr>
+                      <td>Watertight integrity of rubber beading of panel</td>
+                      <td>
+                        <div class="yn-container">
+                          <label><input type="radio" name="stp_4b_obs" value="Yes"> Yes</label>
+                          <label><input type="radio" name="stp_4b_obs" value="No"> No</label>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_4b_rem" id="stp_4b_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="SAT_OBS">SAT with Observation</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                        <div class="dialogue-box-wrap d-none" id="stp_4b_dialog_wrap">
+                          <textarea class="form-control mt-1" name="stp_4b_dialog" rows="2"
+                            placeholder="Enter observation details"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+                    <!-- 4c -->
+                    <tr>
+                      <td>Locking arrangement of Panel</td>
+                      <td>
+                        <div class="yn-container">
+                          <label><input type="radio" name="stp_4c_obs" value="Yes"> Yes</label>
+                          <label><input type="radio" name="stp_4c_obs" value="No"> No</label>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_4c_rem" id="stp_4c_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="SAT_OBS">SAT with Observation</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                        <div class="dialogue-box-wrap d-none" id="stp_4c_dialog_wrap">
+                          <textarea class="form-control mt-1" name="stp_4c_dialog" rows="2"
+                            placeholder="Enter observation details"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+                    <!-- 4d -->
+                    <tr>
+                      <td>Functioning of Switches</td>
+                      <td>
+                        <div class="yn-container">
+                          <label><input type="radio" name="stp_4d_obs" value="Ops"> Ops</label>
+                          <label><input type="radio" name="stp_4d_obs" value="Non Ops"> Non Ops</label>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_4d_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <!-- 4e -->
+                    <tr>
+                      <td>Functioning of Indicators</td>
+                      <td>
+                        <div class="yn-container">
+                          <label><input type="radio" name="stp_4e_obs" value="Ops"> Ops</label>
+                          <label><input type="radio" name="stp_4e_obs" value="Non Ops"> Non Ops</label>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_4e_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 5 – Level Sensors Collection Tank -->
+                    <tr>
+                      <td class="serial-no">5</td>
+                      <td>Level Sensors Collection Tank</td>
+                      <td>Functioning of sensors</td>
+                      <td>
+                        <div class="yn-container">
+                          <label><input type="radio" name="stp_5_obs" value="Ops"> Ops</label>
+                          <label><input type="radio" name="stp_5_obs" value="Non Ops"> Non Ops</label>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_5_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 6 – Check Level Sensors from ONEGA Panel -->
+                    <tr>
+                      <td class="serial-no">6</td>
+                      <td>Check Level Sensors from ONEGA Panel</td>
+                      <td>Functioning of Alarm</td>
+                      <td>
+                        <div class="yn-container">
+                          <label><input type="radio" name="stp_6_obs" value="Ops"> Ops</label>
+                          <label><input type="radio" name="stp_6_obs" value="Non Ops"> Non Ops</label>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_6_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 7 – Calibration of Fixed H2S Sensors -->
+                    <tr>
+                      <td class="serial-no">7</td>
+                      <td>Calibration of Fixed H2S Sensors</td>
+                      <td>Last calibration undertaken on</td>
+                      <td>
+                        <input type="date" class="form-control"
+                               id="stp_7_obs" name="stp_7_obs">
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_7_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 8 – Calibration of Portable H2S Sensors (date + Add option) -->
+                    <tr>
+                      <td class="serial-no">8</td>
+                      <td>Calibration of Portable H2S Sensors</td>
+                      <td>Last calibration undertaken on</td>
+                      <td>
+                        <div id="stp_8_dates_wrap">
+                          <div class="d-flex gap-2 align-items-center mb-1 stp-8-row">
+                            <input type="date" class="form-control" name="stp_8_obs[]">
+                            <button type="button"
+                                    class="btn btn-sm btn-danger stp-8-remove-btn"
+                                    style="white-space:nowrap;">&#10005;</button>
+                          </div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-secondary mt-1"
+                                id="stp_8_add_btn">+ Add</button>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_8_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 9 – Inspection Glass Cover / level tube -->
+                    <tr>
+                      <td class="serial-no">9</td>
+                      <td>Inspection Glass Cover / level tube</td>
+                      <td>Check transparency</td>
+                      <td>
+                        <div class="yn-container">
+                          <label><input type="radio" name="stp_9_obs" value="Yes"> Yes</label>
+                          <label><input type="radio" name="stp_9_obs" value="No"> No</label>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_9_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 10 – Log Book -->
+                    <tr>
+                      <td class="serial-no">10</td>
+                      <td>Log Book</td>
+                      <td>Updation of log book</td>
+                      <td>
+                        <div class="yn-container">
+                          <label><input type="radio" name="stp_10_obs" value="Yes"> Yes</label>
+                          <label><input type="radio" name="stp_10_obs" value="No"> No</label>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_10_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 11 – Motor Insulation Readings (auto SAT/UNSAT) -->
+                    <tr>
+                      <td class="serial-no">11</td>
+                      <td>
+                        Check for Motor (Macerator, Mixing &amp; Draining,<BR>
+                        OBD &amp; Chlorine Pumps) Insulation Readings
+                      </td>
+                      <td>Value to be greater than 2 M Ohms</td>
+                      <td>
+                        <div class="input-group">
+                          <input type="number" step="0.01" class="form-control"
+                                 id="stp_11_obs" name="stp_11_obs"
+                                 placeholder="Numeric value">
+                          <span class="input-group-text">M Ohms</span>
+                        </div>
+                      </td>
+                      <td>
+                        <!-- Auto-populated: ≥2 → SAT | <2 → UNSAT -->
+                        <input class="form-control readonly-remarks"
+                               id="stp_11_rem" name="stp_11_rem"
+                               readonly placeholder="Auto: SAT / UNSAT">
+                      </td>
+                    </tr>
+
+                    <!-- Ser 12 – SPM Check of Motor (auto remarks via dropdown) -->
+                    <tr>
+                      <td class="serial-no">12</td>
+                      <td>SPM Check of Motor (For Motor Vibration)</td>
+                      <td class="check-text">0-20 dbm
+Green / Yellow / Red
+(0-20 / 20-35 / &gt;35)</td>
+                      <td>
+                        <select class="form-select" id="stp_12_obs" name="stp_12_obs">
+                          <option value="">-- Select --</option>
+                          <option value="NA">NA</option>
+                          <option value="Green">Green</option>
+                          <option value="Yellow">Yellow</option>
+                          <option value="Red">Red</option>
+                        </select>
+                      </td>
+                      <td>
+                        <!-- Auto-populated based on dropdown selection -->
+                        <input class="form-control readonly-remarks"
+                               id="stp_12_rem" name="stp_12_rem"
+                               readonly
+                               placeholder="Auto: NA / SAT / SAT with observation / UNSAT">
+                        <!-- Shown only when Yellow selected -->
+                        <div class="dialogue-box-wrap d-none" id="stp_12_dialog_wrap">
+                          <textarea class="form-control mt-1"
+                                    id="stp_12_dialog" name="stp_12_dialog"
+                                    rows="2"
+                                    placeholder="Enter observation details"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 13 – Condition of Tank Level Alarm -->
+                    <tr>
+                      <td class="serial-no">13</td>
+                      <td>Condition of Tank Level Alarm</td>
+                      <td>Ops status</td>
+                      <td>
+                        <div class="yn-container">
+                          <label><input type="radio" name="stp_13_obs" value="Ops"> Ops</label>
+                          <label><input type="radio" name="stp_13_obs" value="Non Ops"> Non Ops</label>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_13_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 14 – Status of Pressure gauge in Priming Line and OBD Pump -->
+                    <tr>
+                      <td class="serial-no">14</td>
+                      <td>Status of Pressure gauge in Priming Line and OBD Pump</td>
+                      <td>Ops status</td>
+                      <td>
+                        <div class="yn-container">
+                          <label><input type="radio" name="stp_14_obs" value="Ops"> Ops</label>
+                          <label><input type="radio" name="stp_14_obs" value="Non Ops"> Non Ops</label>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_14_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- ══ Ventilation Arrangement ══ -->
+                    <tr class="subhead-row">
+                      <td colspan="5">Ventilation Arrangement</td>
+                    </tr>
+
+                    <!-- Ser 15 – Natural Ventilation Arrangement for Tanks -->
+                    <tr>
+                      <td class="serial-no">15</td>
+                      <td>Natural Ventilation Arrangement for Tanks</td>
+                      <td>Check for ventilation arrangement</td>
+                      <td>
+                        <div class="yn-container">
+                          <label><input type="radio" name="stp_15_obs" value="Ops"> Ops</label>
+                          <label><input type="radio" name="stp_15_obs" value="Non Ops"> Non Ops</label>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_15_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 16 – Forced Ventilation of the Tank -->
+                    <tr>
+                      <td class="serial-no">16</td>
+                      <td>Forced Ventilation of the Tank</td>
+                      <td>Check for ventilation arrangement</td>
+                      <td>
+                        <div class="yn-container">
+                          <label><input type="radio" name="stp_16_obs" value="Ops"> Ops</label>
+                          <label><input type="radio" name="stp_16_obs" value="Non Ops"> Non Ops</label>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_16_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 17 – Check for Forced Exhaust Ventilation trunking -->
+                    <tr>
+                      <td class="serial-no">17</td>
+                      <td>Check for Forced Exhaust Ventilation trunking for Compartment</td>
+                      <td>Ventilation trunking to reach upto 150 mm above deck</td>
+                      <td>
+                        <div class="yn-container">
+                          <label><input type="radio" name="stp_17_obs" value="Ops"> Ops</label>
+                          <label><input type="radio" name="stp_17_obs" value="Non Ops"> Non Ops</label>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_17_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- ══ Structural Assessment ══ -->
+                    <tr class="subhead-row">
+                      <td colspan="5">Structural Assessment</td>
+                    </tr>
+
+                    <!-- Ser 18 – Condition of Foundations (textarea + Add option) -->
+                    <tr>
+                      <td class="serial-no">18</td>
+                      <td>Condition of Foundations</td>
+                      <td>Corrosion / Pitting / Unpainted</td>
+                      <td>
+                        <div id="stp_18_obs_wrap">
+                          <div class="dynamic-row stp-18-row">
+                            <textarea class="form-control" name="stp_18_obs[]" rows="2"
+                              placeholder="Enter details (alphanumeric)"></textarea>
+                            <button type="button"
+                              class="btn btn-sm btn-danger btn-remove stp-18-remove-btn"
+                              style="white-space:nowrap;">&#10005;</button>
+                          </div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-secondary mt-1"
+                                id="stp_18_add_btn">+ Add</button>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_18_rem" id="stp_18_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="SAT_OBS">SAT with Observation</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                        <div class="dialogue-box-wrap d-none" id="stp_18_dialog_wrap">
+                          <textarea class="form-control mt-1" name="stp_18_dialog" rows="2"
+                            placeholder="Enter observation details"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 19 – Date of Last Pressure Test conducted -->
+                    <tr>
+                      <td class="serial-no">19</td>
+                      <td>Date of Last Pressure Test conducted</td>
+                      <td>Date of last pressure test</td>
+                      <td>
+                        <input type="date" class="form-control"
+                               id="stp_19_obs" name="stp_19_obs">
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_19_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 20 – Pressure Test Certificate / QC Checks Certificate* -->
+                    <tr>
+                      <td class="serial-no">20</td>
+                      <td>Pressure Test Certificate / QC Checks Certificate*</td>
+                      <td>Certificate to be attached by SS</td>
+                      <td colspan="2">
+                        <input type="file" class="form-control"
+                               id="stp_20_pdf" name="stp_20_pdf"
+                               accept="application/pdf">
+                      </td>
+                    </tr>
+
+                    <!-- ══ Effluent Discharge Test ══ -->
+                    <tr class="subhead-row">
+                      <td colspan="5">Effluent Discharge Test</td>
+                    </tr>
+
+                    <!-- Ser 21 – BOD -->
+                    <tr>
+                      <td class="serial-no">21</td>
+                      <td>Bio-Oxygen Demand, BOD (mg/l)</td>
+                      <td>Less than 50 mg/l</td>
+                      <td>
+                        <div class="input-group">
+                          <input type="number" step="0.01" class="form-control"
+                                 id="stp_21_obs" name="stp_21_obs"
+                                 placeholder="Numeric value">
+                          <span class="input-group-text">Mg/l</span>
+                        </div>
+                      </td>
+                      <!-- Remarks cell rowspan=3 covers Ser 21,22,23 -->
+                      <td rowspan="3">
+                        <input class="form-control readonly-remarks"
+                               id="stp_effluent_rem" name="stp_effluent_rem"
+                               readonly
+                               placeholder="Auto: SAT if all values within range">
+                        <div class="mt-1" style="font-size:12px; color:#555;">
+                          If all values equal to or within range – SAT
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 22 – Total Suspended Solids -->
+                    <tr>
+                      <td class="serial-no">22</td>
+                      <td>Total Suspended Solids (mg/l)</td>
+                      <td>Less than 100 mg/l</td>
+                      <td>
+                        <div class="input-group">
+                          <input type="number" step="0.01" class="form-control"
+                                 id="stp_22_obs" name="stp_22_obs"
+                                 placeholder="Numeric value">
+                          <span class="input-group-text">Mg/l</span>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 23 – Fecal Coliform Count -->
+                    <tr>
+                      <td class="serial-no">23</td>
+                      <td>Fecal Coliform Count</td>
+                      <td>Less than 250 fecal coliform counts / 100 ml</td>
+                      <td>
+                        <input type="number" step="1" class="form-control"
+                               id="stp_23_obs" name="stp_23_obs"
+                               placeholder="Numeric value">
+                      </td>
+                    </tr>
+
+                    <!-- Ser 24 – Check for Effluent Certificate -->
+                    <tr>
+                      <td class="serial-no">24</td>
+                      <td>Check for Effluent Certificate</td>
+                      <td>Date of last effluent test</td>
+                      <td>
+                        <div style="max-width: 280px;">
+                          <label class="form-label mb-1"
+                                 style="font-size:13px; font-weight:600;">
+                            Month and Year
+                          </label>
+                          <input type="month" class="form-control"
+                                 id="apt_10_rem" name="apt_10_rem">
+                        </div>
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_24_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 25 – Check For ISPPC -->
+                    <tr>
+                      <td class="serial-no">25</td>
+                      <td>Check For ISPPC</td>
+                      <td>Date of last ISPPC test</td>
+                      <td>
+                        <input type="date" class="form-control"
+                               id="stp_25_obs" name="stp_25_obs">
+                      </td>
+                      <td>
+                        <select class="form-select" name="stp_25_rem">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 26 – Any other observations (textarea + Add option) -->
+                    <tr>
+                      <td class="serial-no">26</td>
+                      <td>Any other observations</td>
+                      <td colspan="3">
+                        <div id="stp_26_obs_wrap">
+                          <div class="dynamic-row stp-26-row">
+                            <textarea class="form-control" name="stp_26_obs[]" rows="2"
+                              placeholder="Enter details (alphanumeric)"></textarea>
+                            <button type="button"
+                              class="btn btn-sm btn-danger btn-remove stp-26-remove-btn"
+                              style="white-space:nowrap;">&#10005;</button>
+                          </div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-secondary mt-1"
+                                id="stp_26_add_btn">+ Add</button>
+                      </td>
+                    </tr>
+
+                    <!-- Ser 27 – Overall Remarks (Dropdown as per PDF) -->
+                    <tr>
+                      <td class="serial-no">27</td>
+                      <td>Overall Remarks</td>
+                      <td colspan="3">
+                        <select class="form-select" id="stp_27_rem" name="stp_27_rem"
+                                style="max-width:320px;">
+                          <option value="">-- Select --</option>
+                          <option value="SAT">SAT</option>
+                          <option value="SAT_OBS">SAT with Observation</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                        <!-- Shown when SAT with Observation is selected -->
+                        <div class="dialogue-box-wrap d-none mt-2" id="stp_27_dialog_wrap">
+                          <textarea class="form-control"
+                                    id="stp_27_dialog" name="stp_27_dialog"
+                                    rows="3"
+                                    placeholder="Enter observation details"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+
+                  </tbody>
+                </table>
+              </div><!-- /.table-responsive -->
+            </fieldset>
+            <!-- ══ END MAIN TABLE ══ -->
+
+            <div class="d-flex justify-content-center mt-3">
+              <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+
+          </form>
+        </div><!-- /.portlet-body -->
+      </div><!-- /.portlet -->
+    </div><!-- /.col -->
+  </div><!-- /.row -->
+</div><!-- /.container-fluid -->
+
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ══════════════════════════════════════════════════════
+     Helper – show/hide dialogue textarea when a SELECT
+     has a specific trigger value selected
+  ══════════════════════════════════════════════════════ */
+  function bindSelectDialog(selectId, dialogWrapId, triggerValue) {
+    var sel  = document.getElementById(selectId);
+    var wrap = document.getElementById(dialogWrapId);
+    if (!sel || !wrap) return;
+    function apply() {
+      wrap.classList.toggle('d-none', sel.value !== triggerValue);
+    }
+    sel.addEventListener('change', apply);
+    apply();
+  }
+
+  /* ══════════════════════════════════════════════════════
+     Helper – generic dynamic add / remove rows
+     (for div-based dynamic rows)
+  ══════════════════════════════════════════════════════ */
+  function bindDynamicRows(cfg) {
+    var addBtn = document.getElementById(cfg.addBtnId);
+    var wrap   = document.getElementById(cfg.wrapperId);
+    if (!addBtn || !wrap) return;
+
+    addBtn.addEventListener('click', function () {
+      var row       = document.createElement('div');
+      row.className = cfg.rowClass;
+      row.innerHTML = cfg.newRowHTML;
+      wrap.appendChild(row);
+    });
+
+    wrap.addEventListener('click', function (e) {
+      if (e.target.classList.contains(cfg.removeBtnClass)) {
+        if (wrap.querySelectorAll('.' + cfg.rowClass).length > (cfg.minRows || 1)) {
+          e.target.closest('.' + cfg.rowClass).remove();
+        }
+      }
+    });
+  }
+
+  /* ══════════════════════════════════════════════════════
+     Ser 3a – Remote Indicator Panel: SAT_OBS dialogue
+  ══════════════════════════════════════════════════════ */
+  bindSelectDialog('stp_3a_rem', 'stp_3a_dialog_wrap', 'SAT_OBS');
+
+  /* ══════════════════════════════════════════════════════
+     Ser 4a / 4b / 4c – Local Control Panel: SAT_OBS dialogues
+  ══════════════════════════════════════════════════════ */
+  bindSelectDialog('stp_4a_rem', 'stp_4a_dialog_wrap', 'SAT_OBS');
+  bindSelectDialog('stp_4b_rem', 'stp_4b_dialog_wrap', 'SAT_OBS');
+  bindSelectDialog('stp_4c_rem', 'stp_4c_dialog_wrap', 'SAT_OBS');
+
+  /* ══════════════════════════════════════════════════════
+     Ser 11 – Motor Insulation: auto SAT / UNSAT
+     ≥ 2 M Ohms → SAT  |  < 2 M Ohms → UNSAT
+  ══════════════════════════════════════════════════════ */
+  (function () {
+    var ins = document.getElementById('stp_11_obs');
+    var rem = document.getElementById('stp_11_rem');
+    if (!ins || !rem) return;
+
+    ins.addEventListener('input', function () {
+      var val = parseFloat(this.value);
+      if (this.value === '' || isNaN(val)) { rem.value = ''; return; }
+      rem.value = (val >= 2) ? 'SAT' : 'UNSAT';
+    });
+  })();
+
+  /* ══════════════════════════════════════════════════════
+     Ser 12 – SPM Check: dropdown → auto remarks + dialogue
+     NA → NA | Green → SAT | Yellow → SAT with observation
+     Red → UNSAT
+  ══════════════════════════════════════════════════════ */
+  (function () {
+    var sel        = document.getElementById('stp_12_obs');
+    var rem        = document.getElementById('stp_12_rem');
+    var dialogWrap = document.getElementById('stp_12_dialog_wrap');
+    if (!sel || !rem) return;
+
+    var rules = {
+      'NA':     { remark: 'NA',                   showDialog: false },
+      'Green':  { remark: 'SAT',                  showDialog: false },
+      'Yellow': { remark: 'SAT with observation', showDialog: true  },
+      'Red':    { remark: 'UNSAT',                showDialog: false }
+    };
+
+    function apply() {
+      var rule = rules[sel.value] || { remark: '', showDialog: false };
+      rem.value = rule.remark;
+      if (dialogWrap) {
+        dialogWrap.classList.toggle('d-none', !rule.showDialog);
+      }
+    }
+    sel.addEventListener('change', apply);
+    apply();
+  })();
+
+  /* ══════════════════════════════════════════════════════
+     Ser 18 – Condition of Foundations: SAT_OBS dialogue
+  ══════════════════════════════════════════════════════ */
+  bindSelectDialog('stp_18_rem', 'stp_18_dialog_wrap', 'SAT_OBS');
+
+  /* ══════════════════════════════════════════════════════
+     Ser 21-23 – Effluent: combined auto SAT / UNSAT
+     All three filled AND within limits → SAT, else UNSAT
+  ══════════════════════════════════════════════════════ */
+  (function () {
+    var rules = [
+      { id: 'stp_21_obs', limit: 50  },   // BOD < 50
+      { id: 'stp_22_obs', limit: 100 },   // TSS < 100
+      { id: 'stp_23_obs', limit: 250 }    // Fecal coliform < 250
+    ];
+    var remEl = document.getElementById('stp_effluent_rem');
+    if (!remEl) return;
+
+    function update() {
+      var allFilled = true;
+      var allPass   = true;
+
+      rules.forEach(function (r) {
+        var el = document.getElementById(r.id);
+        if (!el || el.value === '') { allFilled = false; return; }
+        var val = parseFloat(el.value);
+        if (isNaN(val) || val >= r.limit) { allPass = false; }
+      });
+
+      remEl.value = !allFilled ? '' : (allPass ? 'SAT' : 'UNSAT');
+    }
+
+    rules.forEach(function (r) {
+      var el = document.getElementById(r.id);
+      if (el) el.addEventListener('input', update);
+    });
+  })();
+
+  /* ══════════════════════════════════════════════════════
+     Ser 27 – Overall Remarks: SAT_OBS dialogue
+  ══════════════════════════════════════════════════════ */
+  bindSelectDialog('stp_27_rem', 'stp_27_dialog_wrap', 'SAT_OBS');
+
+  /* ══════════════════════════════════════════════════════
+     Ser 8 – Portable H2S calibration dates: +Add / remove
+  ══════════════════════════════════════════════════════ */
+  (function () {
+    var addBtn = document.getElementById('stp_8_add_btn');
+    var wrap   = document.getElementById('stp_8_dates_wrap');
+    if (!addBtn || !wrap) return;
+
+    addBtn.addEventListener('click', function () {
+      var row       = document.createElement('div');
+      row.className = 'd-flex gap-2 align-items-center mb-1 stp-8-row';
+      row.innerHTML =
+        '<input type="date" class="form-control" name="stp_8_obs[]">' +
+        '<button type="button" class="btn btn-sm btn-danger stp-8-remove-btn"' +
+        ' style="white-space:nowrap;">&#10005;</button>';
+      wrap.appendChild(row);
+    });
+
+    wrap.addEventListener('click', function (e) {
+      if (e.target.classList.contains('stp-8-remove-btn')) {
+        if (wrap.querySelectorAll('.stp-8-row').length > 1) {
+          e.target.closest('.stp-8-row').remove();
+        }
+      }
+    });
+  })();
+
+  /* ══════════════════════════════════════════════════════
+     Ser 18 – Condition of Foundations: +Add / remove
+  ══════════════════════════════════════════════════════ */
+  bindDynamicRows({
+    addBtnId:       'stp_18_add_btn',
+    wrapperId:      'stp_18_obs_wrap',
+    rowClass:       'stp-18-row',
+    removeBtnClass: 'stp-18-remove-btn',
+    newRowHTML:
+      '<textarea class="form-control" name="stp_18_obs[]" rows="2"' +
+      ' placeholder="Enter details (alphanumeric)"></textarea>' +
+      '<button type="button" class="btn btn-sm btn-danger btn-remove stp-18-remove-btn"' +
+      ' style="white-space:nowrap;">&#10005;</button>',
+    minRows: 1
+  });
+
+  /* ══════════════════════════════════════════════════════
+     Ser 26 – Any other observations: +Add / remove
+  ══════════════════════════════════════════════════════ */
+  bindDynamicRows({
+    addBtnId:       'stp_26_add_btn',
+    wrapperId:      'stp_26_obs_wrap',
+    rowClass:       'stp-26-row',
+    removeBtnClass: 'stp-26-remove-btn',
+    newRowHTML:
+      '<textarea class="form-control" name="stp_26_obs[]" rows="2"' +
+      ' placeholder="Enter details (alphanumeric)"></textarea>' +
+      '<button type="button" class="btn btn-sm btn-danger btn-remove stp-26-remove-btn"' +
+      ' style="white-space:nowrap;">&#10005;</button>',
+    minRows: 1
+  });
+
+  /* ══════════════════════════════════════════════════════
+     WRSTGQuarterly common init
+  ══════════════════════════════════════════════════════ */
+  if (typeof WRSTGQuarterly !== 'undefined') {
+    WRSTGQuarterly.init({
+      extraTableIds:      [],
+      visibilityBindings: [],
+      submitConfirmation: { formId: 'stp_vts_protocol_form' }
+    });
+  }
+
+});
+</script>
+<script>
+  document.getElementById('stp_24_obs').addEventListener('input', function (e) {
+    let value = e.target.value.replace(/\D/g, ''); // Remove all non-digit characters
+    
+    if (value.length > 2) {
+      // Insert slash after the first two digits (MM/YYYY)
+      e.target.value = value.substring(0, 2) + '/' + value.substring(2, 6);
+    } else {
+      e.target.value = value;
+    }
+  });
+
+  // Optional: Basic validation to ensure month isn't greater than 12
+  document.getElementById('stp_24_obs').addEventListener('blur', function (e) {
+    let parts = e.target.value.split('/');
+    if (parts[0] > 12) {
+      alert("Please enter a valid month (01-12)");
+      e.target.value = "";
+    }
+  });
+</script>
+{% endblock js %}

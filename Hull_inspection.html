@@ -1,0 +1,1941 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+{% endblock css %}
+
+{% block content %}
+<div class="container-fluid" style="background-color: transparent;">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet light bordered">
+                <div class="portlet-title">
+                    <div class="caption font-green">
+                        <span class="caption-subject bold">HULL INSPECTION & TRIALS UNIT</span>
+                    </div>
+                </div>
+
+                <div class="portlet-body form mt-2 mb-4">
+                    <form method="post" id="puwhi_form" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="form-body">
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 1 – PRELIMINARY INFORMATION
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">1. PRELIMINARY UNDERWATER HULL INSPECTION (PUWHI)</legend>
+                                <div class="row g-3">
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <select class="form-control" name="ship_class" required>
+                                                <option value="">--Select--</option>
+                                                <option value="Naval">Naval</option>
+                                                <option value="Commercial">Commercial</option>
+                                                {% for ship in ship_options %}
+                                                <option value="{{ ship.value }}">{{ ship.label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            <label class="form_control_1">Class / Name of Ship <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <select class="form-control" name="ship" required>
+                                                <option value="">--Select--</option>
+                                                <option value="INS KOCHI">INS KOCHI</option>
+                                                <option value="INS RANVEER">INS RANVEER</option>
+                                                {% for ship in ship_options %}
+                                                <option value="{{ ship.value }}">{{ ship.label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            <label class="form_control_1">Ship <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <input type="date" class="form-control" name="date_of_inspection" required>
+                                            <label class="form_control_1">Date of Inspection <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <input type="text" class="form-control" name="authority_for_inspection" placeholder=" " required>
+                                            <label class="form_control_1">Authority for Inspection <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <input type="file" class="form-control" name="authority_signal_upload" accept=".pdf,.jpg,.jpeg,.png">
+                                            <label class="form_control_1">Upload Authority Signal / Document</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <input type="text" class="form-control" name="hitu_inspectors" placeholder=" " required>
+                                            <label class="form_control_1">HITU's Inspectors <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 2 – DETAILS OF PREVIOUS DOCKING
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">2. Details of Previous Docking (From Last Docking Report)</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl" id="prev_docking_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th>Parameter</th>
+                                                <th style="width:30%;">Details / Selection</th>
+                                                <th style="width:25%;">Specific Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <!-- 2a. Docking Version (Previous) -->
+                                            <tr>
+                                                <td class="serial-no">a</td>
+                                                <td>Docking Version</td>
+                                                <td>
+                                                    <select class="form-control" name="prev_docking_version" onchange="handleOthersDialogue(this, 'prev_dock_ver_other_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Ver I">Ver I</option>
+                                                        <option value="Ver II">Ver II</option>
+                                                        <option value="NHQ/MoD approved">NHQ/MoD approved</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                    <div id="prev_dock_ver_other_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="prev_docking_version_other" rows="1" placeholder="Specify..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="prev_docking_version_details" rows="1" placeholder="Specific details..."></textarea></td>
+                                            </tr>
+
+                                            <!-- 2b. Nature of Docking (Previous) -->
+                                            <tr>
+                                                <td class="serial-no">b</td>
+                                                <td>Nature of Docking</td>
+                                                <td>
+                                                    <select class="form-control" name="prev_nature_docking" onchange="handleOthersDialogue(this, 'prev_nat_dock_other_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Ops">Ops</option>
+                                                        <option value="Emergency">Emergency</option>
+                                                        <option value="AMP">AMP</option>
+                                                        <option value="EAMP">EAMP</option>
+                                                        <option value="SR">SR</option>
+                                                        <option value="NR">NR</option>
+                                                        <option value="MR">MR</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                    <div id="prev_nat_dock_other_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="prev_nature_docking_other" rows="1" placeholder="Specify..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="prev_nature_docking_details" rows="1" placeholder="Specific details..."></textarea></td>
+                                            </tr>
+
+                                            <!-- 2c. Details of Last Refit -->
+                                            <tr>
+                                                <td class="serial-no">c</td>
+                                                <td>Details of Last Refit</td>
+                                                <td>
+                                                    <select class="form-control mb-1" name="last_refit_type" onchange="handleOthersDialogue(this, 'last_refit_type_other_box')">
+                                                        <option value="">--Type of Refit--</option>
+                                                        <option value="NR">NR</option>
+                                                        <option value="MR">MR</option>
+                                                        <option value="SR">SR</option>
+                                                        <option value="EAMP">EAMP</option>
+                                                        <option value="AMP">AMP</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                    <div id="last_refit_type_other_box" style="display:none;" class="mt-1 mb-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="last_refit_type_other" rows="1" placeholder="Specify..."></textarea>
+                                                        <input type="number" class="form-control mt-1" name="last_refit_year" placeholder="Year" min="1980" max="2099">
+                                                    </div>
+                                                    
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="last_refit_details" rows="2" placeholder="Specific details..."></textarea></td>
+                                            </tr>
+
+                                            <!-- 2d. Details of NR/MR -->
+                                            <tr>
+                                                <td class="serial-no">d</td>
+                                                <td>Details of NR/MR</td>
+                                                <td>
+                                                    <select class="form-control mb-1" name="nr_mr_type" onchange="handleOthersDialogue(this, 'nr_mr_other_box')">
+                                                        <option value="">--Type--</option>
+                                                        <option value="NR">NR</option>
+                                                        <option value="MR">MR</option>
+                                                        <option value="SR">SR</option>
+                                                        <option value="EAMP">EAMP</option>
+                                                        <option value="AMP">AMP</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                    <div id="nr_mr_other_box" style="display:none;" class="mt-1 mb-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="nr_mr_other" rows="1" placeholder="Specify..."></textarea>
+                                                        <input type="number" class="form-control mt-1" name="nr_mr_year" placeholder="Year" min="1980" max="2099">
+                                                    </div>
+                                                    
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="nr_mr_details" rows="2" placeholder="Specific details..."></textarea></td>
+                                            </tr>
+
+                                            <!-- 2e. Docked At -->
+                                            <tr>
+                                                <td class="serial-no">e</td>
+                                                <td>Docked At</td>
+                                                <td>
+                                                    <input type="text" class="form-control" name="prev_docked_at" placeholder="Dockyard / Location">
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="prev_docked_at_details" rows="1" placeholder="Specific details..."></textarea></td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 3 – DOCKING (PRESENT)
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">3. Docking (Present)</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl" id="docking_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th>Parameter</th>
+                                                <th style="width:30%;">Details / Selection</th>
+                                                <th style="width:25%;">Specific Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <!-- 3a. Docking Version -->
+                                            <tr>
+                                                <td class="serial-no">3a</td>
+                                                <td>Docking Version</td>
+                                                <td>
+                                                    <select class="form-control" name="cur_docking_version" onchange="handleOthersDialogue(this, 'cur_dock_ver_other_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Ver I">Ver I</option>
+                                                        <option value="Ver II">Ver II</option>
+                                                        <option value="NHQ/MoD approved">NHQ/MoD approved</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                    <div id="cur_dock_ver_other_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="cur_docking_version_other" rows="1" placeholder="Specify..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="cur_docking_version_details" rows="1" placeholder="Specific details..."></textarea></td>
+                                            </tr>
+
+                                            <!-- 3b. Nature of Docking -->
+                                            <tr>
+                                                <td class="serial-no">3b</td>
+                                                <td>Nature of Docking</td>
+                                                <td>
+                                                    <select class="form-control" name="cur_nature_docking" onchange="handleOthersDialogue(this, 'cur_nat_dock_other_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Ops">Ops</option>
+                                                        <option value="Emergency">Emergency</option>
+                                                        <option value="AMP">AMP</option>
+                                                        <option value="EAMP">EAMP</option>
+                                                        <option value="SR">SR</option>
+                                                        <option value="NR">NR</option>
+                                                        <option value="MR">MR</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                    <div id="cur_nat_dock_other_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="cur_nature_docking_other" rows="1" placeholder="Specify..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="cur_nature_docking_details" rows="1" placeholder="Specific details..."></textarea></td>
+                                            </tr>
+
+                                            <!-- 3c. No of Dock Blocks Wedged -->
+                                            <tr>
+                                                <td class="serial-no">3c</td>
+                                                <td>No of Dock Blocks Wedged</td>
+                                                <td>
+                                                    <input type="number" class="form-control" name="dock_blocks_wedged" min="0" placeholder="Enter number">
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="dock_blocks_wedged_details" rows="1" placeholder="Specific details..."></textarea></td>
+                                            </tr>
+
+                                            <!-- 3d. No of Dock Blocks Excessively Crushed -->
+                                            <tr>
+                                                <td class="serial-no">3d</td>
+                                                <td>No of Dock Blocks Excessively Crushed</td>
+                                                <td>
+                                                    <input type="number" class="form-control" name="dock_blocks_crushed" min="0" placeholder="Enter number">
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="dock_blocks_crushed_details" rows="1" placeholder="Specific details..."></textarea></td>
+                                            </tr>
+
+                                            <!-- 3e. Are all UW openings clear of Dock blocks -->
+                                            <tr>
+                                                <td class="serial-no">3e</td>
+                                                <td>Are all UW Openings Clear of Dock Blocks?</td>
+                                                <td>
+                                                    <select class="form-control" name="uw_openings_clear" onchange="handleYesNoDialogue(this, 'uw_openings_clear_box', null)">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="No">No</option>
+                                                    </select>
+                                                    <div id="uw_openings_clear_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="uw_openings_clear_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="uw_openings_clear_details" rows="1" placeholder="Specific details..."></textarea></td>
+                                            </tr>
+
+                                            <!-- 3f. Duration of Docking -->
+                                            <tr>
+                                                <td class="serial-no">3f</td>
+                                                <td>Duration of Docking</td>
+                                                <td>
+                                                    <input type="number" class="form-control" name="docking_duration_days" min="0" placeholder="Number of days">
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="docking_duration_details" rows="1" placeholder="Specific details..."></textarea></td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 4 – UNDERWATER CLEANING
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">4. Underwater Cleaning</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th style="width:28%;">Parameter</th>
+                                                <th style="width:22%;">Observation</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <!-- 4a. Presence of Marine Growth -->
+                                            <tr>
+                                                <td class="serial-no">4a</td>
+                                                <td>Presence of Marine Growth</td>
+                                                <td>
+                                                    <select class="form-control" name="marine_growth" onchange="handleConditionalRemark(this, 'marine_growth_rem', ['Yes'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="marine_growth_rem" rows="1" placeholder="Describe if Yes..." disabled></textarea></td>
+                                            </tr>
+
+                                            <!-- 4b. Cleaning of Propellers -->
+                                            <tr>
+                                                <td class="serial-no">4b</td>
+                                                <td>Cleaning of Propellers</td>
+                                                <td>
+                                                    <select class="form-control" name="propeller_cleaning" onchange="handleConditionalRemark(this, 'prop_clean_rem', ['Pending', 'In progress'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Completed">Completed</option>
+                                                        <option value="Pending">Pending</option>
+                                                        <option value="In progress">In Progress</option>
+                                                    </select>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="prop_clean_rem" rows="1" placeholder="Describe if Pending/In Progress..." disabled></textarea></td>
+                                            </tr>
+
+                                            <!-- 4c. Remnants of Ropes / Fishing Nets -->
+                                            <tr>
+                                                <td class="serial-no">4c</td>
+                                                <td>Remnants of Ropes, Fishing Nets or any Foreign Objects</td>
+                                                <td>
+                                                    <select class="form-control" name="foreign_objects" onchange="handleConditionalRemark(this, 'foreign_objects_rem', ['Yes'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="No">No</option>
+                                                    </select>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="foreign_objects_rem" rows="1" placeholder="Describe if Yes..." disabled></textarea></td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 5 – PAINTING
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">5. Painting</legend>
+
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th style="width:28%;">Parameter</th>
+                                                
+                                                <th style="width:22%;">Observation</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="4">Details of Paint scheme (From Last Docking Report) 
+                                                    
+                                                </td>
+                                            </tr>
+
+                                            <!-- 5a. Last full renewal of paint scheme -->
+                                            <tr>
+                                                <td class="serial-no" rowspan="2">a</td>
+                                                <td rowspan="2">Last full renewal of paint scheme
+                                                    <select class="form-control" name="full_renewal_refit_type" onchange="handleOthersDialogue(this, 'full_renewal_other_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="NR">NR</option>
+                                                        <option value="MR">MR</option>
+                                                        <option value="SR">SR</option>
+                                                        <option value="EAMP">EAMP</option>
+                                                        <option value="AMP">AMP</option>
+                                                        <option value="Others">Others</option></select> 
+                                                       
+                                                    <div id="full_renewal_other_box" style="display:none;" class="mt-1 mb-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="full_renewal_other" rows="1" placeholder="Specify..."></textarea>
+                                                        <input type="number" class="form-control mt-1" name="full_renewal_year" placeholder="Year" min="1980" max="2099">
+                                                    </div>
+                                                    
+                                                </td>
+                                                
+                                                <td rowspan="2">Paint OEM :<br>
+                                                    <select class="form-control" name="full_renewal_paint_oem">
+                                                        <option value="">--Select--</option>
+                                                        <option value="OEM 1">NR</option>
+                                                        <option value="OEM 2">SR</option>
+                                                        <option value="OEM 2">EAMP</option>
+                                                        <option value="OEM 2">AMP</option>
+                                                        <option value="OEM 2">OTHER</option></select>
+                                                        </select>
+                                                    <div id="nr_mr_other_box" style="display:none;" class="mt-1 mb-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="nr_mr_other" rows="1" placeholder="Specify..."></textarea>
+                                                        <input type="number" class="form-control mt-1" name="nr_mr_year" placeholder="Year" min="1980" max="2099">
+                                                    </div>
+                                                    
+                                                </td>
+                                                
+                                                <td>
+                                                    <table class="table table-sm" style="border: 1px solid #ddd; margin-bottom: 0;">
+                                                        <thead style="background-color: ">
+                                                            <tr>
+                                                                <th style="border: 1px solid ">Type of Coat</th>
+                                                                <th style="border: 1px solid #ddd; padding: 5px;">DFT</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;">Primer</td>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;"><input type="text" class="form-control form-control-sm" name="fr_primer" placeholder=""></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;">AC 1</td>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;"><input type="text" class="form-control form-control-sm" name="fr_ac1" placeholder=""></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;">AC 2</td>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;"><input type="text" class="form-control form-control-sm" name="fr_ac2" placeholder=""></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;">AC 3</td>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;"><input type="text" class="form-control form-control-sm" name="fr_ac3" placeholder=""></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;">TC</td>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;"><input type="text" class="form-control form-control-sm" name="fr_tc" placeholder=""></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;">AF 1</td>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;"><input type="text" class="form-control form-control-sm" name="fr_af1" placeholder=""></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;">AF 2</td>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;"><input type="text" class="form-control form-control-sm" name="fr_af2" placeholder=""></td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                
+                                            </tr>
+
+                                            <!-- 5b. Cleaning of Propellers -->
+                                            
+
+                                            <!-- 5b. Last Touch up of paint scheme -->
+                                            <tr>
+                                                <td class="serial-no" rowspan="2">b</td>
+                                                <td rowspan="2"> Last Touch up of paint scheme 
+                                                    <select class="form-control" name="touchup_refit_type" onchange="handleOthersDialogue(this, 'touchup_other_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="NR">NR</option>
+                                                        <option value="MR">MR</option>
+                                                        <option value="SR">SR</option>
+                                                        <option value="EAMP">EAMP</option>
+                                                        <option value="AMP">AMP</option>
+                                                        <option value="Others">Others</option></select>
+                                                    <div id="touchup_other_box" style="display:none;" class="mt-1 mb-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="touchup_other" rows="1" placeholder="Specify..."></textarea>
+                                                        <input type="number" class="form-control mt-1" name="touchup_year" placeholder="Year" min="1980" max="2099">
+                                                    </div>
+                                                    
+
+                                                </td>
+                                                
+                                                <td rowspan="2">Paint OEM :<br>
+                                                    <select class="form-control" name="full_renewal_paint_oem">
+                                                        <option value="">--Select--</option>
+                                                        <option value="OEM 1">NR</option>
+                                                        <option value="OEM 2">SR</option>
+                                                        <option value="OEM 2">EAMP</option>
+                                                        <option value="OEM 2">AMP</option>
+                                                        <option value="OEM 2">OTHER</option></select>
+                                                        </select>
+                                                    <div id="nr_mr_other_box" style="display:none;" class="mt-1 mb-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="nr_mr_other" rows="1" placeholder="Specify..."></textarea>
+                                                        <input type="number" class="form-control mt-1" name="nr_mr_year" placeholder="Year" min="1980" max="2099">
+                                                    </div>
+                                                    
+                                                </td>
+                                                
+                                                <td>
+                                                    <table class="table table-sm" style="border: 1px solid #ddd; margin-bottom: 0;">
+                                                        <thead style="background-color: ">
+                                                            <tr>
+                                                                <th style="border: 1px solid ">Type of Coat</th>
+                                                                <th style="border: 1px solid #ddd; padding: 5px;">DFT</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;">Primer</td>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;"><input type="text" class="form-control form-control-sm" name="fr_primer" placeholder=""></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;">AC 1</td>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;"><input type="text" class="form-control form-control-sm" name="fr_ac1" placeholder=""></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;">AC 2</td>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;"><input type="text" class="form-control form-control-sm" name="fr_ac2" placeholder=""></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;">AC 3</td>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;"><input type="text" class="form-control form-control-sm" name="fr_ac3" placeholder=""></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;">TC</td>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;"><input type="text" class="form-control form-control-sm" name="fr_tc" placeholder=""></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;">AF 1</td>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;"><input type="text" class="form-control form-control-sm" name="fr_af1" placeholder=""></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;">AF 2</td>
+                                                                <td style="border: 1px solid #ddd; padding: 5px;"><input type="text" class="form-control form-control-sm" name="fr_af2" placeholder=""></td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                
+                                            </tr>
+                                            <tr>
+                                            <td colspan="4">Condition of A/F </td>
+                                            </tr>
+
+                                            <!-- 5c. Remnants of Ropes / Fishing Nets -->
+                                            
+                                                
+                                                
+                                            <tr><tr><td class="serial-no">a</td><td>General Outer Bottom</td><td rowspan="6"><select class="form-control" name="rust_a"><option value="">--Select--</option><option>Minor</option><option>Major</option><option>Bare metal</option><option>Nil</option><option>Others</option></select></td><td rowspan="6"><textarea class="form-control wrstg-scroll-textarea" name="rust_a_loc" rows="1" placeholder="Location..."></textarea></td></tr>
+                                            <tr><td class="serial-no">b</td><td>Boot top</td></tr>
+                                            <tr><td class="serial-no">c</td><td>Stern / Aft cut up</td></tr>
+                                            <tr><td class="serial-no">d</td><td>Rudders</td></tr>
+                                            <tr><td class="serial-no">e</td><td>Bilge keel, stem, stabilizers, weld seams</td></tr>
+                                            <tr><td class="serial-no">f</td><td>Old dock block areas</td></tr>
+                                            {% comment %} <tr>
+                                                <td class="serial-no">6</td>
+                                                <td>Other Observations</td>
+                                                <td>
+                                                    <select class="form-control" name="rust_g_sel" onchange="handleYesNoDialogue(this, 'rust_g_box', null)">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                    <div id="rust_g_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="rust_g_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td> {% endcomment %}
+                                                
+
+                                            </tr>
+
+                                            <tr>
+                                                <tr><tr><td class="serial-no">g</td><td>Other observations </td>
+                                                    <td><select class="form-control" name="painting_other_obs" onchange="handleConditionalRemark(this, 'painting_other_rem', ['Yes'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="No">No</option>
+                                                    </select>   
+                                                </td>
+                                                    <td><textarea class="form-control wrstg-scroll-textarea" name="painting_other_rem" rows="1" placeholder="Describe" disabled style="background-color: #e9ecef;"></textarea></td></tr>
+                                            </tr>
+                                            <tr>
+                                                <tr><tr><td class="serial-no">h</td><td>Paint scheme being applied/ scope of UW painting in present docking  </td>
+                                                    <td rowspan="6">
+                                                        <select class="form-control" name="rust_a">
+                                                            <option value="">--Select--</option>
+                                                            <option>Full Renewal</option>
+                                                            <option>Maintenance </option>
+                                                            <option>Full Renewal</option>
+                                                            <option>Others</option></select></td>
+                                                        <td rowspan="6"><textarea class="form-control wrstg-scroll-textarea" name="rust_a_loc" rows="1" placeholder="Describe"></textarea></td></tr>
+
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </fieldset>
+
+
+                                    <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">6. RUSTING & CORROSION </legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                             <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th style="width:28%;">Parameter</th>
+                                                <th style="width:22%;">Observation</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="3">Areas having rust & corrosion <td>
+                                            
+                                            <tr>
+                                                <td class="serial-no">a</td>
+                                                <td>General Outer bottom</td>
+                                                <td rowspan="6">
+                                                    <select class="form-control" name="rust_observation" onchange="handleOthersDialogue(this, 'rust_obs_other_box'); handleConditionalRemark(this, 'rust_remarks', ['Minor', 'Major', 'Bare metal', 'Others'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Minor">Minor</option>
+                                                        <option value="Major">Major</option>
+                                                        <option value="Bare metal">Bare metal</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                    <div id="rust_obs_other_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="rust_obs_other" rows="1" placeholder="Specify..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td rowspan="6"><textarea class="form-control wrstg-scroll-textarea" name="rust_remarks" rows="3" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+                                                
+                                            <tr>
+                                                <td class="serial-no">b</td>
+                                                <td>Boot top</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">c</td>
+                                                <td>Stern / Aft cut up</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">d</td>
+                                                <td>Rudders</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">e</td>
+                                                <td>Bilge keel, stem, stabilizers, weld seams</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">f</td>
+                                                <td>Old dock block areas</td>
+                                            </tr>
+                                            
+                                            <tr>
+                                                <td class="serial-no">g</td>
+                                                <td>Other Observations</td>
+                                                <td>
+                                                <select class="form-control" name="rust_g_obs" onchange="handleConditionalRemark(this, 'rust_g_remarks', ['Yes'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                         <option value="No">No</option>
+                                                    </select>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="rust_g_remarks" rows="1" placeholder="Describe" disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+
+
+                                <!-- 5a. Last Full Renewal of Paint Scheme -->
+                                {% comment %} <div class="group-header-row mt-2">
+                                    <span class="group-header-cell d-block text-uppercase font-weight-bold">(a) Last Full Renewal of Paint Scheme</span>
+                                </div>
+                                <div class="row g-3 mt-1 mb-2 ps-2">
+                                    <div class="col-md-3 col-12">
+                                        <select class="form-control" name="full_renewal_refit_type" onchange="handleOthersDialogue(this, 'full_renewal_other_box')">
+                                            <option value="">--Type of Refit--</option>
+                                            <option value="NR">NR</option><option value="MR">MR</option>
+                                            <option value="SR">SR</option><option value="EAMP">EAMP</option>
+                                            <option value="AMP">AMP</option><option value="Others">Others</option>
+                                        </select>
+                                        <div id="full_renewal_other_box" style="display:none;" class="mt-1">
+                                            <input type="text" class="form-control" name="full_renewal_refit_other" placeholder="Specify...">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 col-12">
+                                        <input type="number" class="form-control" name="full_renewal_year" placeholder="Year" min="1980" max="2099">
+                                    </div>
+                                    <div class="col-md-3 col-12">
+                                        <input type="text" class="form-control" name="full_renewal_paint_oem" placeholder="Paint OEM">
+                                    </div>
+                                    <div class="col-md-4 col-12">
+                                        <select class="form-control mb-1" name="full_renewal_during_type" onchange="handleOthersDialogue(this, 'full_renewal_dur_other_box')">
+                                            <option value="">--During (Refit Type)--</option>
+                                            <option value="NR">NR</option><option value="MR">MR</option>
+                                            <option value="SR">SR</option><option value="EAMP">EAMP</option>
+                                            <option value="AMP">AMP</option><option value="Others">Others</option>
+                                        </select>
+                                        <div id="full_renewal_dur_other_box" style="display:none;" class="mt-1">
+                                            <input type="text" class="form-control" name="full_renewal_during_other" placeholder="Specify...">
+                                        </div>
+                                        <input type="number" class="form-control mt-1" name="full_renewal_during_year" placeholder="During Year" min="1980" max="2099">
+                                    </div>
+                                </div>
+                                <div class="table-responsive mb-2">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr><th>Type of Coat</th><th>DFT</th><th>Primer</th><th>AC 1</th><th>AC 2</th><th>AC 3</th><th>TC</th><th>AF 1</th><th>AF 2</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><input type="text" class="form-control" name="fr_coat_type" placeholder="Type"></td>
+                                                <td><input type="text" class="form-control" name="fr_dft" placeholder="DFT"></td>
+                                                <td><input type="text" class="form-control" name="fr_primer" placeholder="Primer"></td>
+                                                <td><input type="text" class="form-control" name="fr_ac1" placeholder="AC1"></td>
+                                                <td><input type="text" class="form-control" name="fr_ac2" placeholder="AC2"></td>
+                                                <td><input type="text" class="form-control" name="fr_ac3" placeholder="AC3"></td>
+                                                <td><input type="text" class="form-control" name="fr_tc" placeholder="TC"></td>
+                                                <td><input type="text" class="form-control" name="fr_af1" placeholder="AF1"></td>
+                                                <td><input type="text" class="form-control" name="fr_af2" placeholder="AF2"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- 5b. Last Touch Up of Paint Scheme -->
+                                <div class="group-header-row mt-2">
+                                    <span class="group-header-cell d-block text-uppercase font-weight-bold">(b) Last Touch Up of Paint Scheme</span>
+                                </div>
+                                <div class="row g-3 mt-1 mb-2 ps-2">
+                                    <div class="col-md-3 col-12">
+                                        <select class="form-control" name="touchup_refit_type" onchange="handleOthersDialogue(this, 'touchup_other_box')">
+                                            <option value="">--Type of Refit--</option>
+                                            <option value="NR">NR</option><option value="MR">MR</option>
+                                            <option value="SR">SR</option><option value="EAMP">EAMP</option>
+                                            <option value="AMP">AMP</option><option value="Others">Others</option>
+                                        </select>
+                                        <div id="touchup_other_box" style="display:none;" class="mt-1">
+                                            <input type="text" class="form-control" name="touchup_refit_other" placeholder="Specify...">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 col-12">
+                                        <input type="number" class="form-control" name="touchup_year" placeholder="Year" min="1980" max="2099">
+                                    </div>
+                                    <div class="col-md-3 col-12">
+                                        <input type="text" class="form-control" name="touchup_paint_oem" placeholder="Paint OEM">
+                                    </div>
+                                    <div class="col-md-4 col-12">
+                                        <select class="form-control mb-1" name="touchup_during_type" onchange="handleOthersDialogue(this, 'touchup_dur_other_box')">
+                                            <option value="">--During (Refit Type)--</option>
+                                            <option value="NR">NR</option><option value="MR">MR</option>
+                                            <option value="SR">SR</option><option value="EAMP">EAMP</option>
+                                            <option value="AMP">AMP</option><option value="Others">Others</option>
+                                        </select>
+                                        <div id="touchup_dur_other_box" style="display:none;" class="mt-1">
+                                            <input type="text" class="form-control" name="touchup_during_other" placeholder="Specify...">
+                                        </div>
+                                        <input type="number" class="form-control mt-1" name="touchup_during_year" placeholder="During Year" min="1980" max="2099">
+                                    </div>
+                                </div>
+                                <div class="table-responsive mb-3">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr><th>Type of Coat</th><th>DFT</th><th>Primer</th><th>AC 1</th><th>AC 2</th><th>AC 3</th><th>TC</th><th>AF 1</th><th>AF 2</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><input type="text" class="form-control" name="tu_coat_type" placeholder="Type"></td>
+                                                <td><input type="text" class="form-control" name="tu_dft" placeholder="DFT"></td>
+                                                <td><input type="text" class="form-control" name="tu_primer" placeholder="Primer"></td>
+                                                <td><input type="text" class="form-control" name="tu_ac1" placeholder="AC1"></td>
+                                                <td><input type="text" class="form-control" name="tu_ac2" placeholder="AC2"></td>
+                                                <td><input type="text" class="form-control" name="tu_ac3" placeholder="AC3"></td>
+                                                <td><input type="text" class="form-control" name="tu_tc" placeholder="TC"></td>
+                                                <td><input type="text" class="form-control" name="tu_af1" placeholder="AF1"></td>
+                                                <td><input type="text" class="form-control" name="tu_af2" placeholder="AF2"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- Condition of A/F -->
+                                <div class="group-header-row mt-2">
+                                    <span class="group-header-cell d-block text-uppercase font-weight-bold">Condition of Anti-Fouling (A/F) Paint</span>
+                                </div>
+                                <div class="table-responsive mt-2">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th>Area</th>
+                                                <th style="width:28%;">Condition</th>
+                                                <th style="width:20%;">Location</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for area_code, area_label in paint_areas %}
+                                            <tr>
+                                                <td class="serial-no">5{{ area_code }}</td>
+                                                <td>{{ area_label }}</td>
+                                                <td>
+                                                    <select class="form-control" name="paint_{{ area_code }}">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Bare metal">Bare Metal</option>
+                                                        <option value="Delamination">Delamination</option>
+                                                        <option value="Flaking">Flaking</option>
+                                                        <option value="Peeled off">Peeled Off</option>
+                                                        <option value="Blisters">Blisters</option>
+                                                        <option value="Cracks">Cracks</option>
+                                                        <option value="Deteriorated">Deteriorated</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="paint_{{ area_code }}_loc" rows="1" placeholder="Location..."></textarea></td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="paint_{{ area_code }}_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+                                            {% empty %}
+                                            <!-- Fallback static rows when no template context -->
+                                            {% for item in "abcdefg" %}
+                                            {% endfor %}
+                                            <tr><td class="serial-no">5a</td><td>Outer bottom between bilge keel</td><td><select class="form-control" name="paint_a"><option value="">--Select--</option><option>Bare metal</option><option>Delamination</option><option>Flaking</option><option>Peeled off</option><option>Blisters</option><option>Cracks</option><option>Deteriorated</option><option>Nil</option></select></td><td><textarea class="form-control wrstg-scroll-textarea" name="paint_a_loc" rows="1" placeholder="Location..."></textarea></td><td><textarea class="form-control wrstg-scroll-textarea" name="paint_a_rem" rows="1" placeholder=" "></textarea></td></tr>
+                                            <tr><td class="serial-no">5b</td><td>Stern / Aft cut up</td><td><select class="form-control" name="paint_b"><option value="">--Select--</option><option>Bare metal</option><option>Delamination</option><option>Flaking</option><option>Peeled off</option><option>Blisters</option><option>Cracks</option><option>Deteriorated</option><option>Nil</option></select></td><td><textarea class="form-control wrstg-scroll-textarea" name="paint_b_loc" rows="1" placeholder="Location..."></textarea></td><td><textarea class="form-control wrstg-scroll-textarea" name="paint_b_rem" rows="1" placeholder=" "></textarea></td></tr>
+                                            <tr><td class="serial-no">5c</td><td>Boot top</td><td><select class="form-control" name="paint_c"><option value="">--Select--</option><option>Bare metal</option><option>Delamination</option><option>Flaking</option><option>Peeled off</option><option>Blisters</option><option>Cracks</option><option>Deteriorated</option><option>Nil</option></select></td><td><textarea class="form-control wrstg-scroll-textarea" name="paint_c_loc" rows="1" placeholder="Location..."></textarea></td><td><textarea class="form-control wrstg-scroll-textarea" name="paint_c_rem" rows="1" placeholder=" "></textarea></td></tr>
+                                            <tr><td class="serial-no">5d</td><td>Rudders</td><td><select class="form-control" name="paint_d"><option value="">--Select--</option><option>Bare metal</option><option>Delamination</option><option>Flaking</option><option>Peeled off</option><option>Blisters</option><option>Cracks</option><option>Deteriorated</option><option>Nil</option></select></td><td><textarea class="form-control wrstg-scroll-textarea" name="paint_d_loc" rows="1" placeholder="Location..."></textarea></td><td><textarea class="form-control wrstg-scroll-textarea" name="paint_d_rem" rows="1" placeholder=" "></textarea></td></tr>
+                                            <tr><td class="serial-no">5e</td><td>Stabilisers</td><td><select class="form-control" name="paint_e"><option value="">--Select--</option><option>Bare metal</option><option>Delamination</option><option>Flaking</option><option>Peeled off</option><option>Blisters</option><option>Cracks</option><option>Deteriorated</option><option>Nil</option></select></td><td><textarea class="form-control wrstg-scroll-textarea" name="paint_e_loc" rows="1" placeholder="Location..."></textarea></td><td><textarea class="form-control wrstg-scroll-textarea" name="paint_e_rem" rows="1" placeholder=" "></textarea></td></tr>
+                                            <tr><td class="serial-no">5f</td><td>Old dock block areas</td><td><select class="form-control" name="paint_f"><option value="">--Select--</option><option>Bare metal</option><option>Delamination</option><option>Flaking</option><option>Peeled off</option><option>Blisters</option><option>Cracks</option><option>Deteriorated</option><option>Nil</option></select></td><td><textarea class="form-control wrstg-scroll-textarea" name="paint_f_loc" rows="1" placeholder="Location..."></textarea></td><td><textarea class="form-control wrstg-scroll-textarea" name="paint_f_rem" rows="1" placeholder=" "></textarea></td></tr>
+                                            <tr>
+                                                <td class="serial-no">5g</td>
+                                                <td>Other Observations</td>
+                                                <td>
+                                                    <select class="form-control" name="paint_g_obs" onchange="handleYesNoDialogue(this, 'paint_g_box', null)">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                    <div id="paint_g_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="paint_g_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="paint_g_loc" rows="1" placeholder="Location..."></textarea></td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="paint_g_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">5h</td>
+                                                <td>Paint Scheme Being Applied / Scope of UW Painting in Present Docking</td>
+                                                <td>
+                                                    <select class="form-control" name="paint_scope" onchange="handleOthersDialogue(this, 'paint_scope_other_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Full Renewal">Full Renewal</option>
+                                                        <option value="Maintenance">Maintenance</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                    <div id="paint_scope_other_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="paint_scope_other" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td colspan="2"><textarea class="form-control wrstg-scroll-textarea" name="paint_scope_details" rows="1" placeholder="Specific data..."></textarea></td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table> {% endcomment %}
+                                </div>
+                            </fieldset>
+
+                           
+                          
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">7. Structure</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th style="width:28%;">Parameter</th>
+                                                
+                                                <th style="width:22%;">Observation</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <!-- 7a. Last Complete Robotic Survey -->
+                                            <tr>
+                                                <td class="serial-no">a</td>
+                                                <td>Last Complete Robotic Survey</td>
+                                                <td>
+                                                    <select class="form-control mb-1" name="robotic_survey_type" onchange="handleOthersDialogue(this, 'robotic_survey_other_box')">
+                                                        <option value="">--Type of Refit--</option>
+                                                        <option value="NR">NR</option><option value="MR">MR</option>
+                                                        <option value="SR">SR</option><option value="EAMP">EAMP</option>
+                                                        <option value="AMP">AMP</option><option value="Others">Others</option>
+                                                    </select>
+                                                    <div id="robotic_survey_other_box" style="display:none;" class="mt-1 mb-1">
+                                                        <input type="text" class="form-control" name="robotic_survey_type_other" placeholder="Specify...">
+                                                        <input type="number" class="form-control mt-1" name="robotic_survey_year" placeholder="Year" min="1980" max="2099">
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="robotic_survey_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+
+                                            <!-- 7b. Extent of Hull Survey -->
+                                            <tr>
+                                                <td class="serial-no">b</td>
+                                                <td>Extent of Hull Survey in Present Refit</td>
+                                                <td>
+                                                    <select class="form-control" name="hull_survey_extent">
+                                                        <option value="">--Select Percentage--</option>
+                                                        <option value="25%">25%</option>
+                                                        <option value="50%">50%</option>
+                                                        <option value="75%">75%</option>
+                                                        <option value="100%">100%</option>
+                                                    </select>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="hull_survey_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+
+                                            <!-- 7c. Dents -->
+                                            <tr>
+                                                <td class="serial-no">c</td>
+                                                <td>Dents</td>
+                                                <td>
+                                                    <select class="form-control" name="dents" onchange="handleConditionalRemark(this, 'dents_rem', ['Yes'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                    <div id="dents_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="dents_obs" rows="1" placeholder="Describe location..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="dents_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+
+                                            <!-- 7d. Suspect Cracks -->
+                                            <tr>
+                                                <td class="serial-no">d</td>
+                                                <td>Suspect Cracks</td>
+                                                <td>
+                                                    <select class="form-control" name="suspect_cracks" onchange="handleConditionalRemark(this, 'suspect_cracks_rem', ['Yes'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                    <div id="suspect_cracks_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="suspect_cracks_obs" rows="1" placeholder="Describe location..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="suspect_cracks_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+
+                                            <!-- 7e. Deep Scratch / Notch -->
+                                            <tr>
+                                                <td class="serial-no">e</td>
+                                                <td>Deep Scratch / Notch</td>
+                                                <td>
+                                                    <select class="form-control" name="deep_scratch" onchange="handleConditionalRemark(this, 'deep_scratch_rem', ['Yes'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                    <div id="deep_scratch_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="deep_scratch_obs" rows="1" placeholder="Describe location..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="deep_scratch_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+
+                                            <!-- 7f. Holes / Doublers -->
+                                            <tr>
+                                                <td class="serial-no">f</td>
+                                                <td>Holes / Doublers</td>
+                                                <td>
+                                                    <select class="form-control" name="holes_doublers" onchange="handleConditionalRemark(this, 'holes_doublers_rem', ['Yes'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                    <div id="holes_doublers_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="holes_doublers_obs" rows="1" placeholder="Describe location..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="holes_doublers_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+
+                                            <!-- 7g. Other Observations -->
+                                            <tr>
+                                                <td class="serial-no">g</td>
+                                                <td>Other Observations</td>
+                                                <td>
+                                                    <select class="form-control" name="struct_other_obs" onchange="handleConditionalRemark(this, 'struct_other_rem', ['Yes'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                    <div id="struct_other_obs_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="struct_other_obs_txt" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="struct_other_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+
+                                            <!-- 7h. SS confirm known structural defects -->
+                                            <tr>
+                                                <td class="serial-no">h</td>
+                                                <td>SS to Confirm Known Structural Defects Required to be Undertaken During DD</td>
+                                                <td>
+                                                    <select class="form-control" name="known_struct_defects" onchange="handleConditionalRemark(this, 'known_struct_defects_rem', ['Yes'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                    <div id="known_struct_defects_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="known_struct_defects_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="known_struct_defects_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+
+                                            <!-- 7j. Survey / Preservation underneath stabilizers -->
+                                            <tr>
+                                                <td class="serial-no">j</td>
+                                                <td>Survey / Preservation Underneath Stabilizers</td>
+                                                <td>
+                                                    <select class="form-control" name="stabilizer_survey" onchange="handleConditionalRemark(this, 'stabilizer_survey_rem', ['UNSAT'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="stab_survey_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="stabilizer_survey_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                               
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="stabilizer_survey_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+
+                                            <!-- 7k. Type of Bilge Keel -->
+                                            <tr>
+                                                <td class="serial-no">k</td>
+                                                <td>Type of Bilge Keel<br><small class="text-muted">If double plate, status of internal survey of bilge keel</small></td>
+                                                <td>
+                                                    <select class="form-control" name="bilge_keel_type" onchange="handleOthersDialogue(this, 'bilge_keel_other_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Box type">Box Type</option>
+                                                        <option value="Flat Plate">Flat Plate</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                    <div id="bilge_keel_other_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="bilge_keel_other" rows="1" placeholder="Specify..."></textarea>
+                                                    </div>
+                                                </td>
+                                                 <td><textarea class="form-control wrstg-scroll-textarea" name="bilge_keel_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 8 – SONAR DOME
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">8. Sonar Dome</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th style="width:28%;">Parameter</th>
+                                                
+                                                <th style="width:22%;">Observation</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="serial-no">a</td>
+                                                <td>Clean Ship</td>
+                                                <td>
+                                                    <select class="form-control" name="sonar_clean_ship" onchange="handleConditionalRemark(this, 'sonar_clean_rem', ['UNSAT'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="sonar_clean_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="sonar_clean_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="sonar_clean_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">b</td>
+                                                <td>Cracks / Dents / Fouling</td>
+                                                <td>
+                                                    <select class="form-control" name="sonar_cracks" onchange="handleConditionalRemark(this, 'sonar_cracks_rem', ['Yes'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                    <div id="sonar_cracks_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="sonar_cracks_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                               
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="sonar_cracks_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">c</td>
+                                                <td>If GRP Dome – Delamination, Blistering, Cracking of Gel / GRP Coat</td>
+                                                <td>
+                                                    <select class="form-control" name="sonar_grp" onchange="handleConditionalRemark(this, 'sonar_grp_rem', ['Yes'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                    <div id="sonar_grp_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="sonar_grp_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                               
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="sonar_grp_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">d</td>
+                                                <td>Condition of Fairing Skirt</td>
+                                                <td>
+                                                    <select class="form-control" name="sonar_fairing_skirt" onchange="handleConditionalRemark(this, 'sonar_fairing_rem', ['UNSAT'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="sonar_fairing_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="sonar_fairing_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                               
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="sonar_fairing_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 9 – RUDDER
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">9. Rudder</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th style="width:28%;">Parameter</th>
+                                                
+                                                <th style="width:22%;">Observation</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="serial-no">a</td>
+                                                <td>Cracks / Dents / Fouling</td>
+                                                <td>
+                                                    <select class="form-control" name="rudder_cracks" onchange="handleYesNoDialogue(this, 'rudder_cracks_box', 'rudder_cracks_status')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                    <div id="rudder_cracks_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="rudder_cracks_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                               
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="rudder_cracks_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="serial-no">b</td>
+                                                <td>Mis-Alignment (if any)</td>
+                                                <td>
+                                                    <select class="form-control" name="rudder_misalign" onchange="handleYesNoDialogue(this, 'rudder_misalign_box', 'rudder_misalign_status')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                    <div id="rudder_misalign_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="rudder_misalign_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                                
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="rudder_misalign_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 10 – CATHODIC PROTECTION SYSTEM
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">10. Cathodic Protection System</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th style="width:28%;">Parameter</th>
+                                                
+                                                <th style="width:22%;">Observation</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- 10a -->
+                                            <tr>
+                                                <td class="serial-no">a</td>
+                                                <td>Serviceability Check of ICCP System</td>
+                                                <td>
+                                                    <select class="form-control" name="iccp_serviceability" onchange="handleUndertakenDialogue(this, null, 'iccp_svc_status')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Undertaken">Undertaken</option>
+                                                        <option value="Not undertaken">Not Undertaken</option>
+                                                    </select>
+                                                </td>
+                                              
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="iccp_svc_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+                                            <!-- 10b -->
+                                            <tr>
+                                                <td class="serial-no">b</td>
+                                                <td>Condition of Sacrificial Anodes</td>
+                                                <td>
+                                                    <select class="form-control" name="sacrificial_anodes" onchange="handleAnodesDialogue(this)">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Intact">Intact</option>
+                                                        <option value="Fully consumed">Fully Consumed</option>
+                                                    </select>
+                                                    <div id="anodes_consumed_box" style="display:none;" class="mt-1">
+                                                        <input type="number" class="form-control" name="anodes_consumed_count" min="0" placeholder="Number consumed">
+                                                    </div>
+                                                </td>
+                                              
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="anodes_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+                                            <!-- 10c -->
+                                            <tr>
+                                                <td class="serial-no">c</td>
+                                                <td>Condition of ICCP Anodes and Fairing</td>
+                                                <td>
+                                                    <select class="form-control" name="iccp_anodes_fairing" onchange="handleConditionalRemark(this, 'iccp_anodes_rem', ['UNSAT'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="iccp_anodes_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="iccp_anodes_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                               
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="iccp_anodes_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+                                            <!-- 10d -->
+                                            <tr>
+                                                <td class="serial-no">10d</td>
+                                                <td>Condition of ICCP Reference Electrode and Fairing</td>
+                                                <td>
+                                                    <select class="form-control" name="iccp_ref_electrode" onchange="handleConditionalRemark(this, 'iccp_ref_rem', ['UNSAT'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="iccp_ref_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="iccp_ref_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                                
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="iccp_ref_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+                                            <!-- 10e -->
+                                            <tr>
+                                                <td class="serial-no">e</td>
+                                                <td>Condition of Dielectric Shields</td>
+                                                <td>
+                                                    <select class="form-control" name="dielectric_shields" onchange="handleConditionalRemark(this, 'dielectric_rem', ['UNSAT'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="dielectric_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="dielectric_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                              
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="dielectric_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+                                            <!-- 10f -->
+                                            <tr>
+                                                <td class="serial-no">f</td>
+                                                <td>SS to Confirm Pre-docking Checks of ICCP</td>
+                                                <td>
+                                                    <select class="form-control" name="iccp_predocking_checks" onchange="handleConditionalRemark(this, 'iccp_predock_rem', ['Undertaken'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Undertaken">Undertaken</option>
+                                                        <option value="Not undertaken">Not Undertaken</option>
+                                                    </select>
+                                                </td>
+                                               
+                                                <td>
+                                                    <div class="mt-2">
+                                                        <input type="file" class="form-control" name="iccp_predock_doc" accept=".pdf,.jpg,.jpeg,.png">
+                                                        <small class="text-muted">Upload Pre-Docking Check Report</small>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <!-- WECORS/MLAB Report -->
+                                            <tr class="group-header-row">
+                                                <td colspan="4" class="group-header-cell">
+                                                    SS to Provide Copy of Pre-Docking Checks Report from ND(V)/WECORS &amp; MLAB
+                                                    <div class="row mt-1">
+                                                        <div class="col-md-4">
+                                                            <select class="form-control" name="wecors_mlab_report_status">
+                                                                <option value="">--Select--</option>
+                                                                <option value="Submitted">Submitted</option>
+                                                                <option value="Pending">Pending</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <input type="file" class="form-control" name="wecors_mlab_doc" accept=".pdf">
+                                                            <small class="text-muted">Upload document</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 11 – PROPELLERS
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">11. Propellers</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                           <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th style="width:28%;">Parameter</th>
+                                                
+                                                <th style="width:22%;">Observation</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- 11a -->
+                                            <tr>
+                                                <td class="serial-no">a</td>
+                                                <td>Cleaning of Propellers</td>
+                                                <td>
+                                                    <select class="form-control" name="prop11_cleaning" onchange="handleConditionalRemark(this, 'prop11_clean_rem', ['Pending', 'In progress'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Completed">Completed</option>
+                                                        <option value="Pending">Pending</option>
+                                                        <option value="In progress">In Progress</option>
+                                                    </select>
+                                                    <div id="prop11_clean_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="prop11_clean_obs" rows="1" placeholder="Details..."></textarea>
+                                                    </div>
+                                                </td>
+                                               
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="prop11_clean_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+                                            <!-- 11b -->
+                                            <tr>
+                                                <td class="serial-no">b</td>
+                                                <td>Condition of Edges of Propeller Blades</td>
+                                                <td>
+                                                    <select class="form-control" name="prop_blades_edges" onchange="handleConditionalRemark(this, 'prop_blades_rem', ['UNSAT'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="prop_blades_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="prop_blades_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                               
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="prop_blades_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+                                            <!-- 11c -->
+                                            <tr>
+                                                <td class="serial-no">c</td>
+                                                <td>Condition of Propeller Hubs</td>
+                                                <td>
+                                                    <select class="form-control" name="prop_hubs" onchange="handleConditionalRemark(this, 'prop_hubs_rem', ['UNSAT'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="prop_hubs_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="prop_hubs_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                             
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="prop_hubs_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+                                            <!-- 11d -->
+                                            <tr>
+                                                <td class="serial-no">d</td>
+                                                <td>Pitting / Erosion (if any)</td>
+                                                <td>
+                                                    <select class="form-control" name="prop_pitting" onchange="handleConditionalRemark(this, 'prop_pitting_rem', ['Yes'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                    <div id="prop_pitting_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="prop_pitting_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                              
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="prop_pitting_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+                                            <!-- 11e -->
+                                            <tr>
+                                                <td class="serial-no">11</td>
+                                                <td>Condition of Epoxy Coating of Shaft (P/S)</td>
+                                                <td>
+                                                    <select class="form-control" name="shaft_epoxy" onchange="handleConditionalRemark(this, 'shaft_epoxy_rem', ['UNSAT'])">
+                                                        <option value="">--Select--</option>
+                                                        <option value="SAT">SAT</option>
+                                                        <option value="UNSAT">UNSAT</option>
+                                                    </select>
+                                                    <div id="shaft_epoxy_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="shaft_epoxy_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                                
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="shaft_epoxy_rem" rows="1" placeholder=" " disabled style="background-color: #e9ecef;"></textarea></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 12 – MISCELLANEOUS
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">12. Miscellaneous</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th style="width:28%;">Parameter</th>
+                                                
+                                                <th style="width:22%;">Observation</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- 12a -->
+                                            <tr>
+                                                <td class="serial-no">a</td>
+                                                <td>Eddy Cone / Rope Guards, U/W Gratings etc.</td>
+                                                <td>
+                                                    <select class="form-control" name="eddy_cone" onchange="handleDamagedDialogue(this, 'eddy_cone_box', null)">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Damaged">Damaged</option>
+                                                        <option value="Deteriorated">Deteriorated</option>
+                                                        <option value="Others">Others</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                    <div id="eddy_cone_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="eddy_cone_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="eddy_cone_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+                                            <!-- 12b -->
+                                            <tr>
+                                                <td class="serial-no">b</td>
+                                                <td>Water Seepage from OBD Sea Tubes etc.</td>
+                                                <td>
+                                                    <select class="form-control" name="water_seepage" onchange="handleYesNoDialogue(this, 'water_seepage_box', 'water_seepage_status')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="No">No</option>
+                                                    </select>
+                                                    <div id="water_seepage_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="water_seepage_obs" rows="1" placeholder="Indicate locations..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="water_seepage_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+                                            <!-- 12c -->
+                                            <tr>
+                                                <td class="serial-no">c</td>
+                                                <td>Missing Parts (Draught marks, gratings, hull outfit parts etc.)</td>
+                                                <td>
+                                                    <select class="form-control" name="missing_parts" onchange="handleYesNoDialogue(this, 'missing_parts_box', 'missing_parts_status')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                    <div id="missing_parts_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="missing_parts_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="missing_parts_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+                                            <!-- 12d -->
+                                            <tr>
+                                                <td class="serial-no">d</td>
+                                                <td>Blanking of Any Parts (Sea Tubes, Propeller Shafts Boss, Rudder Stock Boss etc.)</td>
+                                                <td>
+                                                    <select class="form-control" name="blanking_parts" onchange="handleYesNoDialogue(this, 'blanking_parts_box', 'blanking_parts_status')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                    <div id="blanking_parts_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="blanking_parts_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="blanking_parts_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+                                            <!-- 12e -->
+                                            <tr>
+                                                <td class="serial-no">e</td>
+                                                <td>Condition of Scupper Lips</td>
+                                                <td>
+                                                    <select class="form-control" name="scupper_lips" onchange="handleDamagedDialogue(this, 'scupper_lips_box', null)">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Damaged">Damaged</option>
+                                                        <option value="Deteriorated">Deteriorated</option>
+                                                        <option value="Others">Others</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                    <div id="scupper_lips_box" style="display:none;" class="mt-1">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="scupper_lips_obs" rows="1" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                                <td><textarea class="form-control wrstg-scroll-textarea" name="scupper_lips_rem" rows="1" placeholder=" "></textarea></td>
+                                            </tr>
+                                            <!-- 12f -->
+                                            <tr>
+                                                <td class="serial-no">f</td>
+                                                <td>Condition of Araldite Fairing of Rudders, 'A' Brackets, Stabilizer, Echo Sounders, Log Rod, Eddy Cones, Eddy Plates, Rope Guards, U/W Openings</td>
+                                                <td >
+                                                    <textarea class="form-control wrstg-scroll-textarea" name="araldite_fairing" rows="2" placeholder="Enter details..."></textarea>
+                                                </td>
+                                                 <td>
+                                                </td> 
+                                            </tr>
+                                            <!-- 12g -->
+                                            <tr>
+                                                <td class="serial-no">g</td>
+                                                <td>Angle of List</td>
+                                                <td >
+                                                    <textarea class="form-control wrstg-scroll-textarea" name="angle_of_list" rows="1" placeholder="Enter angle of list details..."></textarea>
+                                                </td>
+                                                <td>
+                                                </td>
+                                            </tr>
+                                            <!-- 12h -->
+                                            <tr>
+                                                <td class="serial-no">12h</td>
+                                                <td>Other Observations</td>
+                                                <td>
+                                                    <textarea class="form-control wrstg-scroll-textarea" name="misc_other_obs" rows="2" placeholder="Enter any other observations..."></textarea>
+                                                </td>
+                                                 <td>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 13 – OTHER OBSERVATIONS
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">13. Other Observations</legend>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <textarea class="form-control" name="other_observations" rows="3" placeholder="Enter any other observations..."></textarea>
+                                    </div>
+                                    <div class="col-md-6 col-12">
+                                        <label class="form_control_1">Upload WATT Report</label>
+                                        <input type="file" class="form-control" name="watt_report" accept=".pdf,.jpg,.jpeg,.png">
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <small class="text-muted">
+                                        <strong>Note:</strong> The above observations are preliminary in nature. The fitting authority is to undertake a detailed structural survey &amp; repair in accordance with NO 01/15, routines as per MAINTOPs and painting in accordance with NO 53/16 prior to undocking of ship.
+                                    </small>
+                                </div>
+                                <div class="mt-2">
+                                    <small class="text-warning font-weight-bold">SS TO OFFER INTERNAL U/W COMPARTMENT INSPECTION</small>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                DIGITAL SIGNATURES
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">Digital Signatures</legend>
+                                <div class="row g-3">
+                                    <div class="col-md-4 col-12">
+                                        <div class="card p-3">
+                                            <h6 class="text-center font-weight-bold">Ship Staff</h6>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_ship_name" placeholder=" ">
+                                                <label>Name</label>
+                                            </div>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_ship_rank" placeholder=" ">
+                                                <label>Rank</label>
+                                            </div>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_ship_dsg" placeholder=" ">
+                                                <label>Designation</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-12">
+                                        <div class="card p-3">
+                                            <h6 class="text-center font-weight-bold">Refitting Authority</h6>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_ref_name" placeholder=" ">
+                                                <label>Name</label>
+                                            </div>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_ref_rank" placeholder=" ">
+                                                <label>Rank</label>
+                                            </div>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_ref_dsg" placeholder=" ">
+                                                <label>Designation</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-12">
+                                        <div class="card p-3">
+                                            <h6 class="text-center font-weight-bold">HITU Inspector</h6>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_hitu_name" placeholder=" ">
+                                                <label>Name</label>
+                                            </div>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_hitu_rank" placeholder=" ">
+                                                <label>Rank</label>
+                                            </div>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_hitu_dsg" placeholder=" ">
+                                                <label>Designation</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                CHECK-OFF LIST (Dropdown / Collapsible)
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="toggleCheckOffList()">
+                                        ▼ Check-Off List for Preliminary UW Inspection
+                                    </button>
+                                </legend>
+                                <div id="check_off_list_body" style="display:none;">
+                                    <ol class="mt-2">
+                                        <li>Date of inspection and authority</li>
+                                        <li>Dockyard / SS personnel reps with contact no</li>
+                                        <li>Docking of last version</li>
+                                        <li>Present docking date and version confirmation from ND(V)/MDS</li>
+                                        <li>Whether docked as per IHQ MoD(N) approved docking plan</li>
+                                        <li>Check any gaps between blocks and ship and any dock blocks crushed / misaligned / moved from its location</li>
+                                        <li>Underwater hull cleaning status. Gratings removed / Not removed.</li>
+                                        <li>Current paint scheme and last applied</li>
+                                        <li>Paint condition peeling / flaking / cracking</li>
+                                        <li>Rusting / corrosion / bare metal on UW hull</li>
+                                        <li>Structural dents / undulation / pits / holes</li>
+                                        <li>ICCP system Ops
+                                            <ol type="a">
+                                                <li>Dry Dock checks completed / Sat / Unsat</li>
+                                                <li>MLAB/WECORS/OEM report to be obtained from ship</li>
+                                            </ol>
+                                        </li>
+                                        <li>Pre-docking checks / status of dielectric shields / fairing</li>
+                                        <li>Propellers cleaning / status of blades – Any pitting / erosion / epoxy fairing observed</li>
+                                        <li>Condition of Eddy cones, Eddy plates, rope guards and UW gratings</li>
+                                        <li>Sonar dome Status of fairing / leakage / paint status – Any repairs in drydock?</li>
+                                        <li>Draught marking status</li>
+                                        <li>Any Sea tube / sea chest blanked</li>
+                                        <li>No of eye hooks / eye plate welded</li>
+                                        <li>Type of Bilge Keel (If double plate, status of internal survey of bilge keel)</li>
+                                        <li>Last Complete Robotic Survey</li>
+                                        <li>Extent of hull survey in present refit</li>
+                                        <li>WATT (Vzg) remarks – SAT / UNSAT</li>
+                                    </ol>
+                                    <p class="text-muted small">
+                                        <strong>Ref:</strong> (a) NO 01/15 &nbsp;(b) NO(Str)14/09 (for SNMs) &nbsp;(c) NO 20/16 (GRP) &nbsp;(d) NO 07/04 (Alu structure) &nbsp;(e) CNO 03/17 (for Submarines) &nbsp;(f) Routines as per maintops and painting in accordance with NO 53/16 &nbsp;(g) NCD 1481 &nbsp;(h) NCD 1491
+                                    </p>
+                                </div>
+                            </fieldset>
+
+                            <div class="d-flex justify-content-center mt-4 gap-2">
+                                <button type="submit" class="btn btn-success px-4">Save</button>
+                                <button type="reset" class="btn btn-secondary px-4">Reset</button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .group-header-cell {
+        background-color: #e9ecef;
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+    .custom_tbl {
+        table-layout: fixed;
+        width: 100%;
+    }
+    .custom_tbl td,
+    .custom_tbl th {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        white-space: normal;
+    }
+    .card {
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+    }
+</style>
+
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+
+<script>
+    /* ─────────────────────────────────────────────────────
+       HELPER FUNCTIONS  (mirrors wrstg_common.js pattern)
+    ───────────────────────────────────────────────────── */
+
+    function setBadge(id, cls, label) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.className = 'badge ' + cls;
+        el.textContent = label;
+    }
+
+    /* Show dialogue box when "Others" is selected */
+    function handleOthersDialogue(sel, boxId) {
+        var box = document.getElementById(boxId);
+        if (!box) return;
+        box.style.display = (sel.value === 'Others') ? 'block' : 'none';
+    }
+
+    /* Yes → badge UNSAT/OBS + show box; No/Nil → badge SAT + hide box */
+    function handleYesNoDialogue(sel, boxId, badgeId) {
+        var box = document.getElementById(boxId);
+        var v = sel.value;
+        if (v === 'No') {
+            if (box) box.style.display = 'block';
+            if (badgeId) setBadge(badgeId, 'badge-warning', 'OBS');
+        } else {
+            if (box) box.style.display = 'none';
+            if (badgeId) {
+                if (v === 'Nil' || v === 'No') setBadge(badgeId, 'badge-success', 'SAT');
+                else setBadge(badgeId, 'badge-default', '--');
+            }
+        }
+    }
+
+    /* SAT → badge-success; UNSAT → badge-danger + show box */
+    function handleSatUnsat(sel, boxId, badgeId) {
+        var box = document.getElementById(boxId);
+        var v = sel.value;
+        if (v === 'SAT') {
+            if (box) box.style.display = 'none';
+            if (badgeId) setBadge(badgeId, 'badge-success', 'SAT');
+        } else if (v === 'UNSAT') {
+            if (box) box.style.display = 'block';
+            if (badgeId) setBadge(badgeId, 'badge-danger', 'UNSAT');
+        } else {
+            if (box) box.style.display = 'none';
+            if (badgeId) setBadge(badgeId, 'badge-default', '--');
+        }
+    }
+
+    /* Completed → SAT; Pending/In progress → badge-warning + show box */
+    function handlePendingInprogress(sel, boxId, badgeId) {
+        var box = document.getElementById(boxId);
+        var v = sel.value;
+        if (v === 'Completed') {
+            if (box) box.style.display = 'none';
+            if (badgeId) setBadge(badgeId, 'badge-success', 'SAT');
+        } else if (v === 'Pending' || v === 'In progress') {
+            if (box) box.style.display = 'block';
+            if (badgeId) setBadge(badgeId, 'badge-warning', 'PENDING');
+        } else {
+            if (box) box.style.display = 'none';
+            if (badgeId) setBadge(badgeId, 'badge-default', '--');
+        }
+    }
+
+    /* Undertaken → SAT + optionally show upload box; Not undertaken → UNSAT */
+    function handleUndertakenDialogue(sel, boxId, badgeId) {
+        var box = boxId ? document.getElementById(boxId) : null;
+        var v = sel.value;
+        if (v === 'Undertaken') {
+            if (box) box.style.display = 'block';
+            if (badgeId) setBadge(badgeId, 'badge-success', 'SAT');
+        } else if (v === 'Not undertaken') {
+            if (box) box.style.display = 'none';
+            if (badgeId) setBadge(badgeId, 'badge-danger', 'UNSAT');
+        } else {
+            if (box) box.style.display = 'none';
+            if (badgeId) setBadge(badgeId, 'badge-default', '--');
+        }
+    }
+
+    /* Sacrificial anodes – Fully consumed shows count box */
+    function handleAnodesDialogue(sel) {
+        var box = document.getElementById('anodes_consumed_box');
+        if (sel.value === 'Fully consumed') {
+            box.style.display = 'block';
+            setBadge('anodes_status', 'badge-warning', 'CHECK');
+        } else if (sel.value === 'Intact') {
+            box.style.display = 'none';
+            setBadge('anodes_status', 'badge-success', 'SAT');
+        } else {
+            box.style.display = 'none';
+            setBadge('anodes_status', 'badge-default', '--');
+        }
+    }
+
+    /* Damaged / Deteriorated / Others → show dialogue; Nil → hide */
+    function handleDamagedDialogue(sel, boxId, badgeId) {
+        var box = document.getElementById(boxId);
+        var v = sel.value;
+        if (v === 'Nil' || v === '') {
+            if (box) box.style.display = 'none';
+        } else {
+            if (box) box.style.display = 'block';
+        }
+    }
+
+    /* Toggle check-off list visibility */
+    function toggleCheckOffList() {
+        var body = document.getElementById('check_off_list_body');
+        body.style.display = (body.style.display === 'none') ? 'block' : 'none';
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       CONDITIONAL REMARKS HANDLER - For Section 4 (Underwater Cleaning)
+       Enable remarks textarea ONLY when specific options are selected
+       Disable remarks for other options
+    ═══════════════════════════════════════════════════════════ */
+    function handleConditionalRemark(selectElement, remarksFieldName, enabledValues) {
+        // Get the remarks textarea field
+        var remarksField = document.querySelector('textarea[name="' + remarksFieldName + '"]');
+        if (!remarksField) return;
+
+        var selectedValue = selectElement.value;
+
+        // Check if selected value is in the enabled values array
+        if (enabledValues.includes(selectedValue)) {
+            // Enable the remarks field - allow user to type
+            remarksField.disabled = false;
+            remarksField.style.backgroundColor = '#fff';
+            remarksField.style.cursor = 'text';
+            remarksField.focus();
+        } else {
+            // Disable the remarks field - user cannot type
+            remarksField.disabled = true;
+            remarksField.style.backgroundColor = '#e9ecef';
+            remarksField.style.cursor = 'not-allowed';
+            // Clear the remarks when switching to non-applicable option
+            if (selectedValue !== '') {
+                remarksField.value = '';
+            }
+        }
+    }
+</script>
+
+{% endblock js %}

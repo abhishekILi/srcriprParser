@@ -1,0 +1,5809 @@
+{
+  "formId": "hull_inspection",
+  "title": "HULL INSPECTION & TRIALS UNIT",
+  "sourceFile": "Hull_inspection.html",
+  "sections": [
+    {
+      "id": "1_preliminary_underwater_hull_inspection_puwhi",
+      "title": "1. PRELIMINARY UNDERWATER HULL INSPECTION (PUWHI)",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "select",
+          "name": "ship_class",
+          "label": "Class / Name of Ship *",
+          "required": true,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "Naval",
+              "value": "Naval"
+            },
+            {
+              "label": "Commercial",
+              "value": "Commercial"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "select",
+          "name": "ship",
+          "label": "Ship *",
+          "required": true,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "--Select--",
+              "value": ""
+            },
+            {
+              "label": "INS KOCHI",
+              "value": "INS KOCHI"
+            },
+            {
+              "label": "INS RANVEER",
+              "value": "INS RANVEER"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "date",
+          "name": "date_of_inspection",
+          "label": "Date of Inspection *",
+          "required": true,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "input",
+          "name": "authority_for_inspection",
+          "label": "Authority for Inspection *",
+          "required": true,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "authority_signal_upload",
+          "label": "Upload Authority Signal / Document",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "hitu_inspectors",
+          "label": "HITU's Inspectors *",
+          "required": true,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "2_details_of_previous_docking_from_last_docking_report",
+      "title": "2. Details of Previous Docking (From Last Docking Report)",
+      "sectionType": "simpleTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "2_details_of_previous_docking_from_last_docking_report_table_1",
+          "sectionType": "simpleTable",
+          "title": "2. Details of Previous Docking (From Last Docking Report)",
+          "topHeaders": [],
+          "columns": [
+            {
+              "key": "col_1",
+              "label": "Ser",
+              "type": "label",
+              "align": "center"
+            },
+            {
+              "key": "col_2",
+              "label": "Parameter",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_3",
+              "label": "Details / Selection",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_4",
+              "label": "Specific Details",
+              "type": "label",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_1",
+              "cells": [
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Docking Version",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_1_cell_3_prev_docking_version",
+                  "key": "prev_docking_version",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Ver I",
+                      "value": "Ver I"
+                    },
+                    {
+                      "label": "Ver II",
+                      "value": "Ver II"
+                    },
+                    {
+                      "label": "NHQ/MoD approved",
+                      "value": "NHQ/MoD approved"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_1_cell_4_prev_docking_version_details",
+                  "key": "prev_docking_version_details",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Specific details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_2",
+              "cells": [
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Nature of Docking",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_2_cell_3_prev_nature_docking",
+                  "key": "prev_nature_docking",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Ops",
+                      "value": "Ops"
+                    },
+                    {
+                      "label": "Emergency",
+                      "value": "Emergency"
+                    },
+                    {
+                      "label": "AMP",
+                      "value": "AMP"
+                    },
+                    {
+                      "label": "EAMP",
+                      "value": "EAMP"
+                    },
+                    {
+                      "label": "SR",
+                      "value": "SR"
+                    },
+                    {
+                      "label": "NR",
+                      "value": "NR"
+                    },
+                    {
+                      "label": "MR",
+                      "value": "MR"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_2_cell_4_prev_nature_docking_details",
+                  "key": "prev_nature_docking_details",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Specific details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_3",
+              "cells": [
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Details of Last Refit",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_3_cell_3_last_refit_type",
+                  "key": "last_refit_type",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Type of Refit--",
+                      "value": ""
+                    },
+                    {
+                      "label": "NR",
+                      "value": "NR"
+                    },
+                    {
+                      "label": "MR",
+                      "value": "MR"
+                    },
+                    {
+                      "label": "SR",
+                      "value": "SR"
+                    },
+                    {
+                      "label": "EAMP",
+                      "value": "EAMP"
+                    },
+                    {
+                      "label": "AMP",
+                      "value": "AMP"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_3_cell_4_last_refit_details",
+                  "key": "last_refit_details",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Specific details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_4",
+              "cells": [
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "d",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Details of NR/MR",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_4_cell_3_nr_mr_type",
+                  "key": "nr_mr_type",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Type--",
+                      "value": ""
+                    },
+                    {
+                      "label": "NR",
+                      "value": "NR"
+                    },
+                    {
+                      "label": "MR",
+                      "value": "MR"
+                    },
+                    {
+                      "label": "SR",
+                      "value": "SR"
+                    },
+                    {
+                      "label": "EAMP",
+                      "value": "EAMP"
+                    },
+                    {
+                      "label": "AMP",
+                      "value": "AMP"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_4_cell_4_nr_mr_details",
+                  "key": "nr_mr_details",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Specific details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_5",
+              "cells": [
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "e",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Docked At",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_5_cell_3_prev_docked_at",
+                  "key": "prev_docked_at",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Dockyard / Location",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "2_details_of_previous_docking_from_last_docking_report_table_1_row_5_cell_4_prev_docked_at_details",
+                  "key": "prev_docked_at_details",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Specific details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "3_docking_present",
+      "title": "3. Docking (Present)",
+      "sectionType": "simpleTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "3_docking_present_table_1",
+          "sectionType": "simpleTable",
+          "title": "3. Docking (Present)",
+          "topHeaders": [],
+          "columns": [
+            {
+              "key": "col_1",
+              "label": "Ser",
+              "type": "label",
+              "align": "center"
+            },
+            {
+              "key": "col_2",
+              "label": "Parameter",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_3",
+              "label": "Details / Selection",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_4",
+              "label": "Specific Details",
+              "type": "label",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "_id": "3_docking_present_table_1_row_1",
+              "cells": [
+                {
+                  "_id": "3_docking_present_table_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "3a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Docking Version",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_1_cell_3_cur_docking_version",
+                  "key": "cur_docking_version",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Ver I",
+                      "value": "Ver I"
+                    },
+                    {
+                      "label": "Ver II",
+                      "value": "Ver II"
+                    },
+                    {
+                      "label": "NHQ/MoD approved",
+                      "value": "NHQ/MoD approved"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_1_cell_4_cur_docking_version_details",
+                  "key": "cur_docking_version_details",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Specific details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "3_docking_present_table_1_row_2",
+              "cells": [
+                {
+                  "_id": "3_docking_present_table_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "3b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Nature of Docking",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_2_cell_3_cur_nature_docking",
+                  "key": "cur_nature_docking",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Ops",
+                      "value": "Ops"
+                    },
+                    {
+                      "label": "Emergency",
+                      "value": "Emergency"
+                    },
+                    {
+                      "label": "AMP",
+                      "value": "AMP"
+                    },
+                    {
+                      "label": "EAMP",
+                      "value": "EAMP"
+                    },
+                    {
+                      "label": "SR",
+                      "value": "SR"
+                    },
+                    {
+                      "label": "NR",
+                      "value": "NR"
+                    },
+                    {
+                      "label": "MR",
+                      "value": "MR"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_2_cell_4_cur_nature_docking_details",
+                  "key": "cur_nature_docking_details",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Specific details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "3_docking_present_table_1_row_3",
+              "cells": [
+                {
+                  "_id": "3_docking_present_table_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "3c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "No of Dock Blocks Wedged",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_3_cell_3_dock_blocks_wedged",
+                  "key": "dock_blocks_wedged",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter number",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_3_cell_4_dock_blocks_wedged_details",
+                  "key": "dock_blocks_wedged_details",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Specific details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "3_docking_present_table_1_row_4",
+              "cells": [
+                {
+                  "_id": "3_docking_present_table_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "3d",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "No of Dock Blocks Excessively Crushed",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_4_cell_3_dock_blocks_crushed",
+                  "key": "dock_blocks_crushed",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter number",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_4_cell_4_dock_blocks_crushed_details",
+                  "key": "dock_blocks_crushed_details",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Specific details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "3_docking_present_table_1_row_5",
+              "cells": [
+                {
+                  "_id": "3_docking_present_table_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "3e",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Are all UW Openings Clear of Dock Blocks?",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_5_cell_3_uw_openings_clear",
+                  "key": "uw_openings_clear",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_5_cell_4_uw_openings_clear_details",
+                  "key": "uw_openings_clear_details",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Specific details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "3_docking_present_table_1_row_6",
+              "cells": [
+                {
+                  "_id": "3_docking_present_table_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "3f",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_6_cell_2_static",
+                  "type": "label",
+                  "value": "Duration of Docking",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_6_cell_3_docking_duration_days",
+                  "key": "docking_duration_days",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Number of days",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "3_docking_present_table_1_row_6_cell_4_docking_duration_details",
+                  "key": "docking_duration_details",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Specific details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "4_underwater_cleaning",
+      "title": "4. Underwater Cleaning",
+      "sectionType": "simpleTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "4_underwater_cleaning_table_1",
+          "sectionType": "simpleTable",
+          "title": "4. Underwater Cleaning",
+          "topHeaders": [],
+          "columns": [
+            {
+              "key": "col_1",
+              "label": "Ser",
+              "type": "label",
+              "align": "center"
+            },
+            {
+              "key": "col_2",
+              "label": "Parameter",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_3",
+              "label": "Observation",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_4",
+              "label": "Remarks",
+              "type": "label",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "_id": "4_underwater_cleaning_table_1_row_1",
+              "cells": [
+                {
+                  "_id": "4_underwater_cleaning_table_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "4a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "4_underwater_cleaning_table_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Presence of Marine Growth",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "4_underwater_cleaning_table_1_row_1_cell_3_marine_growth",
+                  "key": "marine_growth",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "4_underwater_cleaning_table_1_row_1_cell_4_marine_growth_rem",
+                  "key": "marine_growth_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": "Describe if Yes...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "4_underwater_cleaning_table_1_row_2",
+              "cells": [
+                {
+                  "_id": "4_underwater_cleaning_table_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "4b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "4_underwater_cleaning_table_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Cleaning of Propellers",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "4_underwater_cleaning_table_1_row_2_cell_3_propeller_cleaning",
+                  "key": "propeller_cleaning",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Completed",
+                      "value": "Completed"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    },
+                    {
+                      "label": "In Progress",
+                      "value": "In progress"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "4_underwater_cleaning_table_1_row_2_cell_4_prop_clean_rem",
+                  "key": "prop_clean_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": "Describe if Pending/In Progress...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "4_underwater_cleaning_table_1_row_3",
+              "cells": [
+                {
+                  "_id": "4_underwater_cleaning_table_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "4c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "4_underwater_cleaning_table_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Remnants of Ropes, Fishing Nets or any Foreign Objects",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "4_underwater_cleaning_table_1_row_3_cell_3_foreign_objects",
+                  "key": "foreign_objects",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "4_underwater_cleaning_table_1_row_3_cell_4_foreign_objects_rem",
+                  "key": "foreign_objects_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": "Describe if Yes...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "5_painting",
+      "title": "5. Painting",
+      "sectionType": "hybrid",
+      "fields": [],
+      "tables": [
+        {
+          "id": "5_painting_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "5. Painting",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Parameter",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observation",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarks",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ],
+            [
+              {
+                "label": "Type of Coat",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "DFT",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ],
+            [
+              {
+                "label": "Type of Coat",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "DFT",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "5_painting_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "Details of Paint scheme (From Last Docking Report)",
+                  "colspan": 4,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 2,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_2_full_renewal_refit_type",
+                  "key": "full_renewal_refit_type",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "NR",
+                      "value": "NR"
+                    },
+                    {
+                      "label": "MR",
+                      "value": "MR"
+                    },
+                    {
+                      "label": "SR",
+                      "value": "SR"
+                    },
+                    {
+                      "label": "EAMP",
+                      "value": "EAMP"
+                    },
+                    {
+                      "label": "AMP",
+                      "value": "AMP"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 2,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_3_full_renewal_paint_oem",
+                  "key": "full_renewal_paint_oem",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "NR",
+                      "value": "OEM 1"
+                    },
+                    {
+                      "label": "SR",
+                      "value": "OEM 2"
+                    },
+                    {
+                      "label": "EAMP",
+                      "value": "OEM 2"
+                    },
+                    {
+                      "label": "AMP",
+                      "value": "OEM 2"
+                    },
+                    {
+                      "label": "OTHER",
+                      "value": "OEM 2"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 2,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_4_fr_primer",
+                  "key": "fr_primer",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_5_static",
+                  "type": "label",
+                  "value": "Type of Coat",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_6_static",
+                  "type": "label",
+                  "value": "DFT",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_7_static",
+                  "type": "label",
+                  "value": "Primer",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_8_fr_primer",
+                  "key": "fr_primer",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_9_static",
+                  "type": "label",
+                  "value": "AC 1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_10_fr_ac1",
+                  "key": "fr_ac1",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_11_static",
+                  "type": "label",
+                  "value": "AC 2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_12_fr_ac2",
+                  "key": "fr_ac2",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_13_static",
+                  "type": "label",
+                  "value": "AC 3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_14_fr_ac3",
+                  "key": "fr_ac3",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_15_static",
+                  "type": "label",
+                  "value": "TC",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_16_fr_tc",
+                  "key": "fr_tc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_17_static",
+                  "type": "label",
+                  "value": "AF 1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_18_fr_af1",
+                  "key": "fr_af1",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_19_static",
+                  "type": "label",
+                  "value": "AF 2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_2_cell_20_fr_af2",
+                  "key": "fr_af2",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "Type of Coat",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "DFT",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "Primer",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_4_cell_2_fr_primer",
+                  "key": "fr_primer",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_5",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "AC 1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_5_cell_2_fr_ac1",
+                  "key": "fr_ac1",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_6",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "AC 2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_6_cell_2_fr_ac2",
+                  "key": "fr_ac2",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_7",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_7_cell_1_static",
+                  "type": "serial",
+                  "value": "AC 3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_7_cell_2_fr_ac3",
+                  "key": "fr_ac3",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_8",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_8_cell_1_static",
+                  "type": "serial",
+                  "value": "TC",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_8_cell_2_fr_tc",
+                  "key": "fr_tc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_9",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_9_cell_1_static",
+                  "type": "serial",
+                  "value": "AF 1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_9_cell_2_fr_af1",
+                  "key": "fr_af1",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_10",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_10_cell_1_static",
+                  "type": "serial",
+                  "value": "AF 2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_10_cell_2_fr_af2",
+                  "key": "fr_af2",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_12",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 2,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_2_touchup_refit_type",
+                  "key": "touchup_refit_type",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "NR",
+                      "value": "NR"
+                    },
+                    {
+                      "label": "MR",
+                      "value": "MR"
+                    },
+                    {
+                      "label": "SR",
+                      "value": "SR"
+                    },
+                    {
+                      "label": "EAMP",
+                      "value": "EAMP"
+                    },
+                    {
+                      "label": "AMP",
+                      "value": "AMP"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 2,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_3_full_renewal_paint_oem",
+                  "key": "full_renewal_paint_oem",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "NR",
+                      "value": "OEM 1"
+                    },
+                    {
+                      "label": "SR",
+                      "value": "OEM 2"
+                    },
+                    {
+                      "label": "EAMP",
+                      "value": "OEM 2"
+                    },
+                    {
+                      "label": "AMP",
+                      "value": "OEM 2"
+                    },
+                    {
+                      "label": "OTHER",
+                      "value": "OEM 2"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 2,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_4_fr_primer",
+                  "key": "fr_primer",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_5_static",
+                  "type": "label",
+                  "value": "Type of Coat",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_6_static",
+                  "type": "label",
+                  "value": "DFT",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_7_static",
+                  "type": "label",
+                  "value": "Primer",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_8_fr_primer",
+                  "key": "fr_primer",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_9_static",
+                  "type": "label",
+                  "value": "AC 1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_10_fr_ac1",
+                  "key": "fr_ac1",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_11_static",
+                  "type": "label",
+                  "value": "AC 2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_12_fr_ac2",
+                  "key": "fr_ac2",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_13_static",
+                  "type": "label",
+                  "value": "AC 3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_14_fr_ac3",
+                  "key": "fr_ac3",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_15_static",
+                  "type": "label",
+                  "value": "TC",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_16_fr_tc",
+                  "key": "fr_tc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_17_static",
+                  "type": "label",
+                  "value": "AF 1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_18_fr_af1",
+                  "key": "fr_af1",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_19_static",
+                  "type": "label",
+                  "value": "AF 2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_12_cell_20_fr_af2",
+                  "key": "fr_af2",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_13",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_13_cell_1_static",
+                  "type": "serial",
+                  "value": "Type of Coat",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_13_cell_2_static",
+                  "type": "label",
+                  "value": "DFT",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_14",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_14_cell_1_static",
+                  "type": "serial",
+                  "value": "Primer",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_14_cell_2_fr_primer",
+                  "key": "fr_primer",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_15",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_15_cell_1_static",
+                  "type": "serial",
+                  "value": "AC 1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_15_cell_2_fr_ac1",
+                  "key": "fr_ac1",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_16",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_16_cell_1_static",
+                  "type": "serial",
+                  "value": "AC 2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_16_cell_2_fr_ac2",
+                  "key": "fr_ac2",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_17",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_17_cell_1_static",
+                  "type": "serial",
+                  "value": "AC 3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_17_cell_2_fr_ac3",
+                  "key": "fr_ac3",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_18",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_18_cell_1_static",
+                  "type": "serial",
+                  "value": "TC",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_18_cell_2_fr_tc",
+                  "key": "fr_tc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_19",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_19_cell_1_static",
+                  "type": "serial",
+                  "value": "AF 1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_19_cell_2_fr_af1",
+                  "key": "fr_af1",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_20",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_20_cell_1_static",
+                  "type": "serial",
+                  "value": "AF 2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_20_cell_2_fr_af2",
+                  "key": "fr_af2",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_22",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_22_cell_1_static",
+                  "type": "serial",
+                  "value": "Condition of A/F",
+                  "colspan": 4,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_24",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_24_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_24_cell_2_static",
+                  "type": "label",
+                  "value": "General Outer Bottom",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_24_cell_3_rust_a",
+                  "key": "rust_a",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Minor",
+                      "value": "Minor"
+                    },
+                    {
+                      "label": "Major",
+                      "value": "Major"
+                    },
+                    {
+                      "label": "Bare metal",
+                      "value": "Bare metal"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 6,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_24_cell_4_rust_a_loc",
+                  "key": "rust_a_loc",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Location...",
+                  "colspan": 1,
+                  "rowspan": 6,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_25",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_25_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_25_cell_2_static",
+                  "type": "label",
+                  "value": "Boot top",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_26",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_26_cell_1_static",
+                  "type": "serial",
+                  "value": "c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_26_cell_2_static",
+                  "type": "label",
+                  "value": "Stern / Aft cut up",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_27",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_27_cell_1_static",
+                  "type": "serial",
+                  "value": "d",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_27_cell_2_static",
+                  "type": "label",
+                  "value": "Rudders",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_28",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_28_cell_1_static",
+                  "type": "serial",
+                  "value": "e",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_28_cell_2_static",
+                  "type": "label",
+                  "value": "Bilge keel, stem, stabilizers, weld seams",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_29",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_29_cell_1_static",
+                  "type": "serial",
+                  "value": "f",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_29_cell_2_static",
+                  "type": "label",
+                  "value": "Old dock block areas",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_30",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_30_cell_1_static",
+                  "type": "serial",
+                  "value": "6",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_30_cell_2_static",
+                  "type": "label",
+                  "value": "Other Observations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_30_cell_3_rust_g_sel",
+                  "key": "rust_g_sel",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_33",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_33_cell_1_static",
+                  "type": "serial",
+                  "value": "g",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_33_cell_2_static",
+                  "type": "label",
+                  "value": "Other observations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_33_cell_3_painting_other_obs",
+                  "key": "painting_other_obs",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_33_cell_4_painting_other_rem",
+                  "key": "painting_other_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": "Describe",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_matrix_1_row_36",
+              "cells": [
+                {
+                  "_id": "5_painting_matrix_1_row_36_cell_1_static",
+                  "type": "serial",
+                  "value": "h",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_36_cell_2_static",
+                  "type": "label",
+                  "value": "Paint scheme being applied/ scope of UW painting in present docking",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_36_cell_3_rust_a",
+                  "key": "rust_a",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Full Renewal",
+                      "value": "Full Renewal"
+                    },
+                    {
+                      "label": "Maintenance",
+                      "value": "Maintenance "
+                    },
+                    {
+                      "label": "Full Renewal",
+                      "value": "Full Renewal"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "5_painting_matrix_1_row_36_cell_4_rust_a_loc",
+                  "key": "rust_a_loc",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Describe",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        },
+        {
+          "id": "5_painting_table_2",
+          "sectionType": "simpleTable",
+          "title": "5. Painting",
+          "topHeaders": [],
+          "columns": [
+            {
+              "key": "col_1",
+              "label": "Type of Coat",
+              "type": "label",
+              "align": "center"
+            },
+            {
+              "key": "col_2",
+              "label": "DFT",
+              "type": "label",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "_id": "5_painting_table_2_row_1",
+              "cells": [
+                {
+                  "_id": "5_painting_table_2_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "Primer",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_table_2_row_1_cell_2_fr_primer",
+                  "key": "fr_primer",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_table_2_row_2",
+              "cells": [
+                {
+                  "_id": "5_painting_table_2_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "AC 1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_table_2_row_2_cell_2_fr_ac1",
+                  "key": "fr_ac1",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_table_2_row_3",
+              "cells": [
+                {
+                  "_id": "5_painting_table_2_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "AC 2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_table_2_row_3_cell_2_fr_ac2",
+                  "key": "fr_ac2",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_table_2_row_4",
+              "cells": [
+                {
+                  "_id": "5_painting_table_2_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "AC 3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_table_2_row_4_cell_2_fr_ac3",
+                  "key": "fr_ac3",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_table_2_row_5",
+              "cells": [
+                {
+                  "_id": "5_painting_table_2_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "TC",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_table_2_row_5_cell_2_fr_tc",
+                  "key": "fr_tc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_table_2_row_6",
+              "cells": [
+                {
+                  "_id": "5_painting_table_2_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "AF 1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_table_2_row_6_cell_2_fr_af1",
+                  "key": "fr_af1",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_table_2_row_7",
+              "cells": [
+                {
+                  "_id": "5_painting_table_2_row_7_cell_1_static",
+                  "type": "serial",
+                  "value": "AF 2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_table_2_row_7_cell_2_fr_af2",
+                  "key": "fr_af2",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        },
+        {
+          "id": "5_painting_table_3",
+          "sectionType": "simpleTable",
+          "title": "5. Painting",
+          "topHeaders": [],
+          "columns": [
+            {
+              "key": "col_1",
+              "label": "Type of Coat",
+              "type": "label",
+              "align": "center"
+            },
+            {
+              "key": "col_2",
+              "label": "DFT",
+              "type": "label",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "_id": "5_painting_table_3_row_1",
+              "cells": [
+                {
+                  "_id": "5_painting_table_3_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "Primer",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_table_3_row_1_cell_2_fr_primer",
+                  "key": "fr_primer",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_table_3_row_2",
+              "cells": [
+                {
+                  "_id": "5_painting_table_3_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "AC 1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_table_3_row_2_cell_2_fr_ac1",
+                  "key": "fr_ac1",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_table_3_row_3",
+              "cells": [
+                {
+                  "_id": "5_painting_table_3_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "AC 2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_table_3_row_3_cell_2_fr_ac2",
+                  "key": "fr_ac2",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_table_3_row_4",
+              "cells": [
+                {
+                  "_id": "5_painting_table_3_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "AC 3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_table_3_row_4_cell_2_fr_ac3",
+                  "key": "fr_ac3",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_table_3_row_5",
+              "cells": [
+                {
+                  "_id": "5_painting_table_3_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "TC",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_table_3_row_5_cell_2_fr_tc",
+                  "key": "fr_tc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_table_3_row_6",
+              "cells": [
+                {
+                  "_id": "5_painting_table_3_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "AF 1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_table_3_row_6_cell_2_fr_af1",
+                  "key": "fr_af1",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "5_painting_table_3_row_7",
+              "cells": [
+                {
+                  "_id": "5_painting_table_3_row_7_cell_1_static",
+                  "type": "serial",
+                  "value": "AF 2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "5_painting_table_3_row_7_cell_2_fr_af2",
+                  "key": "fr_af2",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "6_rusting_corrosion",
+      "title": "6. RUSTING & CORROSION",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "6_rusting_corrosion_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "6. RUSTING & CORROSION",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Parameter",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observation",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarks",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "6_rusting_corrosion_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "Areas having rust & corrosion",
+                  "colspan": 3,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "6_rusting_corrosion_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "General Outer bottom",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_2_cell_3_rust_observation",
+                  "key": "rust_observation",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Minor",
+                      "value": "Minor"
+                    },
+                    {
+                      "label": "Major",
+                      "value": "Major"
+                    },
+                    {
+                      "label": "Bare metal",
+                      "value": "Bare metal"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 6,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_2_cell_4_rust_remarks",
+                  "key": "rust_remarks",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 3,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 6,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "6_rusting_corrosion_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Boot top",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "6_rusting_corrosion_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Stern / Aft cut up",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "6_rusting_corrosion_matrix_1_row_5",
+              "cells": [
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "d",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Rudders",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "6_rusting_corrosion_matrix_1_row_6",
+              "cells": [
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "e",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_6_cell_2_static",
+                  "type": "label",
+                  "value": "Bilge keel, stem, stabilizers, weld seams",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "6_rusting_corrosion_matrix_1_row_7",
+              "cells": [
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_7_cell_1_static",
+                  "type": "serial",
+                  "value": "f",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_7_cell_2_static",
+                  "type": "label",
+                  "value": "Old dock block areas",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "6_rusting_corrosion_matrix_1_row_8",
+              "cells": [
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_8_cell_1_static",
+                  "type": "serial",
+                  "value": "g",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_8_cell_2_static",
+                  "type": "label",
+                  "value": "Other Observations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_8_cell_3_rust_g_obs",
+                  "key": "rust_g_obs",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "6_rusting_corrosion_matrix_1_row_8_cell_4_rust_g_remarks",
+                  "key": "rust_g_remarks",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": "Describe",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "7_structure",
+      "title": "7. Structure",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "7_structure_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "7. Structure",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Parameter",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observation",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarks",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "7_structure_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "7_structure_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Last Complete Robotic Survey",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_1_cell_3_robotic_survey_type",
+                  "key": "robotic_survey_type",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Type of Refit--",
+                      "value": ""
+                    },
+                    {
+                      "label": "NR",
+                      "value": "NR"
+                    },
+                    {
+                      "label": "MR",
+                      "value": "MR"
+                    },
+                    {
+                      "label": "SR",
+                      "value": "SR"
+                    },
+                    {
+                      "label": "EAMP",
+                      "value": "EAMP"
+                    },
+                    {
+                      "label": "AMP",
+                      "value": "AMP"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_1_cell_4_robotic_survey_rem",
+                  "key": "robotic_survey_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "7_structure_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "7_structure_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Extent of Hull Survey in Present Refit",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_2_cell_3_hull_survey_extent",
+                  "key": "hull_survey_extent",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select Percentage--",
+                      "value": ""
+                    },
+                    {
+                      "label": "25%",
+                      "value": "25%"
+                    },
+                    {
+                      "label": "50%",
+                      "value": "50%"
+                    },
+                    {
+                      "label": "75%",
+                      "value": "75%"
+                    },
+                    {
+                      "label": "100%",
+                      "value": "100%"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_2_cell_4_hull_survey_rem",
+                  "key": "hull_survey_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "7_structure_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "7_structure_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Dents",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_3_cell_3_dents",
+                  "key": "dents",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_3_cell_4_dents_rem",
+                  "key": "dents_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "7_structure_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "7_structure_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "d",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Suspect Cracks",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_4_cell_3_suspect_cracks",
+                  "key": "suspect_cracks",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_4_cell_4_suspect_cracks_rem",
+                  "key": "suspect_cracks_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "7_structure_matrix_1_row_5",
+              "cells": [
+                {
+                  "_id": "7_structure_matrix_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "e",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Deep Scratch / Notch",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_5_cell_3_deep_scratch",
+                  "key": "deep_scratch",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_5_cell_4_deep_scratch_rem",
+                  "key": "deep_scratch_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "7_structure_matrix_1_row_6",
+              "cells": [
+                {
+                  "_id": "7_structure_matrix_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "f",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_6_cell_2_static",
+                  "type": "label",
+                  "value": "Holes / Doublers",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_6_cell_3_holes_doublers",
+                  "key": "holes_doublers",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_6_cell_4_holes_doublers_rem",
+                  "key": "holes_doublers_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "7_structure_matrix_1_row_7",
+              "cells": [
+                {
+                  "_id": "7_structure_matrix_1_row_7_cell_1_static",
+                  "type": "serial",
+                  "value": "g",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_7_cell_2_static",
+                  "type": "label",
+                  "value": "Other Observations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_7_cell_3_struct_other_obs",
+                  "key": "struct_other_obs",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_7_cell_4_struct_other_rem",
+                  "key": "struct_other_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "7_structure_matrix_1_row_8",
+              "cells": [
+                {
+                  "_id": "7_structure_matrix_1_row_8_cell_1_static",
+                  "type": "serial",
+                  "value": "h",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_8_cell_2_static",
+                  "type": "label",
+                  "value": "SS to Confirm Known Structural Defects Required to be Undertaken During DD",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_8_cell_3_known_struct_defects",
+                  "key": "known_struct_defects",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_8_cell_4_known_struct_defects_rem",
+                  "key": "known_struct_defects_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "7_structure_matrix_1_row_9",
+              "cells": [
+                {
+                  "_id": "7_structure_matrix_1_row_9_cell_1_static",
+                  "type": "serial",
+                  "value": "j",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_9_cell_2_static",
+                  "type": "label",
+                  "value": "Survey / Preservation Underneath Stabilizers",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_9_cell_3_stabilizer_survey",
+                  "key": "stabilizer_survey",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_9_cell_4_stabilizer_survey_rem",
+                  "key": "stabilizer_survey_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "7_structure_matrix_1_row_10",
+              "cells": [
+                {
+                  "_id": "7_structure_matrix_1_row_10_cell_1_static",
+                  "type": "serial",
+                  "value": "k",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_10_cell_2_static",
+                  "type": "label",
+                  "value": "Type of Bilge KeelIf double plate, status of internal survey of bilge keel",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_10_cell_3_bilge_keel_type",
+                  "key": "bilge_keel_type",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Box Type",
+                      "value": "Box type"
+                    },
+                    {
+                      "label": "Flat Plate",
+                      "value": "Flat Plate"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "7_structure_matrix_1_row_10_cell_4_bilge_keel_rem",
+                  "key": "bilge_keel_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "8_sonar_dome",
+      "title": "8. Sonar Dome",
+      "sectionType": "simpleTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "8_sonar_dome_table_1",
+          "sectionType": "simpleTable",
+          "title": "8. Sonar Dome",
+          "topHeaders": [],
+          "columns": [
+            {
+              "key": "col_1",
+              "label": "Ser",
+              "type": "label",
+              "align": "center"
+            },
+            {
+              "key": "col_2",
+              "label": "Parameter",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_3",
+              "label": "Observation",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_4",
+              "label": "Remarks",
+              "type": "label",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "_id": "8_sonar_dome_table_1_row_1",
+              "cells": [
+                {
+                  "_id": "8_sonar_dome_table_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "8_sonar_dome_table_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Clean Ship",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "8_sonar_dome_table_1_row_1_cell_3_sonar_clean_ship",
+                  "key": "sonar_clean_ship",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "8_sonar_dome_table_1_row_1_cell_4_sonar_clean_rem",
+                  "key": "sonar_clean_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "8_sonar_dome_table_1_row_2",
+              "cells": [
+                {
+                  "_id": "8_sonar_dome_table_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "8_sonar_dome_table_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Cracks / Dents / Fouling",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "8_sonar_dome_table_1_row_2_cell_3_sonar_cracks",
+                  "key": "sonar_cracks",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "8_sonar_dome_table_1_row_2_cell_4_sonar_cracks_rem",
+                  "key": "sonar_cracks_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "8_sonar_dome_table_1_row_3",
+              "cells": [
+                {
+                  "_id": "8_sonar_dome_table_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "8_sonar_dome_table_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "If GRP Dome – Delamination, Blistering, Cracking of Gel / GRP Coat",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "8_sonar_dome_table_1_row_3_cell_3_sonar_grp",
+                  "key": "sonar_grp",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "8_sonar_dome_table_1_row_3_cell_4_sonar_grp_rem",
+                  "key": "sonar_grp_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "8_sonar_dome_table_1_row_4",
+              "cells": [
+                {
+                  "_id": "8_sonar_dome_table_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "d",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "8_sonar_dome_table_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Fairing Skirt",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "8_sonar_dome_table_1_row_4_cell_3_sonar_fairing_skirt",
+                  "key": "sonar_fairing_skirt",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "8_sonar_dome_table_1_row_4_cell_4_sonar_fairing_rem",
+                  "key": "sonar_fairing_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "9_rudder",
+      "title": "9. Rudder",
+      "sectionType": "simpleTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "9_rudder_table_1",
+          "sectionType": "simpleTable",
+          "title": "9. Rudder",
+          "topHeaders": [],
+          "columns": [
+            {
+              "key": "col_1",
+              "label": "Ser",
+              "type": "label",
+              "align": "center"
+            },
+            {
+              "key": "col_2",
+              "label": "Parameter",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_3",
+              "label": "Observation",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_4",
+              "label": "Remarks",
+              "type": "label",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "_id": "9_rudder_table_1_row_1",
+              "cells": [
+                {
+                  "_id": "9_rudder_table_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "9_rudder_table_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Cracks / Dents / Fouling",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "9_rudder_table_1_row_1_cell_3_rudder_cracks",
+                  "key": "rudder_cracks",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "9_rudder_table_1_row_1_cell_4_rudder_cracks_rem",
+                  "key": "rudder_cracks_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "9_rudder_table_1_row_2",
+              "cells": [
+                {
+                  "_id": "9_rudder_table_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "9_rudder_table_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Mis-Alignment (if any)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "9_rudder_table_1_row_2_cell_3_rudder_misalign",
+                  "key": "rudder_misalign",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "9_rudder_table_1_row_2_cell_4_rudder_misalign_rem",
+                  "key": "rudder_misalign_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "10_cathodic_protection_system",
+      "title": "10. Cathodic Protection System",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "10_cathodic_protection_system_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "10. Cathodic Protection System",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Parameter",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observation",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarks",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "10_cathodic_protection_system_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Serviceability Check of ICCP System",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_1_cell_3_iccp_serviceability",
+                  "key": "iccp_serviceability",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Undertaken",
+                      "value": "Undertaken"
+                    },
+                    {
+                      "label": "Not Undertaken",
+                      "value": "Not undertaken"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_1_cell_4_iccp_svc_rem",
+                  "key": "iccp_svc_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "10_cathodic_protection_system_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Sacrificial Anodes",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_2_cell_3_sacrificial_anodes",
+                  "key": "sacrificial_anodes",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Intact",
+                      "value": "Intact"
+                    },
+                    {
+                      "label": "Fully Consumed",
+                      "value": "Fully consumed"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_2_cell_4_anodes_rem",
+                  "key": "anodes_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "10_cathodic_protection_system_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of ICCP Anodes and Fairing",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_3_cell_3_iccp_anodes_fairing",
+                  "key": "iccp_anodes_fairing",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_3_cell_4_iccp_anodes_rem",
+                  "key": "iccp_anodes_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "10_cathodic_protection_system_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "10d",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of ICCP Reference Electrode and Fairing",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_4_cell_3_iccp_ref_electrode",
+                  "key": "iccp_ref_electrode",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_4_cell_4_iccp_ref_rem",
+                  "key": "iccp_ref_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "10_cathodic_protection_system_matrix_1_row_5",
+              "cells": [
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "e",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Dielectric Shields",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_5_cell_3_dielectric_shields",
+                  "key": "dielectric_shields",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_5_cell_4_dielectric_rem",
+                  "key": "dielectric_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "10_cathodic_protection_system_matrix_1_row_6",
+              "cells": [
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "f",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_6_cell_2_static",
+                  "type": "label",
+                  "value": "SS to Confirm Pre-docking Checks of ICCP",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_6_cell_3_iccp_predocking_checks",
+                  "key": "iccp_predocking_checks",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Undertaken",
+                      "value": "Undertaken"
+                    },
+                    {
+                      "label": "Not Undertaken",
+                      "value": "Not undertaken"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_6_cell_4_iccp_predock_doc",
+                  "key": "iccp_predock_doc",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "10_cathodic_protection_system_matrix_1_row_7",
+              "cells": [
+                {
+                  "_id": "10_cathodic_protection_system_matrix_1_row_7_cell_1_wecors_mlab_report_status",
+                  "key": "wecors_mlab_report_status",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Submitted",
+                      "value": "Submitted"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    }
+                  ],
+                  "colspan": 4,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "11_propellers",
+      "title": "11. Propellers",
+      "sectionType": "simpleTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "11_propellers_table_1",
+          "sectionType": "simpleTable",
+          "title": "11. Propellers",
+          "topHeaders": [],
+          "columns": [
+            {
+              "key": "col_1",
+              "label": "Ser",
+              "type": "label",
+              "align": "center"
+            },
+            {
+              "key": "col_2",
+              "label": "Parameter",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_3",
+              "label": "Observation",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_4",
+              "label": "Remarks",
+              "type": "label",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "_id": "11_propellers_table_1_row_1",
+              "cells": [
+                {
+                  "_id": "11_propellers_table_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "11_propellers_table_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Cleaning of Propellers",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "11_propellers_table_1_row_1_cell_3_prop11_cleaning",
+                  "key": "prop11_cleaning",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Completed",
+                      "value": "Completed"
+                    },
+                    {
+                      "label": "Pending",
+                      "value": "Pending"
+                    },
+                    {
+                      "label": "In Progress",
+                      "value": "In progress"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "11_propellers_table_1_row_1_cell_4_prop11_clean_rem",
+                  "key": "prop11_clean_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "11_propellers_table_1_row_2",
+              "cells": [
+                {
+                  "_id": "11_propellers_table_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "11_propellers_table_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Edges of Propeller Blades",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "11_propellers_table_1_row_2_cell_3_prop_blades_edges",
+                  "key": "prop_blades_edges",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "11_propellers_table_1_row_2_cell_4_prop_blades_rem",
+                  "key": "prop_blades_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "11_propellers_table_1_row_3",
+              "cells": [
+                {
+                  "_id": "11_propellers_table_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "11_propellers_table_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Propeller Hubs",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "11_propellers_table_1_row_3_cell_3_prop_hubs",
+                  "key": "prop_hubs",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "11_propellers_table_1_row_3_cell_4_prop_hubs_rem",
+                  "key": "prop_hubs_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "11_propellers_table_1_row_4",
+              "cells": [
+                {
+                  "_id": "11_propellers_table_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "d",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "11_propellers_table_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Pitting / Erosion (if any)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "11_propellers_table_1_row_4_cell_3_prop_pitting",
+                  "key": "prop_pitting",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "11_propellers_table_1_row_4_cell_4_prop_pitting_rem",
+                  "key": "prop_pitting_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "11_propellers_table_1_row_5",
+              "cells": [
+                {
+                  "_id": "11_propellers_table_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "11",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "11_propellers_table_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Epoxy Coating of Shaft (P/S)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "11_propellers_table_1_row_5_cell_3_shaft_epoxy",
+                  "key": "shaft_epoxy",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "SAT",
+                      "value": "SAT"
+                    },
+                    {
+                      "label": "UNSAT",
+                      "value": "UNSAT"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "11_propellers_table_1_row_5_cell_4_shaft_epoxy_rem",
+                  "key": "shaft_epoxy_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": true,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "12_miscellaneous",
+      "title": "12. Miscellaneous",
+      "sectionType": "simpleTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "12_miscellaneous_table_1",
+          "sectionType": "simpleTable",
+          "title": "12. Miscellaneous",
+          "topHeaders": [],
+          "columns": [
+            {
+              "key": "col_1",
+              "label": "Ser",
+              "type": "label",
+              "align": "center"
+            },
+            {
+              "key": "col_2",
+              "label": "Parameter",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_3",
+              "label": "Observation",
+              "type": "label",
+              "align": "left"
+            },
+            {
+              "key": "col_4",
+              "label": "Remarks",
+              "type": "label",
+              "align": "left"
+            }
+          ],
+          "rows": [
+            {
+              "_id": "12_miscellaneous_table_1_row_1",
+              "cells": [
+                {
+                  "_id": "12_miscellaneous_table_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "a",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Eddy Cone / Rope Guards, U/W Gratings etc.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_1_cell_3_eddy_cone",
+                  "key": "eddy_cone",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Damaged",
+                      "value": "Damaged"
+                    },
+                    {
+                      "label": "Deteriorated",
+                      "value": "Deteriorated"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_1_cell_4_eddy_cone_rem",
+                  "key": "eddy_cone_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "12_miscellaneous_table_1_row_2",
+              "cells": [
+                {
+                  "_id": "12_miscellaneous_table_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "b",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Water Seepage from OBD Sea Tubes etc.",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_2_cell_3_water_seepage",
+                  "key": "water_seepage",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "No",
+                      "value": "No"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_2_cell_4_water_seepage_rem",
+                  "key": "water_seepage_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "12_miscellaneous_table_1_row_3",
+              "cells": [
+                {
+                  "_id": "12_miscellaneous_table_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "c",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Missing Parts (Draught marks, gratings, hull outfit parts etc.)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_3_cell_3_missing_parts",
+                  "key": "missing_parts",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_3_cell_4_missing_parts_rem",
+                  "key": "missing_parts_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "12_miscellaneous_table_1_row_4",
+              "cells": [
+                {
+                  "_id": "12_miscellaneous_table_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "d",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Blanking of Any Parts (Sea Tubes, Propeller Shafts Boss, Rudder Stock Boss etc.)",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_4_cell_3_blanking_parts",
+                  "key": "blanking_parts",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Yes",
+                      "value": "Yes"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_4_cell_4_blanking_parts_rem",
+                  "key": "blanking_parts_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "12_miscellaneous_table_1_row_5",
+              "cells": [
+                {
+                  "_id": "12_miscellaneous_table_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "e",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Scupper Lips",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_5_cell_3_scupper_lips",
+                  "key": "scupper_lips",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "--Select--",
+                      "value": ""
+                    },
+                    {
+                      "label": "Damaged",
+                      "value": "Damaged"
+                    },
+                    {
+                      "label": "Deteriorated",
+                      "value": "Deteriorated"
+                    },
+                    {
+                      "label": "Others",
+                      "value": "Others"
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_5_cell_4_scupper_lips_rem",
+                  "key": "scupper_lips_rem",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "12_miscellaneous_table_1_row_6",
+              "cells": [
+                {
+                  "_id": "12_miscellaneous_table_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "f",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_6_cell_2_static",
+                  "type": "label",
+                  "value": "Condition of Araldite Fairing of Rudders, 'A' Brackets, Stabilizer, Echo Sounders, Log Rod, Eddy Cones, Eddy Plates, Rope Guards, U/W Openings",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_6_cell_3_araldite_fairing",
+                  "key": "araldite_fairing",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_6_cell_4_static",
+                  "type": "label",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "12_miscellaneous_table_1_row_7",
+              "cells": [
+                {
+                  "_id": "12_miscellaneous_table_1_row_7_cell_1_static",
+                  "type": "serial",
+                  "value": "g",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_7_cell_2_static",
+                  "type": "label",
+                  "value": "Angle of List",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_7_cell_3_angle_of_list",
+                  "key": "angle_of_list",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter angle of list details...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_7_cell_4_static",
+                  "type": "label",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "12_miscellaneous_table_1_row_8",
+              "cells": [
+                {
+                  "_id": "12_miscellaneous_table_1_row_8_cell_1_static",
+                  "type": "serial",
+                  "value": "12h",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_8_cell_2_static",
+                  "type": "label",
+                  "value": "Other Observations",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_8_cell_3_misc_other_obs",
+                  "key": "misc_other_obs",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 2,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "Enter any other observations...",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "12_miscellaneous_table_1_row_8_cell_4_static",
+                  "type": "label",
+                  "value": "",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "13_other_observations",
+      "title": "13. Other Observations",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "textarea",
+          "name": "other_observations",
+          "label": "other_observations",
+          "required": false,
+          "disabled": false,
+          "placeholder": "Enter any other observations...",
+          "value": "",
+          "rows": 3
+        },
+        {
+          "type": "input",
+          "name": "watt_report",
+          "label": "Upload WATT Report",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "digital_signatures",
+      "title": "Digital Signatures",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "input",
+          "name": "sig_ship_name",
+          "label": "Name",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "sig_ship_rank",
+          "label": "Rank",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "sig_ship_dsg",
+          "label": "Designation",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "sig_ref_name",
+          "label": "Name",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "sig_ref_rank",
+          "label": "Rank",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "sig_ref_dsg",
+          "label": "Designation",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "sig_hitu_name",
+          "label": "Name",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "sig_hitu_rank",
+          "label": "Rank",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        },
+        {
+          "type": "input",
+          "name": "sig_hitu_dsg",
+          "label": "Designation",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "check_off_list_for_preliminary_uw_inspection",
+      "title": "▼ Check-Off List for Preliminary UW Inspection",
+      "sectionType": "hybrid",
+      "fields": [],
+      "tables": []
+    }
+  ]
+}

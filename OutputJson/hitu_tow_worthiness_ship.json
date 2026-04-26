@@ -1,0 +1,875 @@
+{
+  "formId": "tow_worthiness_ship",
+  "title": "TOW WORTHINESS – SHIPS",
+  "sourceFile": "tow_worthiness_ship.html",
+  "sections": [
+    {
+      "id": "section_1",
+      "title": "Section 1",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "select",
+          "name": "class_of_ship",
+          "label": "Class of Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select --",
+              "value": ""
+            },
+            {
+              "label": "P15A",
+              "value": "P15A"
+            },
+            {
+              "label": "P17",
+              "value": "P17"
+            },
+            {
+              "label": "P17A",
+              "value": "P17A"
+            },
+            {
+              "label": "P28",
+              "value": "P28"
+            },
+            {
+              "label": "P75",
+              "value": "P75"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "select",
+          "name": "ship",
+          "label": "Ship",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select --",
+              "value": ""
+            },
+            {
+              "label": "INS Alpha",
+              "value": "INS_A"
+            },
+            {
+              "label": "INS Bravo",
+              "value": "INS_B"
+            },
+            {
+              "label": "INS Charlie",
+              "value": "INS_C"
+            },
+            {
+              "label": "INS Delta",
+              "value": "INS_D"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "date",
+          "name": "date_of_conduct_of_trials",
+          "label": "Date of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "select",
+          "name": "place_of_conduct_of_trials",
+          "label": "Place of Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "options": [
+            {
+              "label": "-- Select --",
+              "value": ""
+            },
+            {
+              "label": "Mumbai",
+              "value": "MB"
+            },
+            {
+              "label": "Visakhapatnam",
+              "value": "Vska"
+            },
+            {
+              "label": "Kochi",
+              "value": "K"
+            },
+            {
+              "label": "Karwar",
+              "value": "Karwar"
+            },
+            {
+              "label": "Sri Vijayapuram",
+              "value": "vijay"
+            },
+            {
+              "label": "Okha",
+              "value": "Okha"
+            },
+            {
+              "label": "Porbandar",
+              "value": "porbandar"
+            }
+          ],
+          "isDynamic": false
+        },
+        {
+          "type": "textarea",
+          "name": "authority_remarks",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "rows": 1
+        },
+        {
+          "type": "date",
+          "name": "authority_date",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        },
+        {
+          "type": "input",
+          "name": "authority_pdf",
+          "label": "Authority for Conduct of Trials",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": "",
+          "inputType": "text"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "section_2",
+      "title": "Section 2",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "section_2_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "Section 2",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser No.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Checksa.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observationsb.",
+                "colspan": 3,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "section_2_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "1",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Visual Inspection of Internal U/W Compartments",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_1_cell_3_visual_inspection_pdf",
+                  "key": "visual_inspection_pdf",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "text",
+                  "colspan": 3,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_2_cell_1_static",
+                  "type": "serial",
+                  "value": "2",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_2_cell_2_static",
+                  "type": "label",
+                  "value": "Chalk Test WT/ GT Doors, Hatches, Port Holes/ Scuttles",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_2_cell_3_chalk_test_type",
+                  "key": "chalk_test_type",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "WT /GT Door",
+                      "value": "WT /GT Door"
+                    },
+                    {
+                      "label": "WT Hatches",
+                      "value": "WT Hatches"
+                    },
+                    {
+                      "label": "EEH/EES",
+                      "value": "EEH/EES"
+                    },
+                    {
+                      "label": "Port Holes/ Scuttles",
+                      "value": "Port Holes/ Scuttles"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "section_2_matrix_1_row_2_cell_4_chalk_test_remarks",
+                  "key": "chalk_test_remarks",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 2,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "3",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Towing Arrangements",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_3_cell_3_towing_arrangements",
+                  "key": "towing_arrangements",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_3_cell_4_towing_area",
+                  "key": "towing_area",
+                  "type": "input",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "inputType": "number",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_3_cell_5_towing_remarks",
+                  "key": "towing_remarks",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_4_cell_1_static",
+                  "type": "serial",
+                  "value": "4",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_4_cell_2_static",
+                  "type": "label",
+                  "value": "Twin Towing Bollards",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_4_cell_3_twin_towing_bollards",
+                  "key": "twin_towing_bollards",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 3,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_5",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_5_cell_1_static",
+                  "type": "serial",
+                  "value": "5",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_5_cell_2_static",
+                  "type": "label",
+                  "value": "Ventilation Openings on Weather Deck and Trunkings Piercing WT Boundaries",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_5_cell_3_ventilation_openings",
+                  "key": "ventilation_openings",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 3,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_6",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_6_cell_1_static",
+                  "type": "serial",
+                  "value": "6",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_6_cell_2_static",
+                  "type": "label",
+                  "value": "Loose Items on Weather Deck and Internal Compartments",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_6_cell_3_loose_items",
+                  "key": "loose_items",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 3,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_7",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_7_cell_1_static",
+                  "type": "serial",
+                  "value": "7",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_7_cell_2_static",
+                  "type": "label",
+                  "value": "Structural Openings/ Soft Patches",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_7_cell_3_structural_openings",
+                  "key": "structural_openings",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 3,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_8",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_8_cell_1_static",
+                  "type": "serial",
+                  "value": "8",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_8_cell_2_static",
+                  "type": "label",
+                  "value": "Securing of Tank Manhole Covers",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_8_cell_3_tank_manhole_covers",
+                  "key": "tank_manhole_covers",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 3,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_9",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_9_cell_1_static",
+                  "type": "serial",
+                  "value": "9",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_9_cell_2_static",
+                  "type": "label",
+                  "value": "Weather Deck/ Superstructure",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_9_cell_3_weather_deck_superstructure",
+                  "key": "weather_deck_superstructure",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 3,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "section_2_matrix_1_row_10",
+              "cells": [
+                {
+                  "_id": "section_2_matrix_1_row_10_cell_1_static",
+                  "type": "serial",
+                  "value": "10",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_10_cell_2_static",
+                  "type": "label",
+                  "value": "Stability Data",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_2_matrix_1_row_10_cell_3_stability_data",
+                  "key": "stability_data",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 3,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    },
+    {
+      "id": "enclosure_to_oi_c_hitu_mbi",
+      "title": "Enclosure to Oi/C HITU(Mbi)",
+      "sectionType": "fields",
+      "fields": [
+        {
+          "type": "textarea",
+          "name": "enclosure_fax",
+          "label": "Fax",
+          "required": false,
+          "disabled": false,
+          "placeholder": " ",
+          "value": "",
+          "rows": 1
+        },
+        {
+          "type": "date",
+          "name": "enclosure_date",
+          "label": "Date",
+          "required": false,
+          "disabled": false,
+          "placeholder": "",
+          "value": ""
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "section_4",
+      "title": "Section 4",
+      "sectionType": "matrixTable",
+      "fields": [],
+      "tables": [
+        {
+          "id": "section_4_matrix_1",
+          "sectionType": "matrixTable",
+          "title": "Section 4",
+          "topHeaders": [
+            [
+              {
+                "label": "Ser No.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Compartment / Location / Equipmenta.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Observationsb.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              },
+              {
+                "label": "Remarksc.",
+                "colspan": 1,
+                "rowspan": 1,
+                "align": "center"
+              }
+            ]
+          ],
+          "columns": [],
+          "rows": [
+            {
+              "_id": "section_4_matrix_1_row_1",
+              "cells": [
+                {
+                  "_id": "section_4_matrix_1_row_1_cell_1_static",
+                  "type": "serial",
+                  "value": "1",
+                  "colspan": 1,
+                  "rowspan": 2,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_4_matrix_1_row_1_cell_2_static",
+                  "type": "label",
+                  "value": "Visual Inspection of Weather Deck",
+                  "colspan": 3,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "section_4_matrix_1_row_2",
+              "cells": [
+                {
+                  "_id": "section_4_matrix_1_row_2_cell_1_location_1",
+                  "key": "location_1",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Foxle",
+                      "value": "Foxle"
+                    },
+                    {
+                      "label": "Catwalk",
+                      "value": "Catwalk"
+                    },
+                    {
+                      "label": "Helo Deck",
+                      "value": "Helo Deck"
+                    },
+                    {
+                      "label": "Wether Deck",
+                      "value": "Wether Deck"
+                    },
+                    {
+                      "label": "Boat Deck",
+                      "value": "Boat Deck"
+                    },
+                    {
+                      "label": "Bridge Top",
+                      "value": "Bridge Top"
+                    },
+                    {
+                      "label": "Weather Deck",
+                      "value": "Weather Deck"
+                    },
+                    {
+                      "label": "Other locations",
+                      "value": "Other locations"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "section_4_matrix_1_row_2_cell_2_observation_1",
+                  "key": "observation_1",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "section_4_matrix_1_row_2_cell_3_remarks_1",
+                  "key": "remarks_1",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            },
+            {
+              "_id": "section_4_matrix_1_row_3",
+              "cells": [
+                {
+                  "_id": "section_4_matrix_1_row_3_cell_1_static",
+                  "type": "serial",
+                  "value": "2",
+                  "colspan": 1,
+                  "rowspan": 2,
+                  "align": "center"
+                },
+                {
+                  "_id": "section_4_matrix_1_row_3_cell_2_static",
+                  "type": "label",
+                  "value": "Internal Underwater Hull, Tanks and Compartment",
+                  "colspan": 3,
+                  "rowspan": 1,
+                  "align": "center"
+                }
+              ]
+            },
+            {
+              "_id": "section_4_matrix_1_row_4",
+              "cells": [
+                {
+                  "_id": "section_4_matrix_1_row_4_cell_1_compartment_name_2",
+                  "key": "compartment_name_2",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                },
+                {
+                  "_id": "section_4_matrix_1_row_4_cell_2_observation_2",
+                  "key": "observation_2",
+                  "type": "select",
+                  "value": "",
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": "",
+                  "options": [
+                    {
+                      "label": "-- Select --",
+                      "value": ""
+                    },
+                    {
+                      "label": "Nil",
+                      "value": "Nil"
+                    },
+                    {
+                      "label": "Observation",
+                      "value": "Observation"
+                    }
+                  ],
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left",
+                  "isDynamic": false
+                },
+                {
+                  "_id": "section_4_matrix_1_row_4_cell_3_remarks_2",
+                  "key": "remarks_2",
+                  "type": "textarea",
+                  "value": "",
+                  "rows": 1,
+                  "required": false,
+                  "disabled": false,
+                  "placeholder": " ",
+                  "colspan": 1,
+                  "rowspan": 1,
+                  "align": "left"
+                }
+              ]
+            }
+          ],
+          "showRowActions": false,
+          "minRows": 1
+        }
+      ]
+    }
+  ]
+}

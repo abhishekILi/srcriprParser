@@ -1,0 +1,3320 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+<style>
+  .ohmi-table {
+    table-layout: fixed;
+    width: 100%;
+    min-width: 900px;
+  }
+  .ohmi-table th,
+  .ohmi-table td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    vertical-align: top;
+    font-size: 13.5px;
+    line-height: 1.4;
+    padding: 6px 8px;
+  }
+  .ohmi-table input,
+  .ohmi-table textarea,
+  .ohmi-table select {
+    width: 100%;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .ohmi-table textarea {
+    resize: vertical;
+    min-height: 60px;
+  }
+  .col-ser   { width: 6%;  text-align: center; font-weight: 700; vertical-align: middle; }
+  .col-desc  { width: 30%; }
+  .col-obs   { width: 64%; }
+  .subhead-row td {
+    background: #1a3a5c;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    padding: 8px;
+    letter-spacing: 0.03em;
+  }
+  .section-head-row td {
+    background: #2c6fad;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    text-align: center;
+    padding: 9px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .inner-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .inner-table th {
+    background: #e8f0fa;
+    padding: 5px 7px;
+    border: 1px solid #ccc;
+    text-align: center;
+    font-weight: 600;
+  }
+  .inner-table td {
+    padding: 5px 7px;
+    border: 1px solid #ddd;
+    vertical-align: middle;
+  }
+  .btn-round {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    vertical-align: middle;
+  }
+  .btn-add    { background: #198754; color: #fff; }
+  .btn-remove { background: #dc3545; color: #fff; }
+  .btn-round.disabled { opacity: 0.35; pointer-events: none; }
+  .btn-round + .btn-round { margin-left: 3px; }
+  .cond-wrap { margin-top: 6px; }
+  .cond-wrap.d-none { display: none; }
+  .stability-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+  }
+  .stability-grid .sg-item { display: flex; flex-direction: column; gap: 3px; }
+  .stability-grid .sg-label { font-weight: 600; font-size: 12.5px; color: #444; }
+  .impl-obs { margin-top: 5px; }
+  .caption-subject { font-size: 16px; }
+
+  /* ── Action cell ────────────────────────────────────── */
+  .action-section-cell {
+    border: 1px solid #dee2e6;
+    text-align: center;
+    vertical-align: middle;
+    background: #fff;
+  }
+
+  .action-controls {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .col-serno {
+    width: 6% !important;
+  }
+  .col-parameter {
+    width: 24% !important;
+  }
+  .col-observation {
+    width: 35% !important;
+  }
+  .col-remark {
+    width: 35% !important;
+  }
+  
+</style>
+{% endblock css %}
+
+{% block content %}
+<div class="container-fluid" style="background-color:transparent;">
+  <div class="row">
+    <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{% url 'ITTTM:home' %}">ITTTM</a></li>
+          <li class="breadcrumb-item active">HITU</li>
+          <li class="breadcrumb-item active">OHMI – Ship</li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="col-md-12">
+      <div class="portlet light bordered">
+        <div class="portlet-title">
+          <div class="caption font-green">
+            <span class="caption-subject bold">DETAILED REPORT ON ONBOARD HULL MAINTENANCE INSPECTION (OHMI)</span>
+          </div>
+        </div>
+
+        <div class="portlet-body form mt-2 mb-4">
+          <form method="post" id="ohmi_form" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- ══════════════════════════════════════════
+                 1. MATERIAL STATE
+            ══════════════════════════════════════════ -->
+            <fieldset class="custom-fieldset">
+                <legend class="legend-custom text-uppercase">1. Material State</legend>
+                    <div class="table-responsive mt-2">
+                        <table class="custom_tbl ohmi-table" id="ohmi_tbl">
+                            <thead class="table-dark-head">
+                            <tr>
+                                <th class="col-ser">Ser. No.</th>
+                                <th class="col-desc" colspan="2">Description<br>a.</th>
+                                <th class="col-obs">Observations<br>b.</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                                
+                            <tr>
+                                <td class="col-ser">1.1</td>
+                                <td colspan="2">Details of Last Inspection</td>
+                                <td>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                    <label class="form-label" style="font-size:12px;">From</label>
+                                    <input type="date" class="form-control" name="s1_last_insp_from">
+                                    </div>
+                                    <div class="col-6">
+                                    <label class="form-label" style="font-size:12px;">To</label>
+                                    <input type="date" class="form-control" name="s1_last_insp_to">
+                                    </div>
+                                </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="col-ser">1.2</td>
+                                <td colspan="2">Details of Last Refit</td>
+                                <td>
+                                    <select class="form-control" name="details_of_last_refit">
+                                        <option value="">--Select--</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="col-ser" rowspan="3">1.3</td>
+                                <td colspan="3">OPDEFs</td>
+                            </tr>
+
+                            <tr>
+                                <td>1.3.1</td>
+                                <td>No. of OPDEFs Since Last Inspection</td>
+                                <td>
+                                    <select class="form-control" name="details_of_last_refit">
+                                        <option value="">--Select--</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>1.3.2</td>
+                                <td>Details of Hull OPDEFs</td>
+                                <td>
+                                    <select class="form-control" name="details_of_last_refit">
+                                        <option value="">--Select--</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="col-ser">1.4</td>
+                                <td colspan="2">Hull Concessions</td>
+                                <td>
+                                <textarea class="form-control detailed-explanation-box wrstg-scroll-textarea" name="s1_hull_concessions" rows="1"></textarea>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="col-ser">1.5</td>
+                                <td colspan="2">Structural Defects<br>(Cracks, Holes, Pitting, Thinning of structure, suspect structure)</td>
+                                <td>
+                                  <textarea class="form-control" name="s1_structural_defects" rows="1" placeholder="Detailed report"></textarea>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="col-ser">1.6</td>
+                                <td colspan="2">
+                                    Helo Hangar Structural Inspection
+                                    <select class="form-select" id="s1_hangar_insp" name="s1_hangar_insp">
+                                        <option value="">--Select--</option>
+                                        <option value="NA">Not Applicable</option>
+                                        <option value="Applicable">Applicable</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <div id="s1_hangar_insp_wrap">
+                                        <textarea class="form-control" name="s1_structural_defects" rows="1" placeholder="Detailed Observations"></textarea>
+                                    </div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+            </fieldset>
+
+            <fieldset class="custom-fieldset">
+                <legend class="legend-custom text-uppercase">2. Preservation</legend>
+                    <div class="table-responsive mt-2">
+                        <table class="custom_tbl ohmi-table" id="ohmi_tbl">
+                            <thead class="table-dark-head">
+                            <tr>
+                                <th class="col-ser">Ser. No.</th>
+                                <th class="col-desc" colspan="2">Description<br>a.</th>
+                                <th class="col-obs">Observations<br>b.</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                                
+                            <!-- 2.1 Internal Compartments -->
+                            <tr>
+                                <td class="col-ser" >2.1</td>
+                                <td colspan="2">
+                                    Internal Compartments
+                                    <select class="form-select" id="s2_internal_comp" name="s2_internal_comp">
+                                        <option value="">--Select--</option>
+                                        <option value="NA">Not Applicable</option>
+                                        <option value="Applicable">Applicable</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <div id="s2_internal_comp_wrap">
+                                        <textarea class="form-control" name="s2_internal_comp" rows="1"></textarea>
+                                    </div>
+                                </td>
+                            </tr> 
+
+                            <tr>
+                                <td class="col-ser" rowspan="6">2.2</td>
+                                <td colspan="3">Machinery Compartments</td>
+                            </tr>
+
+                            <tr>
+                                <td>2.2.1</td>
+                                <td>Present Paint Scheme</td>
+                                <td>
+                                    <select class="form-select" name="s2_mach_paint_scheme">
+                                        <option value="">--Select--</option>
+                                        <option>M/s Akzonobel</option>
+                                        <option>M/s Jotun</option>
+                                        <option>M/s Sigma/PPG</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>2.2.2</td>
+                                <td>Date of Last 100% Renewal</td>
+                                <td><input type="date" class="form-control" name="s2_mach_paint_renewal_date"></td>
+                            </tr>
+
+                            <tr>
+                                <td >2.2.3</td>
+                                <td>Present Paint Condition</td>
+                                <td>
+                                <select class="form-select" name="s2_mach_paint_cond">
+                                    <option value="">--Select--</option>
+                                    <option>SAT</option>
+                                    <option>SAT with observations</option>
+                                    <option>UNSAT</option>
+                                </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td >2.2.4</td>
+                                <td>General Bilges Hygiene</td>
+                                <td>
+                                <select class="form-select" name="s2_bilge_hygiene">
+                                    <option value="">--Select--</option>
+                                    <option>SAT</option>
+                                    <option>SAT with observations</option>
+                                    <option>UNSAT</option>
+                                </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td >2.2.5</td>
+                                <td>Presence of Water / Oil in Bilges</td>
+                                <td>
+                                <select class="form-select" name="s2_bilge_water_oil">
+                                    <option value="">--Select--</option>
+                                    <option>Yes</option>
+                                    <option>No</option>
+                                </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="col-ser" rowspan="7">2.3</td>
+                                <td colspan="3">2.3 Weather Decks</td>
+                            </tr>
+
+                            <tr>
+                                <td>2.3.1</td>
+                                <td>Present Paint Scheme</td>
+                                <td>
+                                <select class="form-select" name="s2_wd_paint_scheme">
+                                    <option value="">--Select--</option>
+                                    <option>M/s Akzonobel</option>
+                                    <option>M/s Jotun</option>
+                                    <option>M/s Sigma/PPG</option>
+                                </select>   
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td >2.3.2</td>
+                                <td>Date of 100% Paint Renewal</td>
+                                <td><input type="date" class="form-control" name="s2_wd_paint_renewal_date"></td>
+                            </tr>
+
+                            <tr>
+                                <td >2.3.3</td>
+                                <td>Present Paint Condition</td>
+                                <td>
+                                <select class="form-select" name="s2_wd_paint_cond">
+                                    <option value="">--Select--</option>
+                                    <option>SAT</option>
+                                    <option>SAT with observations</option>
+                                    <option>UNSAT</option>
+                                </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td >2.3.4</td>
+                                <td>Maintenance Standard</td>
+                                <td>
+                                <select class="form-select" name="s2_wd_maint_std">
+                                    <option value="">--Select--</option>
+                                    <option>SAT</option>
+                                    <option>SAT with observations</option>
+                                    <option>UNSAT</option>
+                                </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td >2.3.5</td>
+                                <td colspan="3">Rusting / Corrosion</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td colspan="3">
+                                    Weather Deck Compartments
+                                    <select class="form-select" name="wd_rust_comp[]">
+                                        <option value="">--Select--</option>
+                                        <option>2.3.5.1.&nbsp; &nbsp;Quarter Deck</option>
+                                        <option>2.3.5.2.&nbsp; &nbsp;AK 630 Deck (P &amp; S)</option>
+                                        <option>2.3.5.3.&nbsp; &nbsp;Liferaft Deck (P &amp; S)</option>
+                                        <option>2.3.5.4.&nbsp; &nbsp;RBU Deck</option>
+                                        <option>2.3.5.5.&nbsp; &nbsp;Foxle</option>
+                                        <option>2.3.5.6.&nbsp; &nbsp;Bridge Top</option>
+                                        <option>2.3.5.7.&nbsp; &nbsp;Bridge Wing (P &amp; S)</option>
+                                        <option>2.3.5.8.&nbsp; &nbsp;Boat Deck (P &amp; S)</option>
+                                        <option>2.3.5.9.&nbsp; &nbsp;Hangar Top</option>
+                                        <option>2.3.5.10.&nbsp; &nbsp;Torpedo Deck</option>
+                                        <option>2.3.5.11.&nbsp; &nbsp;Helo Deck</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="col-ser" rowspan="2">2.4</td>
+                                <td colspan="3">Superstructure</td>
+                            </tr>
+                                <td colspan="2">Rusting / Corrosion</td>
+                                <td>
+                                    <select class="form-select" name="wd_rust_obs[]">
+                                        <option value="">--Select--</option>
+                                        <option>Observed</option>
+                                        <option>Not Observed</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="col-ser" rowspan="5">2.5</td>
+                                <td colspan="3">Deck Coverings / Dadoe Casting</td>
+                            </tr>
+
+                            <tr>
+                                <td>2.5.1</td>
+                                <td>Present System</td>
+                                <td>
+                                <select class="form-select" name="s2_deck_cov_system">
+                                    <option value="">--Select--</option>
+                                    <option>Implemented - Light weight deck covering</option>
+                                    <option>Not Implemented - Light weight deck covering</option>
+                                </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>2.5.2</td>
+                                <td>Cracks / Peeling Off</td>
+                                <td>
+                                <select class="form-select" name="s2_deck_cov_cracks">
+                                    <option value="">--Select--</option>
+                                    <option>Observed</option>
+                                    <option>Not observed</option>
+                                </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td >2.5.3</td>
+                                <td>Any Other Defect</td>
+                                <td>
+                                <select class="form-select" id="s2_deck_cov_defect" name="s2_deck_cov_defect">
+                                    <option value="">--Select--</option>
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No defect</option>
+                                </select>
+                                <div class="cond-wrap d-none mt-2" id="s2_deck_cov_defect_wrap">
+                                    <div id="deck_defect_list">
+                                      <textarea class="form-control" name="s2_deck_defect_detail" rows="1"></textarea>
+                                    </div>
+                                </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>2.5.4</td>
+                                <td>Condition of Edges</td>
+                                <td>
+                                <select class="form-select" name="s2_deck_cov_edges">
+                                    <option value="">--Select--</option>
+                                    <option>SAT</option>
+                                    <option>SAT with observations</option>
+                                    <option>UNSAT</option>
+                                </select>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+            </fieldset>
+
+            <!-- ══════════════════════════════════════════
+                 3. DOCUMENTATION
+            ══════════════════════════════════════════ -->
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">3. Documentation</legend>
+              <div class="table-responsive mt-2">
+                <table class="custom_tbl ohmi-table" id="ohmi_tbl">
+                  <thead class="table-dark-head">
+                    <tr>
+                      <th class="col-ser">Ser. No.</th>
+                      <th class="col-desc" colspan="2">Description<br>a.</th>
+                      <th class="col-obs" colspan="2">Observations<br>b.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+            
+            
+                    <!-- 3.1 Documentation Records -->
+                     
+                    <tr >
+                      <td class="col-ser" rowspan="12">3.1</td>
+                      <td colspan="4">Documentation Records</td>
+                    </tr>
+                    <tr>
+                      <td>3.1.1</td>
+                      <td >Record of Hull Survey by SS</td>
+                      <td colspan="2">
+                        <select class="form-select" name="doc_311">
+                          <option value="">--Select--</option>
+                          <option>Held and updated</option><option>Held not updated</option><option>Not held</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>3.1.2</td>
+                      <td>Record of Hull Potential Measurements</td>
+                      <td colspan="2">
+                        <select class="form-select" name="doc_312">
+                          <option value="">--Select--</option>
+                          <option>Held and updated</option><option>Held not updated</option><option>Not held</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>3.1.3</td>
+                      <td>EMAP</td>
+                      <td colspan="2">
+                        <select class="form-select" name="doc_313">
+                          <option value="">--Select--</option>
+                          <option>Held and updated</option><option>Held not updated</option><option>Not held</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>3.1.4</td>
+                      <td>Boat Log Book</td>
+                      <td colspan="2">
+                        <select class="form-select" name="doc_314">
+                          <option value="">--Select--</option>
+                          <option>Held and updated</option><option>Held not updated</option><option>Not held</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>3.1.5</td>
+                      <td>Record of Defects</td>
+                      <td colspan="2">
+                        <select class="form-select" name="doc_315">
+                          <option value="">--Select--</option>
+                          <option>Held and updated</option><option>Held not updated</option><option>Not held</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>3.1.6</td>
+                      <td>HMP/VMP Log Book</td>
+                      <td colspan="2">
+                        <select class="form-select" name="doc_316">
+                          <option value="">--Select--</option>
+                          <option>Held and updated</option><option>Held not updated</option><option>Not held</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <!-- 3.1.7 Stability Documents -->
+                    <tr>
+                      <td rowspan="5">3.1.7</td>
+                      <td rowspan="5">Availability of Stability Documents</td>
+                      <td>Hydrostatic Curves</td>
+                      <td>
+                        <select class="form-select" name="stab_hydrostatic">
+                            <option value="">--Select--</option><option>Held</option><option>Not held</option>
+                          </select>
+                      </td>
+                    </tr>
+                      <td>Inclining Experiment Report</td>
+                      <td>
+                          <select class="form-select" name="stab_incline">
+                              <option value="">--Select--</option><option>Held</option><option>Not held</option>
+                            </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Weight Management Book</td>
+                      <td>
+                          <select class="form-select" name="stab_weight_book">
+                              <option value="">--Select--</option><option>Held</option><option>Not held</option>
+                            </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Stability Book / Statement of GM</td>
+                      <td>
+                          <select class="form-select" name="stab_book">
+                              <option value="">--Select--</option><option>Held</option><option>Not held</option>
+                            </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Cross Curves of Stability</td>
+                      <td>
+                          <select class="form-select" name="stab_cross_curves">
+                              <option value="">--Select--</option><option>Held</option><option>Not held</option>
+                            </select>
+                      </td>
+                    </tr>
+
+                    <!-- 3.2 Returns -->
+                    <tr>
+                      <td class="col-ser"rowspan="7">3.2</td>
+                      <td colspan="4">Returns</td></tr>
+                    </tr>
+                      <td>3.2.1</td>
+                      <td>IN 378</td>
+                      <td colspan="2"><input type="date" class="form-control" name="ret_in378"></td>
+                    </tr>
+                    <tr>
+                      <td>3.2.2</td>
+                      <td>Quarterly Hull Survey by SS</td>
+                      <td colspan="2"><input type="date" class="form-control" name="ret_qhull"></td>
+                    </tr>
+                    <tr>
+                      <td>3.2.3</td>
+                      <td>Hull Potential / ICCP</td>
+                      <td colspan="2"><input type="date" class="form-control" name="ret_hull_pot"></td>
+                    </tr>
+                    <tr>
+                      <td >3.2.4</td>
+                      <td >Boat Returns / Boat History Sheet</td>
+                      <td colspan="2"><input type="date" class="form-control" name="ret_boat"></td>
+                    </tr>
+                    <tr>
+                      <td >3.2.5</td>
+                      <td >E-DART</td>
+                      <td colspan="2">
+                        <select class="form-select" name="ret_edart">
+                          <option value="">--Select--</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>3.2.6</td>
+                      <td>Weight Management Audit Report</td>
+                      <td colspan="2"><input type="date" class="form-control" name="ret_wt_mgmt"></td>
+                    </tr>
+
+                    <!-- 3.3 Miscellaneous Records -->
+                    <tr>
+                      <td class="col-ser" rowspan="6">3.3</td>
+                      <td colspan="4">Miscellaneous Records</td></tr>
+                    </tr>
+                      <td>3.3.1</td>
+                      <td>Policy File</td>
+                      <td colspan="2">
+                        <select class="form-select" name="misc_policy">
+                          <option value="">--Select--</option><option>Held</option><option>Not held</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>3.3.2</td>
+                      <td>MAINTOPs</td>
+                      <td colspan="2">
+                        <select class="form-select" name="misc_maintops">
+                          <option value="">--Select--</option><option>Held</option><option>Not held</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>3.3.3</td>
+                      <td>
+                        <select class="form-select mb-2" name="in305_refit_type">
+                          <option value="">--Select--</option>
+                          <option>E-AMP - YYYY</option><option>SR - YYYY</option><option>NR - YYYY</option>
+                          <option>MR - YYYY</option><option>GRDD - YYYY</option><option>SRGD - YYYY</option><option>ERDD - YYYY</option>
+                        </select>
+                      </td>
+                      <td colspan="2">
+                        <select class="form-select" name="in305_held">
+                          <option value="">--Select--</option>
+                          <option>Held</option><option>Not held</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>3.3.4</td>
+                      <td>
+                        <select class="form-select mb-2" name="in379_refit_type">
+                          <option value="">--Select--</option>
+                          <option>E-AMP - YYYY</option><option>SR - YYYY</option><option>NR - YYYY</option>
+                          <option>MR - YYYY</option><option>GRDD - YYYY</option><option>SRGD</option>
+                        </select></td>
+                      <td colspan="2">
+                        <select class="form-select" name="in379_held">
+                          <option value="">--Select--</option>
+                          <option>Held</option><option>Not held</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>3.3.5</td>
+                      <td>
+                        <select class="form-select mb-2" name="hull_survey_refit_type">
+                          <option value="">--Select--</option>
+                          <option>E-AMP - YYYY</option><option>SR - YYYY</option><option>NR - YYYY</option>
+                          <option>MR - YYYY</option><option>GRDD - YYYY</option><option>SRGD - YYYY</option>
+                        </select></td>
+                      <td colspan="2">
+                        <select class="form-select" name="hull_survey_held">
+                          <option value="">--Select--</option>
+                          <option>Held</option><option>Not held</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- 3.4 HMP/VMP -->
+                    <tr>
+                      <td class="col-ser" rowspan="4">3.4</td>
+                      <td colspan="4">HMP / VMP</td></tr>
+                    </tr>
+                    <tr>
+                      <td>3.4.1</td>
+                      <td>Regular Yes / No</td>
+                      <td colspan="2">
+                        <select class="form-select" name="hmp_regular">
+                          <option value="">--Select--</option><option>Yes</option><option>No</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>3.4.2</td>
+                      <td>Whether HMP / VMP Adequate</td>
+                      <td colspan="2">
+                        <select class="form-select" id="hmp_adequate" name="hmp_adequate">
+                          <option value="">--Select--</option><option>Yes</option><option value="No">No</option>
+                        </select>
+                        <div class="cond-wrap d-none mt-2" id="hmp_adequate_wrap">
+                          <textarea class="form-control" name="hmp_adequate_remarks" rows="1"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td >3.4.3</td>
+                      <td >Whether Employed IAW MAINTOPs</td>
+                      <td colspan="2">
+                        <select class="form-select" name="hmp_maintops">
+                          <option value="">--Select--</option><option>Yes</option><option>No</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+            <!-- ══════════════════════════════════════════
+                 4. WATER TIGHT AND GAS TIGHT INTEGRITY
+            ══════════════════════════════════════════ -->
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">4. Water Tight and Gas Tight Integrity</legend>
+              <div class="table-responsive mt-2">
+                <table class="custom_tbl ohmi-table">
+                  <thead class="table-dark-head">
+                    <tr>
+                      <th class="col-ser">Ser. No.</th>
+                      <th class="col-desc" colspan="2">Description<br>a.</th>
+                      <th class="col-obs">Observations<br>b.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+
+                    <!-- 4.1 APT -->
+                    <tr>
+                      <td class="col-ser" rowspan="6">4.1</td>
+                      <td colspan="4">Air Pressure Test of W/T Compartments</td></tr>
+                    <tr>
+                      <td>4.1.1</td>
+                      <td>Availability of APT Equipment</td>
+                      <td colspan="2">
+                        <select class="form-select" name="apt_equip">
+                          <option value="">--Select--</option><option>Held</option><option>Not held</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>4.1.2</td>
+                      <td>Cycle (Commencing From)</td>
+                      <td colspan="2">
+                        <div class="row g-2">
+                          <div class="col-6"><label style="font-size:12px;">From</label><input type="month" class="form-control" name="apt_cycle_from"></div>
+                          <div class="col-6"><label style="font-size:12px;">To</label><input type="month" class="form-control" name="apt_cycle_to"></div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td >4.1.3</td>
+                      <td >Compartments Tested Successfully (in presence of HITU)</td>
+                      <td colspan="2">
+                        <div class="row g-2">
+                          <div class="col-6">
+                            <input type="text" class="form-control" name="apt_tested_year" placeholder="YYYY">
+                          </div>
+                          <div class="col-6">
+                            <div class="input-group">
+                              <input type="number" class="form-control" name="apt_tested_nos" placeholder="Tested Successfully" min="0">
+                              <span class="input-group-text">/</span>
+                              <input type="number" class="form-control" name="apt_total_nos" placeholder="Total Tested" min="0">
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td >4.1.4</td>
+                      <td>Compartments Tested but Not Proved (Present Cycle)</td>
+                      <td colspan="2"><input type="number" class="form-control" name="apt_not_proved" min="0" max="1000" placeholder="Numeric value (0–1000)"></td>
+                    </tr>
+                    <tr>
+                      <td>4.1.5</td>
+                      <td>Plan for Remaining Compartments</td>
+                      <td colspan="2">
+                        <select class="form-select" name="apt_remaining_plan">
+                          <option value="">--Select--</option>
+                          <option>All completed</option>
+                          <option>Being undertaken on progressive basis</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- 4.2 Citadel -->
+                    <td class="col-ser" rowspan="8">4.2</td>
+                    <tr><td colspan="4">Citadel</td></tr>
+                    <tr>
+                      <td >4.2.1</td>
+                      <td >Status of Last Citadel Test</td>
+                      <td colspan="2">
+                        <select class="form-select" id="citadel_status" name="citadel_status">
+                          <option value="">--Select--</option>
+                          <option value="SAT">SAT</option>
+                          <option value="UNSAT">UNSAT</option>
+                        </select>
+                        <div class="cond-wrap d-none mt-2" id="citadel_sat_wrap">
+                          <label style="font-size:12px;">Date of SAT Test</label>
+                          <input type="date" class="form-control" name="citadel_sat_date">
+                        </div>
+                        <div class="cond-wrap d-none mt-2" id="citadel_unsat_wrap">
+                          <label style="font-size:12px;">Last Trials Undertaken On</label>
+                          <input type="date" class="form-control" name="citadel_unsat_date">
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td >4.2.2</td>
+                      <td >Frequency</td>
+                      <td colspan="2">
+                        <select class="form-select" id="citadel_freq" name="citadel_freq">
+                          <option value="">--Select--</option>
+                          <option>Half Yearly</option><option>Annually</option>
+                          <option>Pre-refit</option><option>Post-Refit</option>
+                          <option value="Other">Any other occasion</option>
+                        </select>
+                        <div class="cond-wrap d-none mt-2" id="citadel_freq_wrap">
+                          <input type="text" class="form-control" name="citadel_freq_auth" placeholder="Authority (alphanumeric)">
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>4.2.3</td>
+                      <td >Results of Citadel Test</td>
+                      <td colspan="2">
+                        <select class="form-select" name="citadel_results">
+                          <option value="">--Select--</option><option>SAT</option><option>UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td >4.2.4</td>
+                      <td >Routines on AFU</td>
+                      <td colspan="2">
+                        <select class="form-select" name="citadel_afu">
+                          <option value="">--Select--</option><option>SAT</option><option>UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td >4.2.5</td>
+                      <td >Whether AFU Due for Renewal</td>
+                      <td colspan="2">
+                        <select class="form-select" id="afu_renewal" name="afu_renewal">
+                          <option value="">--Select--</option><option value="Yes">Yes</option><option>No</option>
+                        </select>
+                        <div class="cond-wrap d-none mt-2" id="afu_renewal_wrap">
+                          <label style="font-size:12px;">Last Renewed On</label>
+                          <input type="date" class="form-control" name="afu_last_renewed">
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td >4.2.6</td>
+                      <td >Other Defects</td>
+                      <td colspan="2">
+                        <select class="form-select" id="citadel_other_defects" name="citadel_other_defects">
+                          <option value="">--Select--</option><option value="Yes">Yes</option><option value="No">No defect</option>
+                        </select>
+                        <div class="cond-wrap d-none mt-2" id="citadel_defects_wrap">
+                          <div id="citadel_defects_list">
+                            <textarea class="form-control" name="citadel_defect_detail" rows="1"></textarea>
+                          </div>
+                          {% comment %} <button type="button" class="btn btn-sm btn-outline-success mt-1" onclick="addField('citadel_defects_list','citadel_defect_detail[]','Describe defect')">+ Add</button> {% endcomment %}
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- 4.3 W/T, G/T Doors/Hatches/Flaps -->
+                     <td class="col-ser" rowspan="7">4.3</td>
+                    <tr><td colspan="4">W/T, G/T Doors / Hatches / Flaps</td></tr>
+                    <tr>
+                      <td>4.3.1</td>
+                      <td >Chalk Test Cycle</td>
+                      <td colspan="2">
+                        <div class="row g-2">
+                          <div class="col-6"><label style="font-size:12px;">From</label><input type="month" class="form-control" name="chalk_from"></div>
+                          <div class="col-6"><label style="font-size:12px;">To</label><input type="month" class="form-control" name="chalk_to"></div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td >4.3.2</td>
+                      <td >No. of Defective Doors</td>
+                      <td colspan="2"><input type="number" class="form-control" name="def_doors" min="0" max="1000" placeholder="0–1000"></td>
+                    </tr>
+                    <tr>
+                      <td >4.3.3</td>
+                      <td >No. of Defective Hatches</td>
+                      <td colspan="2"><input type="number" class="form-control" name="def_hatches" min="0" max="1000" placeholder="0–1000"></td>
+                    </tr>
+                    <tr>
+                      <td >4.3.4</td>
+                      <td >No. of Defective Flaps</td>
+                      <td colspan="2"><input type="number" class="form-control" name="def_flaps" min="0" max="1000" placeholder="0–1000"></td>
+                    </tr>
+                    <tr>
+                      <td >4.3.5</td>
+                      <td >Condition of Rubber Seals (Visual)</td>
+                      <td colspan="2">
+                        <select class="form-select" name="rubber_seals">
+                          <option value="">--Select--</option>
+                          <option>SAT</option><option>SAT with Observations</option><option>UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- 4.4 Mushroom Heads -->
+                     <td class="col-ser" rowspan="4">4.4</td>
+                    <tr><td colspan="4">Mushroom Heads</td></tr>
+                    <tr>
+                      <td >4.4.1</td>
+                      <td >Nos Defective</td>
+                      <td colspan="2"><input type="number" class="form-control" name="mushroom_defective" min="0" max="1000" placeholder="0–1000"></td>
+                    </tr>
+                    <tr>
+                      <td>4.4.2</td>
+                      <td >Other Defects</td>
+                      <td colspan="2">
+                        <select class="form-select" id="mushroom_other" name="mushroom_other">
+                          <option value="">--Select--</option><option value="Yes">Yes</option><option value="No">No defect</option>
+                        </select>
+                        <div class="cond-wrap d-none mt-2" id="mushroom_other_wrap">
+                          <div id="mushroom_defects_list">
+                            <textarea class="form-control" name="mushroom_defect_detail" rows="1"></textarea>
+                          </div>
+                          {% comment %} <button type="button" class="btn btn-sm btn-outline-success mt-1" onclick="addField('mushroom_defects_list','mushroom_defect_detail[]','Describe defect')">+ Add</button> {% endcomment %}
+                        </div>
+                      </td>
+                    </tr>
+
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+            <!-- ══════════════════════════════════════════
+                 5. LIFTING APPLIANCES
+            ══════════════════════════════════════════ -->
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">5. Lifting Appliances</legend>
+              <div class="table-responsive mt-2">
+                <table class="custom_tbl ohmi-table">
+                  <thead class="table-dark-head">
+                  <thead>
+                    <tr>
+                      <th>Ser. No.</th>
+                      <th>Equipment</th>
+                      <th>Last Load Test Conducted On</th>
+                      <th>Load Test Certificate*</th>
+                      <th>Whether Due for Load Test</th>
+                    </tr>
+                  </thead>
+                  <tbody id="lifting_tbody">
+                    <tr >
+                      <td class="col-ser">5.1</td>
+                      <td>
+                        Hydraulic Palfinger Crane (P)
+                      </td>
+                      <td><input type="date" class="form-control" name="lift_date[]"></td>
+                      <td><input type="file" class="form-control" name="lift_cert[]" accept=".pdf"></td>
+                      <td>
+                        <select class="form-select" name="lift_due[]">
+                          <option value="">--Select--</option><option>Yes</option><option>No</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr >
+                      <td class="col-ser">5.2</td>
+                      <td>
+                        Hydraulic Palfinger Crane (S)
+                      </td>
+                      <td><input type="date" class="form-control" name="lift_date[]"></td>
+                      <td><input type="file" class="form-control" name="lift_cert[]" accept=".pdf"></td>
+                      <td>
+                        <select class="form-select" name="lift_due[]">
+                          <option value="">--Select--</option><option>Yes</option><option>No</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr >
+                      <td class="col-ser">5.3</td>
+                      <td>
+                        Accommodation Ladder (P)
+                      </td>
+                      <td><input type="date" class="form-control" name="lift_date[]"></td>
+                      <td><input type="file" class="form-control" name="lift_cert[]" accept=".pdf"></td>
+                      <td>
+                        <select class="form-select" name="lift_due[]">
+                          <option value="">--Select--</option><option>Yes</option><option>No</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr >
+                      <td class="col-ser">5.4</td>
+                      <td>
+                        Accommodation Ladder (S)
+                      </td>
+                      <td><input type="date" class="form-control" name="lift_date[]"></td>
+                      <td><input type="file" class="form-control" name="lift_cert[]" accept=".pdf"></td>
+                      <td>
+                        <select class="form-select" name="lift_due[]">
+                          <option value="">--Select--</option><option>Yes</option><option>No</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr >
+                      <td class="col-ser">5.5</td>
+                      <td>
+                        RAS Winch (P)
+                      </td>
+                      <td><input type="date" class="form-control" name="lift_date[]"></td>
+                      <td><input type="file" class="form-control" name="lift_cert[]" accept=".pdf"></td>
+                      <td>
+                        <select class="form-select" name="lift_due[]">
+                          <option value="">--Select--</option><option>Yes</option><option>No</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr >
+                      <td class="col-ser">5.6</td>
+                      <td>
+                        RAS Winch (S)
+                      </td>
+                      <td><input type="date" class="form-control" name="lift_date[]"></td>
+                      <td><input type="file" class="form-control" name="lift_cert[]" accept=".pdf"></td>
+                      <td>
+                        <select class="form-select" name="lift_due[]">
+                          <option value="">--Select--</option><option>Yes</option><option>No</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr >
+                      <td class="col-ser">5.7</td>
+                      <td>
+                        Cargo Winch
+                      </td>
+                      <td><input type="date" class="form-control" name="lift_date[]"></td>
+                      <td><input type="file" class="form-control" name="lift_cert[]" accept=".pdf"></td>
+                      <td>
+                        <select class="form-select" name="lift_due[]">
+                          <option value="">--Select--</option><option>Yes</option><option>No</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr id="r58_main_row">
+                      <td class="col-ser" rowspan="1" id="r58_ser">5.8</td>
+                      <td rowspan="1">Ships Brows (** Nos)</td>
+
+                      <!-- Date cell – independent add/remove -->
+                      <td>
+                        <div id="r58_date_list">
+                          <input type="date" class="form-control mb-1" name="lift_date[]">
+                        </div>
+                        {% comment %} <button type="button" class="btn btn-sm btn-outline-success mt-1"
+                                onclick="addField('r58_date_list', 'lift_date[]', '', 'date')">+ Add</button> {% endcomment %}
+                        {% comment %} <button type="button" class="btn btn-sm btn-outline-danger mt-1"
+                                onclick="removeField('r58_date_list')">− Remove</button> {% endcomment %}
+                      </td>
+
+                      <!-- Certificate cell – single, no add/remove -->
+                      <td>
+                        <input type="file" class="form-control" name="lift_cert[]" accept=".pdf">
+                      </td>
+
+                      <!-- Due cell – independent add/remove -->
+                      <td>
+                        <div id="r58_due_list">
+                          <select class="form-select mb-1" name="lift_due[]">
+                            <option value="">--Select--</option>
+                            <option>Yes</option>
+                            <option>No</option>
+                          </select>
+                        </div>
+                        {% comment %} <button type="button" class="btn btn-sm btn-outline-success mt-1"
+                                onclick="addField('r58_due_list', 'lift_due[]', '', 'select')">+ Add</button> {% endcomment %}
+                        {% comment %} <button type="button" class="btn btn-sm btn-outline-danger mt-1"
+                                onclick="removeField('r58_due_list')">− Remove</button> {% endcomment %}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-ser">5.9</td>
+                      <td>
+                       Towing Hook
+                      </td>
+                      <td><input type="date" class="form-control" name="lift_date[]"></td>
+                      <td><input type="file" class="form-control" name="lift_cert[]" accept=".pdf"></td>
+                      <td>
+                        <select class="form-select" name="lift_due[]">
+                          <option value="">--Select--</option><option>Yes</option><option>No</option>
+                        </select>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+            <!-- ══════════════════════════════════════════
+                 6. SYSTEMS
+            ══════════════════════════════════════════ -->
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">6. Systems</legend>
+              <div class="table-responsive mt-2">
+                <table class="custom_tbl ohmi-table">
+                  <thead class="table-dark-head">
+                    <tr>
+                      <th class="col-ser">Ser. No.</th>
+                      <th class="col-desc" colspan="2">Description<br>a.</th>
+                      <th class="col-obs">Observations<br>b.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+
+                    <!-- 6.1 ICCP -->
+                    <tr>
+                      <td class="col-ser">6.1</td>
+                      <td colspan="2">
+                        ICCP System / Cathodic Protection
+                        <select class="form-select mt-1" id="s6_iccp" name="s6_iccp">
+                          <option value="">--Select--</option>
+                          <option value="NA">Not Applicable</option>
+                          <option value="Applicable">Applicable</option>
+                        </select>
+                      </td>
+                      <td>
+                        
+                        <div class="cond-wrap d-none" id="s6_iccp_wrap">
+                          <textarea class="form-control" name="cathodic_protection" rows="1"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- 6.2 Ventilation -->
+                    <tr>
+                      <td class="col-ser" rowspan="6">6.2</td>
+                      <td colspan="4">Ventilation System</td>
+                    </tr>
+                    <tr>
+                      <td colspan="2">Status</td>
+                      <td>
+                        <select class="form-select" name="vent_status">
+                          <option value="">--Select--</option><option>Ops</option><option>Non Ops</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td colspan="2">Details of Defects, if any</td>
+                      <td>
+                        <select class="form-select" id="vent_defects" name="vent_defects">
+                          <option value="">--Select--</option><option value="Yes">Yes</option><option value="No">No defect</option>
+                        </select>
+                        <div class="cond-wrap d-none mt-2" id="vent_defects_wrap">
+                          <div id="vent_defects_list">
+                            <textarea class="form-control" name="vent_defect_detail" rows="1"></textarea>
+                          </div>
+                          {% comment %} <button type="button" class="btn btn-sm btn-outline-success mt-1" onclick="addField('vent_defects_list','vent_defect_detail[]','Describe defect')">+ Add</button> {% endcomment %}
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td colspan="2">State of ATUs / HEs</td>
+                      <td>
+                        <select class="form-select" name="vent_atu">
+                          <option value="">--Select--</option><option>Ops</option><option>Non Ops</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td colspan="2">ATU / HEs Routines IAW MAINTOPs</td>
+                      <td>
+                        <select class="form-select" name="vent_atu_maintops">
+                          <option value="">--Select--</option><option>Yes</option><option>No</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td colspan="2">Choking of Trunking, if any</td>
+                      <td>
+                        <select class="form-select" name="vent_choking">
+                          <option value="">--Select--</option><option>Yes</option><option>No</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                    <!-- 6.3 Fresh Water -->
+                    <tr>
+                      <td class="col-ser" rowspan="3">6.3</td>
+                      <td colspan="4">Fresh Water Systems</td>
+                    </tr>
+                    <tr>
+                      <td >6.3.1</td>
+                      <td>Operational Status</td>
+                      <td>
+                        <select class="form-select" name="fw_status">
+                          <option value="">--Select--</option><option>Ops</option><option>Non Ops</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td >6.3.2</td>
+                      <td>Details of Defects, if any</td>
+                      <td>
+                        <select class="form-select" id="fw_defects" name="fw_defects">
+                          <option value="">--Select--</option><option value="Yes">Yes</option><option value="No">No defect</option>
+                        </select>
+                        <div class="cond-wrap d-none mt-2" id="fw_defects_wrap">
+                          <div id="fw_defects_list">
+                            <textarea class="form-control" name="fw_defect_detail" rows="1"></textarea>
+                          </div>
+                          {% comment %} <button type="button" class="btn btn-sm btn-outline-success mt-1" onclick="addField('fw_defects_list','fw_defect_detail[]','Describe defect')">+ Add</button> {% endcomment %}
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- 6.4 Sewage -->
+                    <tr>
+                      <td class="col-ser">6.4</td>
+                      <td colspan="2">
+                        Sewage Treatment Plant
+                        <select class="form-select mt-1" id="s6_stp" name="s6_stp">
+                          <option value="">--Select--</option>
+                          <option value="NA">Not Applicable</option>
+                          <option value="Applicable">Applicable</option>
+                        </select>
+                      </td>
+                      <td>
+                        
+                        <div class="cond-wrap d-none" id="s6_stp_wrap">
+                          <textarea class="form-control" name="sewage_treatment_plant" rows="1"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- 6.5 Pre-wetting -->
+                    <tr>
+                      <td class="col-ser" rowspan="4">6.5</td>
+                      <td colspan="4">6.5 Pre-Wetting System</td>
+                    </tr>
+                    <tr>
+                      <td>6.5.1</td>
+                      <td>Status</td>
+                      <td>
+                        <select class="form-select" name="prewet_status">
+                          <option value="">--Select--</option><option>Ops</option><option>Non Ops</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>6.5.2</td>
+                      <td>Date Last Operated</td>
+                      <td><input type="date" class="form-control" name="prewet_last_operated"></td>
+                    </tr>
+                    <tr>
+                      <td>6.5.3</td>
+                      <td >Details of Defects, if any</td>
+                      <td>
+                        <select class="form-select" id="prewet_defects" name="prewet_defects">
+                          <option value="">--Select--</option><option value="Yes">Yes</option><option value="No">No defect</option>
+                        </select>
+                        <div class="cond-wrap d-none mt-2" id="prewet_defects_wrap">
+                          <div id="prewet_defects_list">
+                            <textarea class="form-control" name="prewet_defect_detail" rows="1"></textarea>
+                          </div>
+                          {% comment %} <button type="button" class="btn btn-sm btn-outline-success mt-1" onclick="addField('prewet_defects_list','prewet_defect_detail[]','Describe defect')">+ Add</button> {% endcomment %}
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- 6.6 Sanitary -->
+                    <tr>
+                      <td class="col-ser" rowspan="5">6.6</td>
+                      <td colspan="4">Sanitary System</td>
+                    </tr>
+                    <tr>
+                      <td>6.6.1</td>
+                      <td>Defects, if any</td>
+                      <td>
+                        <select class="form-select" id="san_defects" name="san_defects">
+                          <option value="">--Select--</option><option value="Yes">Yes</option><option value="No">No defect</option>
+                        </select>
+                        <div class="cond-wrap d-none mt-2" id="san_defects_wrap">
+                          <div id="san_defects_list">
+                            <textarea class="form-control" name="san_defect_detail" rows="1"></textarea>
+                          </div>
+                          {% comment %} <button type="button" class="btn btn-sm btn-outline-success mt-1" onclick="addField('san_defects_list','san_defect_detail[]','Describe defect')">+ Add</button> {% endcomment %}
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td >6.6.2</td>
+                      <td >Chokes, if any</td>
+                      <td>
+                        <select class="form-select" name="san_chokes">
+                          <option value="">--Select--</option><option>Yes</option><option>No</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td >6.6.3</td>
+                      <td >Status of Flushing Valves</td>
+                      <td>
+                        <select class="form-select" name="flush_valves">
+                          <option value="">--Select--</option><option>Ops</option><option>Non Ops</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td >6.6.4</td>
+                      <td>Status of OBD Valves</td>
+                      <td>
+                        <select class="form-select" name="obd_valves">
+                          <option value="">--Select--</option><option>Ops</option><option>Non Ops</option>
+                        </select>
+                      </td>
+                    </tr>
+
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+            <!-- ══════════════════════════════════════════
+                 7. HULL EQUIPMENT
+            ══════════════════════════════════════════ -->
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">7. Hull Equipment</legend>
+              <div class="table-responsive mt-2">
+                <table class="custom_tbl ohmi-table">
+                  <thead class="table-dark-head">
+                    <tr>
+                      <th class="col-ser">Ser. No.</th>
+                      <th class="col-desc" colspan="2">Description<br>a.</th>
+                      <th class="col-obs">Observations<br>b.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+
+                    <!-- 7.1 Anchor Chain -->
+                    <tr>
+                      <td class="col-ser" rowspan="4">7.1</td>
+                      <td colspan="4">Anchor Chain Cable and Associated Fittings</td>
+                    </tr>
+                    <tr>
+                      <td >7.1.1</td>
+                      <td >Last Survey Details – IN 305</td>
+                      <td>
+                        <select class="form-select" name="anchor_in305">
+                          <option value="">--Select--</option><option>Held</option><option>Not Held</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td >7.1.2</td>
+                      <td >BER Items, if any</td>
+                      <td>
+                        <select class="form-select" id="anchor_ber" name="anchor_ber">
+                          <option value="">--Select--</option><option value="Yes">Yes</option><option value="No">No defect</option>
+                        </select>
+                        <div class="cond-wrap d-none mt-2" id="anchor_ber_wrap">
+                          <div id="anchor_ber_list">
+                            <textarea class="form-control" name="anchor_ber_detail" rows="1"></textarea>
+                          </div>
+                          {% comment %} <button type="button" class="btn btn-sm btn-outline-success mt-1" onclick="addField('anchor_ber_list','anchor_ber_detail[]','BER item detail')">+ Add</button> {% endcomment %}
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td >7.1.3</td>
+                      <td >Deficiency, if any</td>
+                      <td>
+                        <select class="form-select" id="anchor_deficiency" name="anchor_deficiency">
+                          <option value="">--Select--</option><option value="Yes">Yes</option><option value="No">No defect</option>
+                        </select>
+                        <div class="cond-wrap d-none mt-2" id="anchor_deficiency_wrap">
+                          <div id="anchor_deficiency_list">
+                            <textarea class="form-control" name="anchor_deficiency_detail" rows="1"></textarea>
+                          </div>
+                          {% comment %} <button type="button" class="btn btn-sm btn-outline-success mt-1" onclick="addField('anchor_deficiency_list','anchor_deficiency_detail[]','Deficiency detail')">+ Add</button> {% endcomment %}
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- 7.2 -->
+                    <tr>
+                      <td class="col-ser">7.2</td>
+                      <td colspan="2">
+                        Details of Observations on Hull Equipment
+                        <select class="form-select mt-1" id="s7_hull_equip" name="s7_hull_equip">
+                          <option value="">--Select--</option>
+                          <option value="NA">Not Applicable</option>
+                          <option value="Applicable">Applicable</option>
+                        </select>
+                      </td>
+                      <td>
+                        <div class="cond-wrap d-none" id="s7_hull_equip_wrap">
+                          <textarea class="form-control" name="hull_equipment" rows="1"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- 7.3 A's & A's / ABER -->
+                    <tr>
+                      <td class="col-ser">7.3</td>
+                      <td colspan="2">A's &amp; A's / ABER</td>
+                      <td>
+                        <select class="form-select" id="aber_yn" name="aber_yn">
+                          <option value="">--Select--</option>
+                          <option value="Nil">Nil</option>
+                          <option value="Yes">Yes – Demand placed</option>
+                        </select>
+                        <div class="cond-wrap d-none mt-2" id="aber_wrap">
+                          <div id="aber_demands_list">
+                            <div class="row g-2 mb-1">
+                              <div class="col-7"><input type="text" class="form-control" name="aber_demand_no[]" placeholder="Demand No (Alphanumeric)"></div>
+                              <div class="col-5"><input type="date" class="form-control" name="aber_demand_date[]"></div>
+                            </div>
+                          </div>
+                          {% comment %} <button type="button" class="btn btn-sm btn-outline-success mt-1" onclick="addABERRow()">+ Add Demand</button> {% endcomment %}
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+<!-- ══════════════════════════════════════════
+                 8. LIFE SAVING APPLIANCES
+            ══════════════════════════════════════════ -->
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">8. Life Saving Appliances</legend>
+              <div class="table-responsive mt-2">
+                <table class="custom_tbl ohmi-table">
+                  <thead class="table-dark-head">
+                    <tr>
+                      <th class="col-ser">Ser. No.</th>
+                      <th class="col-desc" colspan="2">Description<br>a.</th>
+                      <th class="col-obs">Observations<br>b.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+
+                    <!-- 8.1 Boats -->
+                    <tr>
+                      <td class="col-ser" rowspan="6">8.1</td>
+                      <td colspan="3">Boats</td>
+                    </tr>
+                    <tr>
+                      <td>8.1.1</td>
+                      <td>Authorisation</td>
+                      <td>
+                        <select class="form-select" name="boat_auth">
+                          <option value="">--Select--</option>   
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>8.1.2</td>
+                      <td>Held / Deficiency on Board</td>
+                      <td>
+                        <select class="form-select" name="boat_held">
+                          <option value="">--Select--</option>
+                          <option>Held</option>
+                          <option>Not Held</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>8.1.3</td>
+                      <td>BER</td>
+                      <td>
+                        <textarea class="form-control" name="boat_ber" rows="1"></textarea>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>8.1.4</td>
+                      <td>Landed for Repairs</td>
+                      <td>
+                        <select class="form-select" name="boat_landed">
+                          <option value="">--Select--</option>
+                          <option>Yes</option>
+                          <option>No</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>8.1.5</td>
+                      <td>Defects, if any</td>
+                      <td>
+                        <select class="form-select" id="boat_defects" name="boat_defects">
+                          <option value="">--Select--</option>
+                          <option value="Yes">Yes</option>
+                          <option value="No">No defect</option>
+                        </select>
+                        <div class="cond-wrap d-none mt-2" id="boat_defects_wrap">
+                          <div id="boat_defects_list">
+                            <textarea class="form-control" name="boat_defect_detail" rows="1"></textarea>
+                          </div>
+                          {% comment %} <button type="button" class="btn btn-sm btn-outline-success mt-1" onclick="addField('boat_defects_list','boat_defect_detail[]','Describe defect')">+ Add</button> {% endcomment %}
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- 8.2 Life Rafts -->
+                    <tr>
+                      <td class="col-ser" rowspan="7">8.2</td>
+                      <td colspan="3">Life Rafts</td>
+                    </tr>
+                    <tr>
+                      <td>8.2.1</td>
+                      <td>Authorisation</td>
+                      <td>
+                        <div class="row g-2">
+                          <div class="col-12"><input type="number" class="form-control" name="raft_auth_men" placeholder="Nos Men" min="0"></div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>8.2.2</td>
+                      <td>Held / Deficiency</td>
+                      <td>
+                        <div class="row g-2">
+                          <div class="col-6"><input type="number" class="form-control" name="raft_held" placeholder="Held Nos" min="0"></div>
+                          <div class="col-6"><input type="number" class="form-control" name="raft_deficiency" placeholder="Deficiency Nos" min="0"></div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>8.2.3</td>
+                      <td>BER / Serviceability Date</td>
+                      <td>
+                        <select class="form-select" id="raft_ber" name="raft_ber">
+                          <option value="">--Select--</option>
+                          <option value="Yes">Yes</option>
+                          <option value="No">No</option>
+                        </select>
+                        <div class="cond-wrap d-none mt-2" id="raft_ber_wrap">
+                          <div id="raft_ber_list">
+                            <div class="row g-2 mb-1">
+                              <div class="col-6"><input type="date" class="form-control" name="raft_ber_date[]" placeholder="MM/YYYY"></div>
+                              <div class="col-6"><input type="number" class="form-control" name="raft_ber_qty[]" placeholder="Qty (Nos)" min="0"></div>
+                            </div>
+                          </div>
+                          {% comment %} <button type="button" class="btn btn-sm btn-outline-success mt-1" onclick="addRaftBERRow()">+ Add</button> {% endcomment %}
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>8.2.4</td>
+                      <td>Landed for Survey</td>
+                      <td>
+                        <select class="form-select" id="raft_landed" name="raft_landed">
+                          <option value="">--Select--</option>
+                          <option value="Yes">Yes</option>
+                          <option value="No">No</option>
+                        </select>
+                        <div class="cond-wrap d-none mt-2" id="raft_landed_wrap">
+                          <input type="number" class="form-control" name="raft_landed_nos" placeholder="Nos landed" min="0">
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>8.2.5</td>
+                      <td>Stowage Arrangements</td>
+                      <td><textarea class="form-control" name="raft_stowage" rows="2" placeholder="Describe stowage arrangements (alphanumeric)"></textarea></td>
+                    </tr>
+                    <tr>
+                      <td>8.2.6</td>
+                      <td>Hydrostatic Releasing Gear – Last Serviceability Checks Undertaken On</td>
+                      <td><input type="date" class="form-control" name="hydrostatic_last_check"></td>
+                    </tr>
+
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+            <!-- ══════════════════════════════════════════
+                 9. HABITABILITY
+            ══════════════════════════════════════════ -->
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">9. Habitability</legend>
+              <div class="table-responsive mt-2">
+                <table class="custom_tbl ohmi-table">
+                  <thead class="table-dark-head">
+                    <tr>
+                      <th class="col-ser">Ser. No.</th>
+                      <th class="col-desc" colspan="2">Description<br>a.</th>
+                      <th class="col-obs">Observations<br>b.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="col-ser">9.1</td>
+                      <td colspan="2">Living Conditions</td>
+                      <td>
+                        <select class="form-select" name="living_cond">
+                          <option value="">--Select--</option>
+                          <option>SAT</option>
+                          <option>UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-ser">9.2</td>
+                      <td colspan="2">Ships Husbandry</td>
+                      <td>
+                        <select class="form-select" name="ships_husbandry">
+                          <option value="">--Select--</option>
+                          <option>SAT</option>
+                          <option>UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-ser">9.3</td>
+                      <td colspan="2">A/C Discipline</td>
+                      <td>
+                        <select class="form-select" name="ac_discipline">
+                          <option value="">--Select--</option>
+                          <option>SAT</option>
+                          <option>UNSAT</option>
+                        </select>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+            <!-- ══════════════════════════════════════════
+                 10. SHIPS HUSBANDRY TOOLS
+            ══════════════════════════════════════════ -->
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">10. Ships Husbandry Tools</legend>
+              <div class="table-responsive mt-2">
+                <table class="custom_tbl ohmi-table">
+                  <thead class="table-dark-head">
+                    <tr>
+                      <th class="col-ser">Ser. No.</th>
+                      <th class="col-desc" colspan="2">Description<br>a.</th>
+                      <th class="col-obs">Observations<br>b.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="col-ser" rowspan="2">10.1</td>
+                      <td colspan="4">Authorisation of Tools</td>
+                    </tr>
+                    <tr>
+                      <td>
+                            Authorised Nos
+                            <input type="number" class="form-control" name="tools_auth" min="0" placeholder="Nos">
+                      </td>
+                      <td>
+                          Held Nos
+                          <input type="number" class="form-control" name="tools_held" min="0" placeholder="Nos">
+                      </td>
+                      <td>
+                        <div class="mt-2">
+                          <label style="font-size:12px;">Demand Outstanding</label>
+                          <select class="form-select" id="tools_demand" name="tools_demand">
+                            <option value="">--Select--</option>
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                          </select>
+                          <div class="cond-wrap d-none mt-2" id="tools_demand_wrap">
+                            <div id="tools_demand_list">
+                              <div class="row g-2 mb-1">
+                                <div class="col-6"><input type="text" class="form-control" name="tools_demand_no[]" placeholder="Demand No (Alphanumeric)"></div>
+                                <div class="col-6"><input type="date" class="form-control" name="tools_demand_date[]"></div>
+                              </div>
+                            </div>
+                            {% comment %} <button type="button" class="btn btn-sm btn-outline-success mt-1" onclick="addToolsDemandRow()">+ Add</button> {% endcomment %}
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+            <!-- ══════════════════════════════════════════
+                 11. IMPLEMENTATION PLAN
+            ══════════════════════════════════════════ -->
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">11. Implementation Plan</legend>
+              <div class="table-responsive mt-2">
+                <table class="custom_tbl ohmi-table">
+                  <thead class="table-dark-head">
+                    <tr>
+                      <th class="col-ser">Ser. No.</th>
+                      <th class="col-desc">Description<br>a.</th>
+                      <th class="col-obs">Observations<br>b.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+
+                    <tr>
+                      <td class="col-ser">11.1</td>
+                      <td >Light Weight Deck Covering</td>
+                      <td>
+                        <select class="form-select" name="impl_lwdc" data-impl="1">
+                          <option value="">--Select--</option>
+                          <option>Implemented</option>
+                          <option>Partially Implemented</option>
+                          <option>Not Implemented</option>
+                        </select>
+                        <div class="impl-obs cond-wrap d-none mt-1">
+                          <textarea class="form-control" name="impl_lwdc_remarks" rows="2" placeholder="Remarks if partially / not implemented"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-ser">11.2</td>
+                      <td >Removal of Wooden Furniture and Panelling from Non-Essential Compartment</td>
+                      <td>
+                        <select class="form-select" name="impl_wood" data-impl="1">
+                          <option value="">--Select--</option>
+                          <option>Implemented</option>
+                          <option>Partially Implemented</option>
+                          <option>Not Implemented</option>
+                        </select>
+                        <div class="impl-obs cond-wrap d-none mt-1">
+                          <textarea class="form-control" name="impl_wood_remarks" rows="2" placeholder="Remarks if partially / not implemented"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-ser">11.3</td>
+                      <td >Replacement of EPDM/Neoprene Rubber Coaming with Silicone Rubber Coaming (Progressive)</td>
+                      <td>
+                        <select class="form-select" name="impl_epdm" data-impl="1">
+                          <option value="">--Select--</option>
+                          <option>Implemented</option>
+                          <option>Partially Implemented</option>
+                          <option>Not Implemented</option>
+                        </select>
+                        <div class="impl-obs cond-wrap d-none mt-1">
+                          <textarea class="form-control" name="impl_epdm_remarks" rows="2" placeholder="Remarks if partially / not implemented"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-ser">11.4</td>
+                      <td >Replacement of Emergency Escape Hatches / Scuttles</td>
+                      <td>
+                        <select class="form-select" name="impl_hatches" data-impl="1">
+                          <option value="">--Select--</option>
+                          <option>Implemented</option>
+                          <option>Partially Implemented</option>
+                          <option>Not Implemented</option>
+                        </select>
+                        <div class="impl-obs cond-wrap d-none mt-1">
+                          <textarea class="form-control" name="impl_hatches_remarks" rows="2" placeholder="Remarks if partially / not implemented"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-ser">11.5</td>
+                      <td >Standardisation of Three Roller Fairlead</td>
+                      <td>
+                        <select class="form-select" name="impl_fairlead" data-impl="1">
+                          <option value="">--Select--</option>
+                          <option>Implemented</option>
+                          <option>Partially Implemented</option>
+                          <option>Not Implemented</option>
+                        </select>
+                        <div class="impl-obs cond-wrap d-none mt-1">
+                          <textarea class="form-control" name="impl_fairlead_remarks" rows="2" placeholder="Remarks if partially / not implemented"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-ser">11.6</td>
+                      <td >Implementation Plan – STP Compartments and H₂S Sensors</td>
+                      <td>
+                        <select class="form-select" name="impl_stp" data-impl="1">
+                          <option value="">--Select--</option>
+                          <option>Implemented</option>
+                          <option>Partially Implemented</option>
+                          <option>Not Implemented</option>
+                        </select>
+                        <div class="impl-obs cond-wrap d-none mt-1">
+                          <textarea class="form-control" name="impl_stp_remarks" rows="2" placeholder="Remarks if partially / not implemented"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-ser">11.7</td>
+                      <td >Utilisation of Corrosion Inhibitor Pellets in Machinery Bilges</td>
+                      <td>
+                        <select class="form-select" name="impl_corr" data-impl="1">
+                          <option value="">--Select--</option>
+                          <option>Implemented</option>
+                          <option>Partially Implemented</option>
+                          <option>Not Implemented</option>
+                        </select>
+                        <div class="impl-obs cond-wrap d-none mt-1">
+                          <textarea class="form-control" name="impl_corr_remarks" rows="2" placeholder="Remarks if partially / not implemented"></textarea>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">CHECKS FOR STRUCTURAL SOUNDNESS OF HELO HANGAR</legend>
+
+              <div class="table-responsive mt-2">
+                <table class="custom_tbl ohmi-table">
+                    <thead class="table-dark-head">
+                      <tr>
+                        <th class="serial-no">Ser. No.</th>
+                        <th class="param-col">Description<br>a.</th>
+                        <th class="obs-col" colspan="3">Observations<br>b.</th>
+                        {% comment %} <th class="action-col">Action</th> {% endcomment %}
+                      </tr>
+                    </thead>
+                    <tbody>
+
+                      <!-- ─── Section: Visual Inspection ─── -->
+                      <tr class="subhead-row">
+                        <td colspan="5" style="text-align:center;">Visual Inspection</td>
+                      </tr>
+
+                      <!-- Row 1 – Deck Head -->
+                      <tr id="r1_main_row">
+                        <td class="serial-no" id="r1_ser" rowspan="1">1.</td>
+                        <td id="r1_label" rowspan="1">Deck Head</td>
+                        <td colspan="3">
+                          <textarea class="form-control" name="r1_obs" rows="1"></textarea>
+                        </td>
+                        {% comment %} <td class="r19-action-cell" id="r1_action_cell" rowspan="1">
+                          <button type="button" class="btn-round btn-add" onclick="ObsTable.add('r1','r1_obs[]','Enter observation')">+</button>
+                          <button type="button" class="btn-round btn-remove" id="r1_remove_btn" onclick="ObsTable.remove('r1')">-</button>
+                        </td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 2 – Hangar Top -->
+                      <tr id="r2_main_row">
+                        <td class="serial-no" id="r2_ser" rowspan="1">2.</td>
+                        <td id="r2_label" rowspan="1">Hangar Top</td>
+                        <td colspan="3">
+                          <textarea class="form-control" name="r2_obs" rows="1"></textarea>
+                        </td>
+                        {% comment %} <td class="r19-action-cell" id="r2_action_cell" rowspan="1">
+                          <button type="button" class="btn-round btn-add" onclick="ObsTable.add('r2','r2_obs[]','Enter observation')">+</button>
+                          <button type="button" class="btn-round btn-remove" id="r2_remove_btn" onclick="ObsTable.remove('r2')">-</button>
+                        </td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 3 – Bulkheads -->
+                      <tr id="r3_main_row">
+                        <td class="serial-no" id="r3_ser" rowspan="1">3.</td>
+                        <td id="r3_label" rowspan="1">Bulkheads (Fwd, C/L &amp; Ship Side / Superstructure side)</td>
+                        <td colspan="3">
+                          <textarea class="form-control" name="r3_obs" rows="1"></textarea>
+                        </td>
+                        {% comment %} <td class="r19-action-cell" id="r3_action_cell" rowspan="1">
+                          <button type="button" class="btn-round btn-add" onclick="ObsTable.add('r3','r3_obs[]','Enter observation')">+</button>
+                          <button type="button" class="btn-round btn-remove" id="r3_remove_btn" onclick="ObsTable.remove('r3')">-</button>
+                        </td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 4 – Deck and Dadoes Areas -->
+                      <tr id="r4_main_row">
+                        <td class="serial-no" id="r4_ser" rowspan="1">4.</td>
+                        <td id="r4_label" rowspan="1">Deck and Dadoes Areas</td>
+                        <td colspan="3">
+                          <textarea class="form-control" name="r4_obs"></textarea>
+                        </td>
+                        {% comment %} <td class="r19-action-cell" id="r4_action_cell" rowspan="1">
+                          <button type="button" class="btn-round btn-add" onclick="ObsTable.add('r4','r4_obs[]','Enter observation')">+</button>
+                          <button type="button" class="btn-round btn-remove" id="r4_remove_btn" onclick="ObsTable.remove('r4')">-</button>
+                        </td> {% endcomment %}
+                      </tr>
+
+                      <!-- ─── Section: Hangar Door ─── -->
+                      <tr class="subhead-row">
+                        <td colspan="5" style="text-align:center;">Hangar Door</td>
+                      </tr>
+
+                      <!-- Row 5 – Make -->
+                      <tr>
+                        <td class="serial-no">5.</td>
+                        <td>Make</td>
+                        <td colspan="3">
+                          <select class="form-control" name="r5_make">
+                            <option value="">--Select--</option>
+                          </select>
+                        </td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 6 – Model -->
+                      <tr>
+                        <td class="serial-no">6.</td>
+                        <td>Model</td>
+                        <td colspan="3">
+                          <select class="form-control" name="r6_model">
+                            <option value="">--Select--</option>
+                          </select>
+                        </td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 7 – Normal Mode -->
+                      <tr>
+                        <td class="serial-no">7.</td>
+                        <td>Normal Mode</td>
+                        <td colspan="3">
+                          <select class="form-select" id="r7_normal_mode" name="r7_normal_mode">
+                            <option value="">--Select--</option>
+                            <option value="NA">NA</option>
+                            <option value="Applicable">Applicable</option>
+                          </select>
+                          <div class="dialogue-box-wrap d-none mt-2" id="r7_applicable_wrap">
+                            <select class="form-select" name="r7_applicable_mode">
+                              <option value="">--Select--</option>
+                              <option value="Ops">Ops</option>
+                              <option value="Non Ops">Non Ops</option>
+                            </select>
+                          </div>
+                        </td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 8 – Emergency Mode -->
+                      <tr>
+                        <td class="serial-no">8.</td>
+                        <td>Emergency Mode</td>
+                        <td colspan="3">
+                          <select class="form-select" id="r8_emergency_mode" name="r8_emergency_mode">
+                            <option value="">--Select--</option>
+                            <option value="NA">NA</option>
+                            <option value="Applicable">Applicable</option>
+                          </select>
+                          <div class="dialogue-box-wrap d-none mt-2" id="r8_applicable_wrap">
+                            <select class="form-select" name="r8_applicable_mode">
+                              <option value="">--Select--</option>
+                              <option value="Ops">Ops</option>
+                              <option value="Non Ops">Non Ops</option>
+                            </select>
+                          </div>
+                        </td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 9 – Defects / Observations (Hangar Door) -->
+                      <tr id="r9_main_row">
+                        <td class="serial-no" id="r9_ser" rowspan="1">9.</td>
+                        <td id="r9_label" rowspan="1">Defects / Observations</td>
+                        <td colspan="3">
+                          <textarea class="form-control" name="r9_obs" rows="1"></textarea>
+                        </td>
+                        {% comment %} <td class="r19-action-cell" id="r9_action_cell" rowspan="1">
+                          <button type="button" class="btn-round btn-add" onclick="ObsTable.add('r9','r9_obs[]','Enter defect / observation')">+</button>
+                          <button type="button" class="btn-round btn-remove" id="r9_remove_btn" onclick="ObsTable.remove('r9')">-</button>
+                        </td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 10 – Remarks (Hangar Door) -->
+                      <tr>
+                        <td class="serial-no">10.</td>
+                        <td>Remarks</td>
+                        <td colspan="3">
+                          <select class="form-select" name="r10_remarks">
+                            <option value="">--Select--</option>
+                            <option value="SAT">SAT</option>
+                            <option value="SAT with observations">SAT with observations</option>
+                            <option value="UNSAT">UNSAT</option>
+                          </select>
+                        </td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- ─── Section: Helo Traversing System ─── -->
+                      <tr class="subhead-row">
+                        <td colspan="5" style="text-align:center;">Helo Traversing System</td>
+                      </tr>
+
+                      <!-- Row 11 – Make -->
+                      <tr>
+                        <td class="serial-no">11.</td>
+                        <td>Make</td>
+                        <td colspan="3">
+                          <select class="form-control" name="r11_make">
+                            <option value="">--Select--</option>
+                          </select>
+                        </td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 12 – Model -->
+                      <tr>
+                        <td class="serial-no">12.</td>
+                        <td>Model</td>
+                        <td colspan="3">
+                          <select class="form-control" name="r12_model">
+                            <option value="">--Select--</option>
+                          </select>
+                        </td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 13 – Normal Mode -->
+                      <tr>
+                        <td class="serial-no">13.</td>
+                        <td>Normal Mode</td>
+                        <td colspan="3">
+                          <select class="form-select" id="r13_normal_mode" name="r13_normal_mode">
+                            <option value="">--Select--</option>
+                            <option value="NA">NA</option>
+                            <option value="Applicable">Applicable</option>
+                          </select>
+                          <div class="dialogue-box-wrap d-none mt-2" id="r13_applicable_wrap">
+                            <select class="form-select" name="r13_applicable_mode">
+                              <option value="">--Select--</option>
+                              <option value="Ops">Ops</option>
+                              <option value="Non Ops">Non Ops</option>
+                            </select>
+                          </div>
+                        </td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 14 – Emergency Mode -->
+                      <tr>
+                        <td class="serial-no">14.</td>
+                        <td>Emergency Mode</td>
+                        <td colspan="3">
+                          <select class="form-select" id="r14_emergency_mode" name="r14_emergency_mode">
+                            <option value="">--Select--</option>
+                            <option value="NA">NA</option>
+                            <option value="Applicable">Applicable</option>
+                          </select>
+                          <div class="dialogue-box-wrap d-none mt-2" id="r14_applicable_wrap">
+                            <select class="form-select" name="r14_ops_status">
+                              <option value="">--Select--</option>
+                              <option value="Ops">Ops</option>
+                              <option value="Non Ops">Non Ops</option>
+                            </select>
+                          </div>
+                        </td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <tr id="r15_port_row">
+                        <td class="serial-no" rowspan="2" id="r15_ser">15.</td>
+                        <td rowspan="2" id="r15_title">Load Test Undertaken On</td>
+
+                        <td id="r15_port_label"><strong>Port</strong></td>
+                        <td colspan="2">
+                          <select class="form-select" id="r15_port_yn">
+                            <option value="">--Select--</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                          </select>
+                        </td>
+                      </tr>
+
+                      <tr id="r15_stbd_row">
+                        <td id="r15_stbd_label"><strong>Stbd</strong></td>
+                        <td colspan="2">
+                          <select class="form-select" id="r15_stbd_yn">
+                            <option value="">--Select--</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                          </select>
+                        </td>
+                      </tr>
+
+                      <!-- Row 15 Port extra rows injected by JS -->
+                      <!-- Row 15 Stbd extra rows injected by JS -->
+
+                      <!-- Row 16 – Defects / Observations (Traversing System) -->
+                      <tr id="r16_main_row">
+                        <td class="serial-no" id="r16_ser" rowspan="1">16.</td>
+                        <td id="r16_label" rowspan="1">Defects / Observations</td>
+                        <td colspan="3">
+                          <textarea class="form-control" name="r16_obs" rows="1"></textarea>
+                        </td>
+                        {% comment %} <td class="r19-action-cell" id="r16_action_cell" rowspan="1">
+                          <button type="button" class="btn-round btn-add" onclick="ObsTable.add('r16','r16_obs[]','Enter defect / observation')">+</button>
+                          <button type="button" class="btn-round btn-remove" id="r16_remove_btn" onclick="ObsTable.remove('r16')">-</button>
+                        </td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 17 – Remarks (Traversing System) -->
+                      <tr>
+                        <td class="serial-no">17.</td>
+                        <td>Remarks</td>
+                        <td colspan="3">
+                          <select class="form-select" name="r17_remarks">
+                            <option value="">--Select--</option>
+                            <option value="SAT">SAT</option>
+                            <option value="SAT with observations">SAT with observations</option>
+                            <option value="UNSAT">UNSAT</option>
+                          </select>
+                        </td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- ─── Section: Lashing Points ─── -->
+                      <tr class="subhead-row">
+                        <td colspan="5" style="text-align:center;">Lashing Points</td>
+                      </tr>
+
+                      <!-- Row 18 – Visual Inspection -->
+                      <tr id="r18_main_row">
+                        <td class="serial-no" id="r18_ser" rowspan="1">18.</td>
+                        <td id="r18_label" rowspan="1">Visual Inspection</td>
+                        <td colspan="3">
+                          <textarea class="form-control" name="r18_obs" rows="1"></textarea>
+                        </td>
+                        {% comment %} <td class="r19-action-cell" id="r18_action_cell" rowspan="1">
+                          <button type="button" class="btn-round btn-add" onclick="ObsTable.add('r18','r18_obs[]','Enter observation')">+</button>
+                          <button type="button" class="btn-round btn-remove" id="r18_remove_btn" onclick="ObsTable.remove('r18')">-</button>
+                        </td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 19 – Load Test Date -->
+                      <tr id="r19_main_row">
+                        <td class="serial-no" id="r19_ser" rowspan="1">19.</td>
+                        <td id="r19_label">Load Test Date</td>
+                        <td><input type="date" class="form-control" name="r19_date[]"></td>
+                        <td colspan="2"><input type="number" class="form-control" name="r19_qty[]" placeholder="Qty (Nos)" min="0"></td>
+                        {% comment %} <td class="r19-action-cell" id="r19_action_cell" rowspan="1">
+                          <button type="button" id="r19_add_btn" class="btn-round btn-add">+</button>
+                          <button type="button" id="r19_remove_btn" class="btn-round btn-remove">-</button>
+                        </td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 20 – Load Test Certificate -->
+                      <tr>
+                        <td class="serial-no">20.</td>
+                        <td>Load Test Certificate*</td>
+                        <td colspan="3"><input type="file" class="form-control" name="r20_cert" accept=".pdf"></td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- ─── Section: Helo Safety Nets ─── -->
+                      <tr class="subhead-row">
+                        <td colspan="5" style="text-align:center;">Helo Safety Nets</td>
+                      </tr>
+
+                      <!-- Row 21 – Qty (Nos) -->
+                      <tr>
+                        <td class="serial-no">21.</td>
+                        <td>Qty (Nos)</td>
+                        <td colspan="3"><input type="number" class="form-control" name="r21_qty" placeholder="Enter number" min="0"></td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 22 – Load Tested On -->
+                      <tr>
+                        <td class="serial-no">22.</td>
+                        <td>Load Tested On</td>
+                        <td colspan="3"><input type="date" class="form-control" name="r22_load_test_date"></td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 23 – Load Test Certificate -->
+                      <tr>
+                        <td class="serial-no">23.</td>
+                        <td>Load Test Certificate*</td>
+                        <td colspan="3"><input type="file" class="form-control" name="r23_cert" accept=".pdf"></td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- ─── Section: Harpoon Grid ─── -->
+                      <tr class="subhead-row">
+                        <td colspan="5" style="text-align:center;">Harpoon Grid</td>
+                      </tr>
+
+                      <tr>
+                        <td colspan="5">
+                          <div class="section-head-inline">
+                            <select class="form-select" id="harpoon_grid_status" name="harpoon_grid_status">
+                              <option value="">--Select--</option>
+                              <option value="NA">NA</option>
+                              <option value="Fitted">Fitted</option>
+                              <option value="Not Fitted">Not Fitted</option>
+                            </select>
+                          </div>
+                        </td>
+                      </tr>
+
+                      <tr class="d-none" id="harpoon_load_date_row">
+                        <td colspan="2">Load Test Date On</td>
+                        <td colspan="3"><input type="date" class="form-control" name="harpoon_load_test_date"></td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <tr class="d-none" id="harpoon_cert_row">
+                        <td colspan="2">Load Test Certificate*</td>
+                        <td colspan="3"><input type="file" class="form-control" name="harpoon_cert" accept=".pdf"></td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- ─── Section: Helo/Aircraft Lifts / Turntable ─── -->
+                      <tr class="subhead-row">
+                        <td colspan="5" style="text-align:center;">Helo / Aircraft Lifts / Turntable</td>
+                      </tr>
+
+                      <!-- ─── Section: Preservation of Helo/Hangar Deck ─── -->
+                      <tr class="subhead-row">
+                        <td colspan="5" style="text-align:center;">Preservation of Helo / Hangar Deck</td>
+                      </tr>
+
+                      <!-- Row 24 – Paint Scheme -->
+                      <tr>
+                        <td class="serial-no">24.</td>
+                        <td>Paint Scheme</td>
+                        <td colspan="3">
+                          <select class="form-select" name="r24_paint_scheme">
+                            <option value="">--Select--</option>
+                            <option value="M/s Akzonobel">M/s Akzonobel</option>
+                            <option value="M/s Jotun">M/s Jotun</option>
+                            <option value="M/s Sigma/PPG">M/s Sigma/PPG</option>
+                          </select>
+                        </td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 25 – Full Paint Scheme Renewed On -->
+                      <tr>
+                        <td class="serial-no">25.</td>
+                        <td>Full Paint Scheme Renewed On</td>
+                        <td colspan="3"><input type="date" class="form-control" name="r25_paint_renewed_date"></td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 26 – Present Paint Condition -->
+                      <tr id="r26_main_row">
+                        <td class="serial-no" id="r26_ser" rowspan="1">26.</td>
+                        <td id="r26_label" rowspan="1">Present Paint Condition</td>
+                        <td colspan="3">
+                          <textarea class="form-control" name="r26_paint_cond" rows="1"></textarea>
+                        </td>
+                        {% comment %} <td class="r19-action-cell" id="r26_action_cell" rowspan="1">
+                          <button type="button" class="btn-round btn-add" onclick="ObsTable.add('r26','r26_paint_cond[]','Describe condition')">+</button>
+                          <button type="button" class="btn-round btn-remove" id="r26_remove_btn" onclick="ObsTable.remove('r26')">-</button>
+                        </td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 27 – Friction Test Undertaken On -->
+                      <tr>
+                        <td class="serial-no">27.</td>
+                        <td>Friction Test Undertaken On</td>
+                        <td colspan="3"><input type="date" class="form-control" name="r27_friction_test_date"></td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 28 – Remarks (Preservation) -->
+                      <tr>
+                        <td class="serial-no">28.</td>
+                        <td>Remarks</td>
+                        <td colspan="3">
+                          <select class="form-select" name="r28_remarks">
+                            <option value="">--Select--</option>
+                            <option value="SAT">SAT</option>
+                            <option value="SAT with observations">SAT with observations</option>
+                            <option value="UNSAT">UNSAT</option>
+                          </select>
+                        </td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- ─── Section: Drainage ─── -->
+                      <tr class="subhead-row">
+                        <td colspan="5" style="text-align:center;">Drainage</td>
+                      </tr>
+
+                      <!-- Row 29 – Helo Deck -->
+                      <tr>
+                        <td class="serial-no">29.</td>
+                        <td>Helo Deck</td>
+                        <td colspan="3">
+                          <select class="form-select" name="r29_helo_deck">
+                            <option value="">--Select--</option>
+                            <option value="SAT">SAT</option>
+                            <option value="SAT with observations">SAT with observations</option>
+                            <option value="UNSAT">UNSAT</option>
+                          </select>
+                        </td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 30 – Hangar -->
+                      <tr>
+                        <td class="serial-no">30.</td>
+                        <td>Hangar</td>
+                        <td colspan="3">
+                          <select class="form-select" id="r30_hangar" name="r30_hangar">
+                            <option value="">--Select--</option>
+                            <option value="NA">NA</option>
+                            <option value="Applicable">Applicable</option>
+                          </select>
+                          <div class="dialogue-box-wrap d-none mt-2" id="r30_applicable_wrap">
+                            <select class="form-select" name="r30_sat_status">
+                              <option value="">--Select--</option>
+                              <option value="SAT">SAT</option>
+                              <option value="SAT with observations">SAT with observations</option>
+                              <option value="UNSAT">UNSAT</option>
+                            </select>
+                          </div>
+                        </td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                      <!-- ─── Section: Final Observations ─── -->
+                      <tr class="subhead-row">
+                        <td colspan="5" style="text-align:center;">Final Observations</td>
+                      </tr>
+
+                      <!-- Row 31 – Other Observations -->
+                      <tr id="r31_main_row">
+                        <td class="serial-no" id="r31_ser" rowspan="1">31.</td>
+                        <td id="r31_label" rowspan="1">Other Observations, if any</td>
+                        <td colspan="3">
+                          <textarea class="form-control" name="r31_obs" rows="1"></textarea>
+                        </td>
+                        {% comment %} <td class="r19-action-cell" id="r31_action_cell" rowspan="1">
+                          <button type="button" class="btn-round btn-add" onclick="ObsTable.add('r31','r31_obs[]','Enter observation')">+</button>
+                          <button type="button" class="btn-round btn-remove" id="r31_remove_btn" onclick="ObsTable.remove('r31')">-</button>
+                        </td> {% endcomment %}
+                      </tr>
+
+                      <!-- Row 32 – Overall Remarks -->
+                      <tr>
+                        <td class="serial-no">32.</td>
+                        <td>Overall Remarks</td>
+                        <td colspan="3">
+                          <select class="form-select" name="r32_overall_remarks">
+                            <option value="">--Select--</option>
+                            <option value="SAT">SAT</option>
+                            <option value="SAT with observations">SAT with observations</option>
+                            <option value="UNSAT">UNSAT</option>
+                          </select>
+                        </td>
+                        {% comment %} <td></td> {% endcomment %}
+                      </tr>
+
+                    </tbody>
+
+                </table>
+              </div>
+            </fieldset>
+
+            <fieldset class="custom-fieldset">
+              <legend class="legend-custom text-uppercase">LIST OF INTERNAL COMPARTMENTS WITH OBSERVATIONS - SHIP</legend>
+
+              <div class="table-responsive mt-2">
+                <table class="custom_tbl ohmi-table">
+                  <thead class="table-dark-head">
+                    <tr>
+                      <th class="col-serno" !important>Ser. No.</th>
+                      <th class="col-parameter">Compartment / Location / Equipment<br>a.</th>
+                      <th class="col-observation">Observations<br>b.</th>
+                      <th class="col-remark">Remarks<br>c.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+
+                    <!-- ═══ SECTION 1: Internal Underwater Hull, Tanks and Compartment ═══ -->
+                    <tr class="subhead-row" id="sec1_head">
+                      <td colspan="4">Internal Underwater Hull, Tanks and Compartment</td>
+                    </tr>
+
+                    <tr class="ut-data-row" data-section="1">
+                      <td class="col-serno">1</td>
+                      <td class="col-parameter">
+                        Compartment Name
+                      </td>
+                      <td class="col-observation">
+                        <select class="form-select ut-obs-select" name="ut_1_obs[]">
+                          <option value="">--Select--</option>
+                          <option>Nil</option>
+                          <option>Observation</option>
+                        </select>
+                      </td>
+                      <td class="col-remark">
+                        <div class="dialogue-box-wrap d-none ut-dialog-wrap">
+                          <textarea class="form-control" name="ut_1_dialog[]" placeholder="Enter observation details"></textarea>
+                        </div>
+                      </td>
+                      {% comment %} <td class="col-action action-section-cell" id="ut_sec1_action" rowspan="1">
+                        <div class="action-controls">
+                          <button type="button" class="btn-round btn-add"    onclick="addUtRow(1)">+</button>
+                          <button type="button" class="btn-round btn-remove" onclick="removeUtRow(1)">−</button>
+                        </div>
+                      </td> {% endcomment %}
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </fieldset>
+
+          </form>
+        </div><!-- /portlet-body -->
+      </div><!-- /portlet -->
+    </div>
+  </div>
+</div>
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+<script>
+/* ══════════════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════════════ */
+function bindToggle(selectId, wrapId, triggerValue) {
+  var sel  = document.getElementById(selectId);
+  var wrap = document.getElementById(wrapId);
+  if (!sel || !wrap) return;
+  function apply() { wrap.classList.toggle('d-none', sel.value !== triggerValue); }
+  sel.addEventListener('change', apply);
+  apply();
+}
+
+function addField(containerId, fieldName, placeholder) {
+  var container = document.getElementById(containerId);
+  var inp = document.createElement('input');
+  inp.type = 'text';
+  inp.className = 'form-control mb-1';
+  inp.name = fieldName;
+  inp.placeholder = placeholder;
+  container.appendChild(inp);
+}
+
+/* ══════════════════════════════════════════════════
+   ON LOAD
+══════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* Single-value toggles */
+  bindToggle('s1_hangar_insp',        's1_hangar_insp_wrap',        'Applicable');
+  bindToggle('s2_internal_comp',      's2_internal_comp_wrap',      'Applicable');
+  bindToggle('s2_deck_cov_defect',    's2_deck_cov_defect_wrap',    'Yes');
+  bindToggle('hmp_adequate',          'hmp_adequate_wrap',          'No');
+  bindToggle('citadel_other_defects', 'citadel_defects_wrap',       'Yes');
+  bindToggle('afu_renewal',           'afu_renewal_wrap',           'Yes');
+  bindToggle('citadel_freq',          'citadel_freq_wrap',          'Other');
+  bindToggle('mushroom_other',        'mushroom_other_wrap',        'Yes');
+  bindToggle('s6_iccp',               's6_iccp_wrap',               'Applicable');
+  bindToggle('vent_defects',          'vent_defects_wrap',          'Yes');
+  bindToggle('fw_defects',            'fw_defects_wrap',            'Yes');
+  bindToggle('s6_stp',                's6_stp_wrap',                'Applicable');
+  bindToggle('prewet_defects',        'prewet_defects_wrap',        'Yes');
+  bindToggle('san_defects',           'san_defects_wrap',           'Yes');
+  bindToggle('anchor_ber',            'anchor_ber_wrap',            'Yes');
+  bindToggle('anchor_deficiency',     'anchor_deficiency_wrap',     'Yes');
+  bindToggle('s7_hull_equip',         's7_hull_equip_wrap',         'Applicable');
+  bindToggle('aber_yn',               'aber_wrap',                  'Yes');
+  bindToggle('boat_defects',          'boat_defects_wrap',          'Yes');
+  bindToggle('raft_ber',              'raft_ber_wrap',              'Yes');
+  bindToggle('raft_landed',           'raft_landed_wrap',           'Yes');
+  bindToggle('tools_demand',          'tools_demand_wrap',          'Yes');
+
+  /* Citadel status – two conditional panels */
+  (function () {
+    var sel = document.getElementById('citadel_status');
+    function apply() {
+      document.getElementById('citadel_sat_wrap').classList.toggle('d-none',   sel.value !== 'SAT');
+      document.getElementById('citadel_unsat_wrap').classList.toggle('d-none', sel.value !== 'UNSAT');
+    }
+    sel.addEventListener('change', apply);
+    apply();
+  }());
+
+  /* Implementation Plan – show remarks textarea when partially/not implemented */
+  document.querySelectorAll('[data-impl]').forEach(function (sel) {
+    var obsDiv = sel.parentElement.querySelector('.impl-obs');
+    if (!obsDiv) return;
+    function apply() {
+      obsDiv.classList.toggle('d-none', sel.value === 'Implemented' || sel.value === '');
+    }
+    sel.addEventListener('change', apply);
+    apply();
+  });
+
+  /* Framework init */
+  if (typeof WRSTGQuarterly !== 'undefined') {
+    WRSTGQuarterly.init({
+      extraTableIds: [],
+      visibilityBindings: [],
+      submitConfirmation: { formId: 'ohmi_form' }
+    });
+  }
+});
+
+/* ══════════════════════════════════════════════════
+   WEATHER DECK RUST TABLE – add / remove row
+══════════════════════════════════════════════════ */
+function addWDRow() {
+  var tbody = document.getElementById('wd_rust_tbody');
+  var row = document.createElement('tr');
+  row.className = 'wd-rust-row';
+  row.innerHTML =
+    '<td><select class="form-select" name="wd_rust_comp[]">' +
+    '<option value="">--Select--</option>' +
+    '<option>2.3.5.1 Quarter Deck</option>' +
+    '<option>2.3.5.2 AK 630 Deck (P &amp; S)</option>' +
+    '<option>2.3.5.3 Liferaft Deck (P &amp; S)</option>' +
+    '<option>2.3.5.4 RBU Deck</option>' +
+    '<option>2.3.5.5 Foxle</option>' +
+    '<option>2.3.5.6 Bridge Top</option>' +
+    '<option>2.3.5.7 Bridge Wing (P &amp; S)</option>' +
+    '<option>2.3.5.8 Boat Deck (P &amp; S)</option>' +
+    '<option>2.3.5.9 Hangar Top</option>' +
+    '<option>2.3.5.10 Torpedo Deck</option>' +
+    '<option>2.3.5.11 Helo Deck</option>' +
+    '</select></td>' +
+    '<td><select class="form-select" name="wd_rust_obs[]">' +
+    '<option value="">--Select--</option><option>Observed</option><option>Not Observed</option>' +
+    '</select></td>' +
+    '<td style="text-align:center;">–</td>';
+  tbody.appendChild(row);
+  updateWDState();
+}
+function removeWDRow() {
+  var rows = document.querySelectorAll('#wd_rust_tbody .wd-rust-row:not([data-default])');
+  if (rows.length === 0) return;
+  rows[rows.length - 1].remove();
+  updateWDState();
+}
+function updateWDState() {
+  var extra = document.querySelectorAll('#wd_rust_tbody .wd-rust-row:not([data-default])').length;
+  document.getElementById('wd_rem_btn').classList.toggle('disabled', extra === 0);
+}
+
+/* ══════════════════════════════════════════════════
+   LIFTING APPLIANCES TABLE – add / remove row
+══════════════════════════════════════════════════ */
+function addLiftRow() {
+  var tbody = document.getElementById('lifting_tbody');
+  var row = document.createElement('tr');
+  row.className = 'lifting-row';
+  row.innerHTML =
+    '<td><select class="form-select" name="lift_equip[]">' +
+    '<option value="">--Select--</option>' +
+    '<option>Hydraulic Palfinger Crane (P)</option>' +
+    '<option>Hydraulic Palfinger Crane (S)</option>' +
+    '<option>Accommodation Ladder (P)</option>' +
+    '<option>Accommodation Ladder (S)</option>' +
+    '<option>RAS Winch (P)</option><option>RAS Winch (S)</option>' +
+    '<option>Cargo Winch</option><option>Ships Brows</option>' +
+    '<option>Towing Hook</option><option>Other</option>' +
+    '</select></td>' +
+    '<td><input type="date" class="form-control" name="lift_date[]"></td>' +
+    '<td><input type="file" class="form-control" name="lift_cert[]" accept=".pdf"></td>' +
+    '<td><select class="form-select" name="lift_due[]">' +
+    '<option value="">--</option><option>Yes</option><option>No</option>' +
+    '</select></td>' +
+    '<td style="text-align:center;">–</td>';
+  tbody.appendChild(row);
+  updateLiftState();
+}
+function removeLiftRow() {
+  var rows = document.querySelectorAll('#lifting_tbody .lifting-row:not([data-first])');
+  if (rows.length === 0) return;
+  rows[rows.length - 1].remove();
+  updateLiftState();
+}
+function updateLiftState() {
+  var extra = document.querySelectorAll('#lifting_tbody .lifting-row:not([data-first])').length;
+  document.getElementById('lift_rem_btn').classList.toggle('disabled', extra === 0);
+}
+
+/* ══════════════════════════════════════════════════
+   MISC ADD ROW HELPERS
+══════════════════════════════════════════════════ */
+function addABERRow() {
+  var list = document.getElementById('aber_demands_list');
+  var div = document.createElement('div');
+  div.className = 'row g-2 mb-1';
+  div.innerHTML =
+    '<div class="col-7"><input type="text" class="form-control" name="aber_demand_no[]" placeholder="Demand No (Alphanumeric)"></div>' +
+    '<div class="col-5"><input type="date" class="form-control" name="aber_demand_date[]"></div>';
+  list.appendChild(div);
+}
+
+function addRaftBERRow() {
+  var list = document.getElementById('raft_ber_list');
+  var div = document.createElement('div');
+  div.className = 'row g-2 mb-1';
+  div.innerHTML =
+    '<div class="col-6"><input type="date" class="form-control" name="raft_ber_date[]"></div>' +
+    '<div class="col-6"><input type="number" class="form-control" name="raft_ber_qty[]" placeholder="Qty (Nos)" min="0"></div>';
+  list.appendChild(div);
+}
+
+function addToolsDemandRow() {
+  var list = document.getElementById('tools_demand_list');
+  var div = document.createElement('div');
+  div.className = 'row g-2 mb-1';
+  div.innerHTML =
+    '<div class="col-6"><input type="text" class="form-control" name="tools_demand_no[]" placeholder="Demand No (Alphanumeric)"></div>' +
+    '<div class="col-6"><input type="date" class="form-control" name="tools_demand_date[]"></div>';
+  list.appendChild(div);
+}
+
+function addUtRow(section) {
+  const tbody = document.getElementById("ut_main_tbody");
+
+  // Get all rows of this section
+  const rows = tbody.querySelectorAll(`tr.ut-data-row[data-section="${section}"]`);
+  const lastRow = rows[rows.length - 1];
+
+  // Clone last row
+  const newRow = lastRow.cloneNode(true);
+
+  // Clear inputs inside cloned row
+  newRow.querySelectorAll("select, textarea").forEach(el => {
+    el.value = "";
+  });
+
+  // Hide textarea initially
+  const dialog = newRow.querySelector(".ut-dialog-wrap");
+  if (dialog) dialog.classList.add("d-none");
+
+  // Remove action column from cloned row (only first row should have it)
+  const actionCell = newRow.querySelector(".action-section-cell");
+  if (actionCell) actionCell.remove();
+
+  // Append new row
+  lastRow.after(newRow);
+
+  // Update rowspan
+  const actionMainCell = document.getElementById(`ut_sec${section}_action`);
+  actionMainCell.rowSpan = rows.length + 1;
+}
+
+
+function removeUtRow(section) {
+  const tbody = document.getElementById("ut_main_tbody");
+
+  const rows = tbody.querySelectorAll(`tr.ut-data-row[data-section="${section}"]`);
+
+  if (rows.length <= 1) {
+    alert("At least one row must remain.");
+    return;
+  }
+
+  // Remove last row
+  rows[rows.length - 1].remove();
+
+  // Update rowspan
+  const actionMainCell = document.getElementById(`ut_sec${section}_action`);
+  actionMainCell.rowSpan = rows.length - 1;
+}
+
+document.addEventListener("change", function (e) {
+  if (e.target.classList.contains("ut-obs-select")) {
+    const row = e.target.closest("tr");
+    const dialogWrap = row.querySelector(".ut-dialog-wrap");
+
+    if (e.target.value === "Observation") {
+      dialogWrap.classList.remove("d-none");
+    } else {
+      dialogWrap.classList.add("d-none");
+    }
+  }
+});
+
+// ── Configuration ──────────────────────────────────────────────────────────────
+const UT_SECTIONS = {
+  1: {
+    label: "Internal Underwater Hull, Tanks and Compartment",
+    defaultParam: "Compartment Name",
+    namePrefix: "ut_1",
+  },
+  // Add more sections here as needed:
+  // 2: { label: "...", defaultParam: "...", namePrefix: "ut_2" },
+};
+
+// ── Core Helpers ───────────────────────────────────────────────────────────────
+
+/**
+ * Returns all data rows belonging to a section.
+ */
+function getUtRows(sectionId) {
+  return [
+    ...document.querySelectorAll(
+      `#ut_main_tbody .ut-data-row[data-section="${sectionId}"]`
+    ),
+  ];
+}
+
+/**
+ * Re-numbers Ser. No. cells and updates name attributes for all rows
+ * in a section so indices stay contiguous after add / remove.
+ */
+function reindexUtSection(sectionId) {
+  const rows = getUtRows(sectionId);
+  const prefix = UT_SECTIONS[sectionId]?.namePrefix ?? `ut_${sectionId}`;
+
+  rows.forEach((row, i) => {
+    const rowNum = i + 1;
+
+    // Serial number cell
+    const serCell = row.querySelector(".col-ser");
+    if (serCell) serCell.textContent = rowNum;
+
+    // Re-name form fields so server-side arrays are gap-free
+    row
+      .querySelectorAll("[name]")
+      .forEach((el) => {
+        el.name = el.name.replace(/\[\d*\]$/, `[${i}]`);
+      });
+  });
+
+  // The action-cell rowspan should always equal the row count
+  syncActionCellRowspan(sectionId, rows);
+}
+
+/**
+ * Keeps the action-cell rowspan equal to the current row count,
+ * and ensures it only exists in the FIRST row of the section.
+ */
+function syncActionCellRowspan(sectionId, rows) {
+  if (!rows.length) return;
+
+  const actionCellId = `ut_sec${sectionId}_action`;
+
+  // Remove stray action cells from non-first rows first
+  rows.forEach((row, i) => {
+    const cell = row.querySelector(`#${actionCellId}`);
+    if (cell && i !== 0) cell.remove();
+  });
+
+  // Set / update rowspan on the first row's action cell
+  const firstActionCell = rows[0].querySelector(`#${actionCellId}`);
+  if (firstActionCell) firstActionCell.rowSpan = rows.length;
+}
+
+// ── Observation select → dialogue box toggle ───────────────────────────────────
+
+/**
+ * Shows or hides the dialogue textarea based on the selected observation value.
+ * Call this from an onchange handler or attach via event delegation.
+ */
+function handleObsChange(selectEl) {
+  const wrap = selectEl
+    .closest("tr")
+    ?.querySelector(".ut-dialog-wrap");
+  if (!wrap) return;
+
+  const showDialog = selectEl.value === "Observation";
+  wrap.classList.toggle("d-none", !showDialog);
+
+  const textarea = wrap.querySelector("textarea");
+  if (textarea && !showDialog) textarea.value = ""; // clear hidden textarea
+}
+
+// ── Add Row ────────────────────────────────────────────────────────────────────
+
+/**
+ * Appends a new data row at the end of a section.
+ */
+function addUtRow(sectionId) {
+  const tbody = document.getElementById("ut_main_tbody");
+  const rows = getUtRows(sectionId);
+  const section = UT_SECTIONS[sectionId] ?? {};
+  const prefix = section.namePrefix ?? `ut_${sectionId}`;
+  const newIndex = rows.length; // will be reindexed immediately after
+
+  // Find the last row of this section to insert after it
+  const lastRow = rows.at(-1);
+  const refNode = lastRow ? lastRow.nextSibling : null; // insert after last row
+
+  const newRow = document.createElement("tr");
+  newRow.className = "ut-data-row";
+  newRow.dataset.section = sectionId;
+
+  newRow.innerHTML = `
+    <td class="col-ser">${newIndex + 1}</td>
+    <td class="col-param">${section.defaultParam ?? ""}</td>
+    <td class="col-obs">
+      <select class="form-select ut-obs-select" name="${prefix}_obs[${newIndex}]"
+              onchange="handleObsChange(this)">
+        <option value="">--Select--</option>
+        <option>Nil</option>
+        <option>Observation</option>
+      </select>
+    </td>
+    <td class="col-rem">
+      <div class="dialogue-box-wrap d-none ut-dialog-wrap">
+        <textarea class="form-control" name="${prefix}_dialog[${newIndex}]"
+                  placeholder="Enter observation details"></textarea>
+      </div>
+    </td>`;
+  /* Note: NO action cell here – the existing rowspanned cell covers it */
+
+  tbody.insertBefore(newRow, refNode);
+  reindexUtSection(sectionId);
+}
+
+// ── Remove Row ─────────────────────────────────────────────────────────────────
+
+/**
+ * Removes the LAST data row of a section (minimum 1 row is always kept).
+ */
+function removeUtRow(sectionId) {
+  const rows = getUtRows(sectionId);
+  if (rows.length <= 1) {
+    // Keep at least one row; optionally reset its values instead
+    resetUtRow(rows[0]);
+    return;
+  }
+
+  rows.at(-1).remove();
+  reindexUtSection(sectionId);
+}
+
+/**
+ * Resets a row's form fields without removing the row.
+ */
+function resetUtRow(row) {
+  if (!row) return;
+  row.querySelectorAll("select").forEach((s) => (s.value = ""));
+  row.querySelectorAll("textarea").forEach((t) => (t.value = ""));
+  row.querySelectorAll(".ut-dialog-wrap").forEach((d) => d.classList.add("d-none"));
+}
+
+// ── Event Delegation (attach once, works for all dynamic rows) ─────────────────
+
+document.getElementById("ut_main_tbody")?.addEventListener("change", (e) => {
+  if (e.target.classList.contains("ut-obs-select")) {
+    handleObsChange(e.target);
+  }
+});
+
+// ── Init ───────────────────────────────────────────────────────────────────────
+
+/** Call once on DOM-ready to ensure first-paint state is consistent. */
+function initUtTable() {
+  Object.keys(UT_SECTIONS).forEach((id) => reindexUtSection(Number(id)));
+}
+
+document.addEventListener("DOMContentLoaded", initUtTable);
+
+function toggleRepInfo(select) {
+  const block = document.getElementById('rep-info-block');
+  if (select.value) {
+    block.style.display = 'block';
+    document.getElementById('rep_name').value = '';
+    document.getElementById('rep_designation').value = '';
+  } else {
+    block.style.display = 'none';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+
+  WRSTGQuarterly.init({
+    extraTableIds: [],
+    visibilityBindings: [],
+    submitConfirmation: { formId: 'hangar_structural_form' }
+  });
+
+  /* ════════════════════════════════════════════════════════════
+     GENERIC APPLICABLE TOGGLE
+  ════════════════════════════════════════════════════════════ */
+  function bindApplicableToggle(selectId, wrapId) {
+    var sel  = document.getElementById(selectId);
+    var wrap = document.getElementById(wrapId);
+    if (!sel || !wrap) return;
+    function apply() {
+      wrap.classList.toggle('d-none', sel.value !== 'Applicable');
+    }
+    sel.addEventListener('change', apply);
+    apply();
+  }
+
+  bindApplicableToggle('r7_normal_mode',    'r7_applicable_wrap');
+  bindApplicableToggle('r8_emergency_mode', 'r8_applicable_wrap');
+  bindApplicableToggle('r13_normal_mode',   'r13_applicable_wrap');
+  bindApplicableToggle('r14_emergency_mode','r14_applicable_wrap');
+  bindApplicableToggle('r30_hangar',        'r30_applicable_wrap');
+
+  /* ════════════════════════════════════════════════════════════
+     HARPOON GRID – Fitted toggle
+  ════════════════════════════════════════════════════════════ */
+  (function () {
+    var sel     = document.getElementById('harpoon_grid_status');
+    var dateRow = document.getElementById('harpoon_load_date_row');
+    var certRow = document.getElementById('harpoon_cert_row');
+    function apply() {
+      var show = sel.value === 'Fitted';
+      dateRow.classList.toggle('d-none', !show);
+      certRow.classList.toggle('d-none', !show);
+    }
+    sel.addEventListener('change', apply);
+    apply();
+  }());
+
+  /* ════════════════════════════════════════════════════════════
+     ObsTable – universal single-pair-button addable rows
+     Works for any row that has:
+       id="<key>_main_row", id="<key>_ser", id="<key>_label",
+       id="<key>_action_cell", id="<key>_remove_btn"
+     Extra rows get class "obs-extra-<key>"
+  ════════════════════════════════════════════════════════════ */
+  window.ObsTable = {
+
+    add: function (key, fieldName, placeholder) {
+      var newRow = document.createElement('tr');
+      newRow.className = 'obs-extra-' + key;
+      newRow.innerHTML =
+        '<td colspan="2"><input type="text" class="form-control" name="' + fieldName + '" placeholder="' + placeholder + '"></td>';
+
+      // Insert after last extra row (or after main row)
+      var lastRow = document.getElementById(key + '_main_row');
+      document.querySelectorAll('.obs-extra-' + key).forEach(function (r) { lastRow = r; });
+      lastRow.after(newRow);
+
+      ObsTable._updateState(key);
+    },
+
+    remove: function (key) {
+      var extras = document.querySelectorAll('.obs-extra-' + key);
+      if (extras.length === 0) return;
+      extras[extras.length - 1].remove();
+      ObsTable._updateState(key);
+    },
+
+    _updateState: function (key) {
+      var extras    = document.querySelectorAll('.obs-extra-' + key);
+      var totalRows = extras.length + 1;
+
+      var ser    = document.getElementById(key + '_ser');
+      var label  = document.getElementById(key + '_label');
+      var action = document.getElementById(key + '_action_cell');
+      var remBtn = document.getElementById(key + '_remove_btn');
+
+      if (ser)    ser.rowSpan    = totalRows;
+      if (label)  label.rowSpan  = totalRows;
+      if (action) action.rowSpan = totalRows;
+      if (remBtn) remBtn.classList.toggle('disabled', extras.length === 0);
+    }
+  };
+
+  /* ════════════════════════════════════════════════════════════
+     RepTable – same pattern for Reps Present mini-tables
+     Each rep table has:
+       id="<key>_main_row", id="<key>_action_cell", id="<key>_remove_btn"
+     Extra rows get class "rep-extra-<key>"
+  ════════════════════════════════════════════════════════════ */
+  window.RepTable = {
+
+    add: function (key) {
+      var mainRow = document.getElementById(key + '_main_row');
+      var tbody   = mainRow.closest('tbody');
+
+      var newRow = document.createElement('tr');
+      newRow.className = 'rep-extra-' + key;
+      newRow.innerHTML =
+        '<td><input type="text" class="form-control" name="' + key + '[]" placeholder="Name / Designation"></td>';
+
+      var lastRow = mainRow;
+      tbody.querySelectorAll('.rep-extra-' + key).forEach(function (r) { lastRow = r; });
+      lastRow.after(newRow);
+
+      RepTable._updateState(key);
+    },
+
+    remove: function (key) {
+      var extras = document.querySelectorAll('.rep-extra-' + key);
+      if (extras.length === 0) return;
+      extras[extras.length - 1].remove();
+      RepTable._updateState(key);
+    },
+
+    _updateState: function (key) {
+      var extras    = document.querySelectorAll('.rep-extra-' + key);
+      var totalRows = extras.length + 1;
+      var action = document.getElementById(key + '_action_cell');
+      var remBtn = document.getElementById(key + '_remove_btn');
+      if (action) action.rowSpan = totalRows;
+      {% comment %} if (remBtn) remBtn.classList.toggle('disabled', extras.length === 0); {% endcomment %}
+    }
+  };
+
+  /* ════════════════════════════════════════════════════════════
+     ROW 15 – Port / Stbd Yes toggle
+     Shows Date + Load Test Certificate rows when "Yes" selected
+  ════════════════════════════════════════════════════════════ */
+  function bindR15Toggle(type) {
+    var sel     = document.getElementById('r15_' + type + '_yn');
+    var baseRow = document.getElementById('r15_' + type + '_row');
+
+    sel.addEventListener('change', function () {
+      // Remove previously injected extra rows for this type
+      document.querySelectorAll('.r15-' + type + '-extra').forEach(function (el) { el.remove(); });
+
+      if (this.value === 'Yes') {
+        var dateRow = document.createElement('tr');
+        dateRow.className = 'r15-' + type + '-extra';
+        dateRow.innerHTML =
+          '<td><em>Date</em></td>' +
+          '<td><input type="date" class="form-control" name="r15_' + type + '_date"></td>';
+
+        var certRow = document.createElement('tr');
+        certRow.className = 'r15-' + type + '-extra';
+        certRow.innerHTML =
+          '<td><em>Load Test Certificate*</em></td>' +
+          '<td><input type="file" class="form-control" name="r15_' + type + '_cert" accept=".pdf"></td>';
+
+        // Insert after the base row (or after last extra for this type)
+        var lastRow = baseRow;
+        document.querySelectorAll('.r15-' + type + '-extra').forEach(function (r) { lastRow = r; });
+        lastRow.after(certRow);
+        lastRow.after(dateRow);
+      }
+
+      updateR15Rowspan();
+    });
+  }
+
+  function updateR15Rowspan() {
+    var portExtras = document.querySelectorAll('.r15-port-extra').length;
+    var stbdExtras = document.querySelectorAll('.r15-stbd-extra').length;
+    // Base is 2 rows (port + stbd), plus extras
+    var total = 2 + portExtras + stbdExtras;
+    var ser   = document.getElementById('r15_ser');
+    var title = document.getElementById('r15_title');
+    if (ser)   ser.rowSpan   = total;
+    if (title) title.rowSpan = total;
+  }
+
+  bindR15Toggle('port');
+  bindR15Toggle('stbd');
+
+  function handleSection(type) {
+  const select = document.getElementById(`r15_${type}_yn`);
+  const label  = document.getElementById(`r15_${type}_label`);
+  const mainRow = document.getElementById(`r15_${type}_row`);
+
+  select.addEventListener("change", function () {
+
+    // remove old rows
+    document.querySelectorAll(`.r15-${type}-extra`).forEach(el => el.remove());
+
+    if (this.value === "Yes") {
+
+      // 🔹 Port/Stbd label rowspan = 3
+      label.rowSpan = 3;
+
+      // 🔹 Add Date + Cert rows
+      const html = `
+        <tr class="r15-${type}-extra">
+          <td>Date</td>
+          <td><input type="date" class="form-control"></td>
+        </tr>
+        <tr class="r15-${type}-extra">
+          <td>Load Test Certificate*</td>
+          <td><input type="file" class="form-control" accept=".pdf"></td>
+        </tr>
+      `;
+
+      mainRow.insertAdjacentHTML("afterend", html);
+
+    } else {
+      // 🔹 Reset
+      label.rowSpan = 1;
+    }
+
+    updateMainRowspan();
+  });
+}
+
+function updateMainRowspan() {
+  const portYes = document.getElementById("r15_port_yn").value === "Yes";
+  const stbdYes = document.getElementById("r15_stbd_yn").value === "Yes";
+
+  let rows = 2;
+  if (portYes) rows += 2;
+  if (stbdYes) rows += 2;
+
+  document.getElementById("r15_ser").rowSpan = rows;
+  document.getElementById("r15_title").rowSpan = rows;
+}
+
+// bind both
+handleSection("port");
+handleSection("stbd");
+
+  /* ════════════════════════════════════════════════════════════
+     ROW 19 – Load Test Date + Qty (single-pair buttons)
+  ════════════════════════════════════════════════════════════ */
+  (function () {
+    var addBtn    = document.getElementById('r19_add_btn');
+    var removeBtn = document.getElementById('r19_remove_btn');
+
+    addBtn.addEventListener('click', addRow);
+    removeBtn.addEventListener('click', removeRow);
+
+    function addRow() {
+      var newRow = document.createElement('tr');
+      newRow.className = 'r19-extra';
+      newRow.innerHTML =
+        '<td><input type="date" class="form-control" name="r19_date[]"></td>' +
+        '<td><input type="number" class="form-control" name="r19_qty[]" placeholder="Qty (Nos)" min="0"></td>';
+
+      var lastRow = document.getElementById('r19_main_row');
+      document.querySelectorAll('.r19-extra').forEach(function (r) { lastRow = r; });
+      lastRow.after(newRow);
+
+      updateState();
+    }
+
+    function removeRow() {
+      var rows = document.querySelectorAll('.r19-extra');
+      if (rows.length === 0) return;
+      rows[rows.length - 1].remove();
+      updateState();
+    }
+
+    function updateState() {
+      var extras    = document.querySelectorAll('.r19-extra').length;
+      var totalRows = extras + 1;
+
+      document.getElementById('r19_ser').rowSpan        = totalRows;
+      document.getElementById('r19_label').rowSpan      = totalRows;
+      document.getElementById('r19_action_cell').rowSpan = totalRows;
+
+      {% comment %} removeBtn.classList.toggle('disabled', extras === 0); {% endcomment %}
+    }
+  }());
+
+});
+
+const ShipsBrows = (() => {
+  let count = 0;
+
+  function addRow() {
+    count++;
+
+    // Date input
+    const dateWrap = document.getElementById('r58_extra_dates');
+    const dateInput = document.createElement('input');
+    dateInput.type = 'date';
+    dateInput.className = 'form-control mt-1';
+    dateInput.name = 'lift_date_58[]';
+    dateInput.dataset.idx = count;
+    dateWrap.appendChild(dateInput);
+
+    // Due select
+    const dueWrap = document.getElementById('r58_extra_dues');
+    const sel = document.createElement('select');
+    sel.className = 'form-select mt-1';
+    sel.name = 'lift_due_58[]';
+    sel.dataset.idx = count;
+    sel.innerHTML = `<option value="">--Select--</option><option>Yes</option><option>No</option>`;
+    dueWrap.appendChild(sel);
+
+    // Animate in
+    [dateInput, sel].forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(-4px)';
+      requestAnimationFrame(() => {
+        el.style.transition = 'opacity 200ms ease, transform 200ms ease';
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      });
+    });
+  }
+
+  function removeRow() {
+    if (count === 0) return;
+
+    const dateWrap = document.getElementById('r58_extra_dates');
+    const dueWrap  = document.getElementById('r58_extra_dues');
+
+    const lastDate = dateWrap.lastElementChild;
+    const lastDue  = dueWrap.lastElementChild;
+
+    [lastDate, lastDue].forEach(el => {
+      if (!el) return;
+      el.style.transition = 'opacity 160ms ease, transform 160ms ease';
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(8px)';
+      setTimeout(() => el.remove(), 170);
+    });
+
+    count--;
+  }
+
+  return { addRow, removeRow };
+})();
+
+function addField(listId, fieldName, placeholder = '', type = 'text') {
+  const list = document.getElementById(listId);
+  if (!list) return;
+
+  let el;
+
+  if (type === 'date') {
+    el = document.createElement('input');
+    el.type = 'date';
+    el.className = 'form-control mb-1';
+    el.name = fieldName;
+
+  } else if (type === 'select') {
+    el = document.createElement('select');
+    el.className = 'form-select mb-1';
+    el.name = fieldName;
+    el.innerHTML = `
+      <option value="">--Select--</option>
+      <option>Yes</option>
+      <option>No</option>`;
+
+  } else {
+    el = document.createElement('input');
+    el.type = 'text';
+    el.className = 'form-control mb-1';
+    el.name = fieldName;
+    if (placeholder) el.placeholder = placeholder;
+  }
+
+  list.appendChild(el);
+
+  // Entrance animation
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(-4px)';
+  requestAnimationFrame(() => {
+    el.style.transition = 'opacity 200ms ease, transform 200ms ease';
+    el.style.opacity = '1';
+    el.style.transform = 'translateY(0)';
+  });
+}
+
+function removeField(listId) {
+  const list = document.getElementById(listId);
+  if (!list || list.children.length <= 1) return; // always keep 1
+
+  const last = list.lastElementChild;
+  last.style.transition = 'opacity 160ms ease, transform 160ms ease';
+  last.style.opacity = '0';
+  last.style.transform = 'translateX(8px)';
+  setTimeout(() => last.remove(), 170);
+}
+</script>
+{% endblock js %}

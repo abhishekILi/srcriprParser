@@ -1,0 +1,1037 @@
+{% extends 'itttm/trials_base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'itttm/wrstg-common.css' %}">
+{% endblock css %}
+
+{% block content %}
+<div class="container-fluid" style="background-color: transparent;">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet light bordered">
+                <div class="portlet-title">
+                    <div class="caption font-green">
+                        <span class="caption-subject bold">HULL INSPECTION & TRIALS UNIT</span>
+                    </div>
+                </div>
+
+                <div class="portlet-body form mt-2 mb-4">
+                    <form method="post" id="iuwhi_form" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="form-body">
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 1 – INTERMEDIATE UNDERWATER HULL INSPECTION
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">1. INTERMEDIATE UNDERWATER HULL INSPECTION (IUWHI)</legend>
+                                <div class="row g-3">
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <select class="form-control" name="ship_class" required>
+                                                <option value="">--Select--</option>
+                                                <option value="Naval">Naval</option>
+                                                <option value="Commercial">Commercial</option>
+                                                {% for ship in ship_options %}
+                                                <option value="{{ ship.value }}">{{ ship.label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            <label class="form_control_1">Class / Name of Ship <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <input type="date" class="form-control" name="date_of_inspection" required>
+                                            <label class="form_control_1">Date of Inspection <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <input type="text" class="form-control" name="authority_for_inspection" placeholder=" " required>
+                                            <label class="form_control_1">Authority for Inspection <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <input type="file" class="form-control" name="authority_signal_upload" accept=".pdf,.jpg,.jpeg,.png">
+                                            <label class="form_control_1">Upload Authority Signal / Document</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 col-12">
+                                        <div class="form-group form-md-line-input form-md-floating-label mt-2 mb-2">
+                                            <input type="text" class="form-control" name="hitu_inspectors" placeholder=" " required>
+                                            <label class="form_control_1">HITU's Inspectors <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 2 – HULL SURVEY & REPAIRS
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">2. Hull Survey &amp; Repairs</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th>Parameter</th>
+                                                <th style="width:30%;">Details / Selection</th>
+                                                <th style="width:25%;">Specific Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <!-- 2a. Type of Survey -->
+                                            <tr>
+                                                <td class="serial-no">a</td>
+                                                <td>Type of Survey</td>
+                                                <td>
+                                                    <select class="form-control" name="survey_type" onchange="handleOthersDialogue(this, 'survey_type_other_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Visual">Visual</option>
+                                                        <option value="USG">USG</option>
+                                                        <option value="Hammer">Hammer</option>
+                                                       
+                                                    
+                                                </td>
+                                                <td>
+                                                    <textarea class="form-control wrstg-scroll-textarea" name="survey_type_details" rows="1" placeholder="Specific details..."></textarea>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 2b. Doubler / Cold Repair -->
+                                            <tr>
+                                                <td class="serial-no">b</td>
+                                                <td>Doubler / Cold Repair</td>
+                                                <td>
+                                                    <select class="form-control" name="doubler_cold_repair" onchange="handleYesDialogueInRemarks(this, 'doubler_cold_repair_remarks_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="No">No</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Remarks box for Yes -->
+                                                    <div id="doubler_cold_repair_remarks_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="doubler_cold_repair_obs" rows="2" placeholder="Describe details..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 2c. Plate Renewal -->
+                                            <tr>
+                                                <td class="serial-no">c</td>
+                                                <td>Plate Renewal</td>
+                                                <td>
+                                                    <label class="text-muted small">Undertaken at:</label>
+                                                    <textarea class="form-control wrstg-scroll-textarea mt-1" name="plate_renewal_location" rows="1" placeholder="Location / details..."></textarea>
+                                                </td>
+                                                <td>
+                                                    <label class="text-muted small">Upload Document / List:</label>
+                                                    <input type="file" class="form-control mt-1" name="plate_renewal_doc" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 2d. Misalignment of Rudders -->
+                                            <tr>
+                                                <td class="serial-no">d</td>
+                                                <td>Misalignment of Rudders (if any)</td>
+                                                <td>
+                                                    <select class="form-control" name="rudder_misalignment" onchange="handleYesDialogueInRemarks(this, 'rudder_misalignment_remarks_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="No">No</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Remarks box for Yes -->
+                                                    <div id="rudder_misalignment_remarks_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="rudder_misalignment_obs" rows="2" placeholder="Describe details..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 2e. Hull Repair in Progress -->
+                                            <tr>
+                                                <td class="serial-no">e</td>
+                                                <td>Hull Repair in Progress at</td>
+                                                <td>
+                                                    <select class="form-control" name="hull_repair_progress" onchange="handleYesDialogueInRemarks(this, 'hull_repair_progress_remarks_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Remarks box for Yes -->
+                                                    <div id="hull_repair_progress_remarks_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="hull_repair_progress_obs" rows="2" placeholder="Describe details..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 3 – BILGE KEEL
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">3. Bilge Keel</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th>Parameter</th>
+                                                <th style="width:30%;">Details / Selection</th>
+                                                <th style="width:25%;">Specific Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <!-- 3a. Type of Bilge Keel -->
+                                            <tr>
+                                                <td class="serial-no">a</td>
+                                                <td>Type of Bilge Keel</td>
+                                                <td>
+                                                    <select class="form-control" name="bilge_keel_type" onchange="handleOthersDialogue(this, 'bilge_keel_other_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Box type">Box Type</option>
+                                                        <option value="Flat Plate">Flat Plate</option>
+                                                        <option value="Others">Others</option>
+                                                    </select>
+                                                    
+                                                </td>
+                                                <td>
+                                                    <textarea class="form-control wrstg-scroll-textarea" name="bilge_keel_details" rows="1" placeholder="Specific details..."></textarea>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 3b. Survey Undertaken -->
+                                            <tr>
+                                                <td class="serial-no">b</td>
+                                                <td>Survey Undertaken</td>
+                                                <td>
+                                                    <select class="form-control" name="bilge_survey_undertaken" onchange="handleYesDialogueInRemarks(this, 'bilge_survey_remarks_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="No">No</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Remarks box for Yes -->
+                                                    <div id="bilge_survey_remarks_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="bilge_survey_obs" rows="2" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 3c. Plate Renewal Undertaken -->
+                                            <tr>
+                                                <td class="serial-no">c</td>
+                                                <td>Plate Renewal Undertaken at</td>
+                                                <td>
+                                                    <select class="form-control" name="bilge_plate_renewal" onchange="handleYesDialogueInRemarks(this, 'bilge_plate_renewal_remarks_box')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Yes">Yes</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Remarks box for Yes -->
+                                                    <div id="bilge_plate_renewal_remarks_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="bilge_plate_renewal_obs" rows="2" placeholder="Describe location / details..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 3d. NDT Undertaken in Way of Hot Work -->
+                                            <tr>
+                                                <td class="serial-no">d</td>
+                                                <td>NDT Undertaken in Way of Hot Work Locations</td>
+                                                <td>
+                                                    <select class="form-control" name="bilge_ndt" onchange="handleSubmitPendingInRemarks(this, 'bilge_ndt_upload_remarks', 'bilge_ndt_pending_remarks')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Submitted">Submitted</option>
+                                                        <option value="Pending">Pending</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Upload box for Submitted -->
+                                                    <div id="bilge_ndt_upload_remarks" style="display:none;">
+                                                        <label class="text-muted small">Upload Document(s):</label>
+                                                        <input type="file" class="form-control" name="bilge_ndt_doc" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                                    </div>
+                                                    <!-- Dialogue box for Pending -->
+                                                    <div id="bilge_ndt_pending_remarks" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="bilge_ndt_pending_obs" rows="2" placeholder="Describe pending reason..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 3e. Pressure Test Certificate -->
+                                            <tr>
+                                                <td class="serial-no">e</td>
+                                                <td>Pressure Test Certificate</td>
+                                                <td>
+                                                    <select class="form-control" name="pressure_test_cert" onchange="handleSubmitPendingInRemarks(this, 'pressure_test_cert_upload_remarks', 'pressure_test_cert_pending_remarks')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Submitted">Submitted</option>
+                                                        <option value="Pending">Pending</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Upload box for Submitted -->
+                                                    <div id="pressure_test_cert_upload_remarks" style="display:none;">
+                                                        <label class="text-muted small">Upload Document(s):</label>
+                                                        <input type="file" class="form-control" name="pressure_test_cert_doc" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                                    </div>
+                                                    <!-- Dialogue box for Pending -->
+                                                    <div id="pressure_test_cert_pending_remarks" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="pressure_test_cert_pending_obs" rows="2" placeholder="Describe pending reason..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 3f. QC Certificate -->
+                                            <tr>
+                                                <td class="serial-no">f</td>
+                                                <td>QC Certificate</td>
+                                                <td>
+                                                    <select class="form-control" name="qc_certificate" onchange="handleSubmitPendingInRemarks(this, 'qc_cert_upload_remarks', 'qc_cert_pending_remarks')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Submitted">Submitted</option>
+                                                        <option value="Pending">Pending</option>
+                                                        <option value="Nil">Nil</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Upload box for Submitted -->
+                                                    <div id="qc_cert_upload_remarks" style="display:none;">
+                                                        <label class="text-muted small">Upload Document(s):</label>
+                                                        <input type="file" class="form-control" name="qc_cert_doc" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                                    </div>
+                                                    <!-- Dialogue box for Pending -->
+                                                    <div id="qc_cert_pending_remarks" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="qc_cert_pending_obs" rows="2" placeholder="Describe pending reason..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 4 – TESTS TO PROVE EFFICACY OF HULL REPAIRS
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">4. Test Undertaken to Prove the Efficacy of Hull Repairs</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th>Parameter</th>
+                                                <th style="width:30%;">Details / Selection</th>
+                                                <th style="width:25%;">Specific Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <!-- 4a. Pressure Testing of Tanks in Way of Hot Work -->
+                                            <tr>
+                                                <td class="serial-no">a</td>
+                                                <td>Pressure Testing of Tanks in Way of Hot Work</td>
+                                                <td>
+                                                    <select class="form-control" name="pressure_test_tanks" onchange="handleUndertakenPending(this, 'pressure_test_tanks_pending_remarks')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Undertaken">Undertaken</option>
+                                                        <option value="Pending">Pending</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Dialogue box for Pending -->
+                                                    <div id="pressure_test_tanks_pending_remarks" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="pressure_test_tanks_obs" rows="2" placeholder="Describe pending details..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 4b. Pressure Testing of Sea Tubes in Way of Hot Work -->
+                                            <tr>
+                                                <td class="serial-no">b</td>
+                                                <td>Pressure Testing of Sea Tubes in Way of Hot Work</td>
+                                                <td>
+                                                    <select class="form-control" name="pressure_test_sea_tubes" onchange="handleUndertakenPending(this, 'pressure_test_sea_tubes_pending_remarks')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Undertaken">Undertaken</option>
+                                                        <option value="Pending">Pending</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Dialogue box for Pending -->
+                                                    <div id="pressure_test_sea_tubes_pending_remarks" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="pressure_test_sea_tubes_obs" rows="2" placeholder="Describe pending details..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 4c. NDT Undertaken in Way of Hot Work Locations -->
+                                            <tr>
+                                                <td class="serial-no">c</td>
+                                                <td>NDT Undertaken in Way of Hot Work Locations</td>
+                                                <td>
+                                                    <select class="form-control" name="ndt_hot_work" onchange="handleUndertakenPending(this, 'ndt_hot_work_pending_remarks')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Undertaken">Undertaken</option>
+                                                        <option value="Pending">Pending</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Dialogue box for Pending -->
+                                                    <div id="ndt_hot_work_pending_remarks" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="ndt_hot_work_obs" rows="2" placeholder="Describe pending details..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 5 – CHECKS ON ICCP SYSTEM
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">5. Checks on ICCP System</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th>Parameter</th>
+                                                <th style="width:30%;">Details / Selection</th>
+                                                <th style="width:25%;">Specific Details / Upload</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <!-- 5a. Dry Dock Checks -->
+                                            <tr>
+                                                <td class="serial-no">a</td>
+                                                <td>Dry Dock Checks Completed (SAT / UNSAT)</td>
+                                                <td>
+                                                    <select class="form-control" name="iccp_dry_dock_checks" onchange="handleICCPDryDock(this)">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Completed">Completed</option>
+                                                        <option value="Pending">Pending</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- SAT/UNSAT dropdown appears when "Completed" -->
+                                                    <div id="iccp_dd_sat_unsat_box" style="display:none;" class="mb-2">
+                                                        <label class="text-muted small">Result:</label>
+                                                        <select class="form-control" name="iccp_dry_dock_result" onchange="handleSatUnsatInRemarks(this, 'iccp_dd_unsat_remarks_box')">
+                                                            <option value="">--Select--</option>
+                                                            <option value="SAT">SAT</option>
+                                                            <option value="UNSAT">UNSAT</option>
+                                                        </select>
+                                                    </div>
+                                                    <!-- UNSAT details + upload appears when UNSAT selected -->
+                                                    <div id="iccp_dd_unsat_remarks_box" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea mb-2" name="iccp_dry_dock_unsat_obs" rows="2" placeholder="Describe UNSAT details..."></textarea>
+                                                        <label class="text-muted small">Upload Document(s):</label>
+                                                        <input type="file" class="form-control" name="iccp_dry_dock_doc" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 5b. MLAB/WECORS/OEM Report -->
+                                            <tr>
+                                                <td class="serial-no">b</td>
+                                                <td>MLAB / WECORS / OEM Report to be Obtained from Ship</td>
+                                                <td>
+                                                    <select class="form-control" name="mlab_wecors_report" onchange="handleSubmitPendingInRemarks(this, 'mlab_wecors_upload_remarks', 'mlab_wecors_pending_remarks')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Submitted">Submitted</option>
+                                                        <option value="Pending">Pending</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Upload box for Submitted -->
+                                                    <div id="mlab_wecors_upload_remarks" style="display:none;">
+                                                        <label class="text-muted small">Upload Document(s):</label>
+                                                        <input type="file" class="form-control" name="mlab_wecors_doc" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                                    </div>
+                                                    <!-- Dialogue box for Pending -->
+                                                    <div id="mlab_wecors_pending_remarks" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="mlab_wecors_pending_obs" rows="2" placeholder="Describe pending reason..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 5c. ICCP Cofferdam Inspection -->
+                                            <tr>
+                                                <td class="serial-no">c</td>
+                                                <td>Inspection of ICCP Cofferdams has been Offered / Cleared by HITU(V)</td>
+                                                <td>
+                                                    <select class="form-control" name="iccp_cofferdam" onchange="handleClearedPending(this, 'iccp_cofferdam_pending_remarks')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Cleared">Cleared</option>
+                                                        <option value="Pending">Pending</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Dialogue box for Pending -->
+                                                    <div id="iccp_cofferdam_pending_remarks" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="iccp_cofferdam_obs" rows="2" placeholder="Describe pending details..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 5d. NMRL Potting Compound -->
+                                            <tr>
+                                                <td class="serial-no">d</td>
+                                                <td>Filling of NMRL Approved Potting Compound</td>
+                                                <td>
+                                                    <select class="form-control" name="nmrl_potting" onchange="handleUndertakenPending(this, 'nmrl_potting_pending_remarks')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Undertaken">Undertaken</option>
+                                                        <option value="Pending">Pending</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Dialogue box for Pending -->
+                                                    <div id="nmrl_potting_pending_remarks" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="nmrl_potting_obs" rows="2" placeholder="Describe pending details..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 6 – DOCUMENTS TO BE SUBMITTED
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">6. Documents to be Submitted</legend>
+                                <div class="table-responsive">
+                                    <table class="custom_tbl">
+                                        <thead class="table-dark-head">
+                                            <tr>
+                                                <th class="serial-no">Ser</th>
+                                                <th>Document</th>
+                                                <th style="width:30%;">Status / Upload</th>
+                                                <th style="width:25%;">Specific Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <!-- 6a. UW Hull Survey Report -->
+                                            <tr>
+                                                <td class="serial-no">a</td>
+                                                <td>UW Hull Survey Report</td>
+                                                <td>
+                                                    <select class="form-control" name="uw_hull_survey_report" onchange="handleSubmitPendingInRemarks(this, 'uw_hull_survey_upload_remarks', 'uw_hull_survey_pending_remarks')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Submitted">Submitted</option>
+                                                        <option value="Pending">Pending</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Upload box for Submitted -->
+                                                    <div id="uw_hull_survey_upload_remarks" style="display:none;">
+                                                        <input type="file" class="form-control" name="uw_hull_survey_doc" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                                        <small class="text-muted">Upload document(s)</small>
+                                                    </div>
+                                                    <!-- Dialogue box for Pending -->
+                                                    <div id="uw_hull_survey_pending_remarks" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="uw_hull_survey_pending_obs" rows="2" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 6b. Endoscopy Report -->
+                                            <tr>
+                                                <td class="serial-no">b</td>
+                                                <td>Endoscopy Report</td>
+                                                <td>
+                                                    <select class="form-control" name="endoscopy_report" onchange="handleSubmitPendingInRemarks(this, 'endoscopy_upload_remarks', 'endoscopy_pending_remarks')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Submitted">Submitted</option>
+                                                        <option value="Pending">Pending</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Upload box for Submitted -->
+                                                    <div id="endoscopy_upload_remarks" style="display:none;">
+                                                        <input type="file" class="form-control" name="endoscopy_doc" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                                        <small class="text-muted">Upload document(s)</small>
+                                                    </div>
+                                                    <!-- Dialogue box for Pending -->
+                                                    <div id="endoscopy_pending_remarks" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="endoscopy_pending_obs" rows="2" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 6c. Internal Hull Survey Report & Renewal Details -->
+                                            <tr>
+                                                <td class="serial-no">c</td>
+                                                <td>Internal Hull Survey Report &amp; Renewal Details in Way of Bilge Keel</td>
+                                                <td>
+                                                    <select class="form-control" name="internal_hull_survey" onchange="handleSubmitPendingInRemarks(this, 'internal_hull_upload_remarks', 'internal_hull_pending_remarks')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Submitted">Submitted</option>
+                                                        <option value="Pending">Pending</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Upload box for Submitted -->
+                                                    <div id="internal_hull_upload_remarks" style="display:none;">
+                                                        <input type="file" class="form-control" name="internal_hull_doc" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                                        <small class="text-muted">Upload document(s)</small>
+                                                    </div>
+                                                    <!-- Dialogue box for Pending -->
+                                                    <div id="internal_hull_pending_remarks" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="internal_hull_pending_obs" rows="2" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 6d. List of Repair/Renewal Area -->
+                                            <tr>
+                                                <td class="serial-no">d</td>
+                                                <td>List of Repair / Renewal Area</td>
+                                                <td>
+                                                    <select class="form-control" name="repair_renewal_list" onchange="handleSubmitPendingInRemarks(this, 'repair_renewal_upload_remarks', 'repair_renewal_pending_remarks')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Submitted">Submitted</option>
+                                                        <option value="Pending">Pending</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Upload box for Submitted -->
+                                                    <div id="repair_renewal_upload_remarks" style="display:none;">
+                                                        <input type="file" class="form-control" name="repair_renewal_doc" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                                        <small class="text-muted">Upload document(s)</small>
+                                                    </div>
+                                                    <!-- Dialogue box for Pending -->
+                                                    <div id="repair_renewal_pending_remarks" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="repair_renewal_pending_obs" rows="2" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 6e. Pressure Test Certificates and NDT Certificates of QC -->
+                                            <tr>
+                                                <td class="serial-no">e</td>
+                                                <td>Pressure Test Certificates and NDT Certificates of QC</td>
+                                                <td>
+                                                    <select class="form-control" name="pressure_ndt_cert" onchange="handleSubmitPendingInRemarks(this, 'pressure_ndt_upload_remarks', 'pressure_ndt_pending_remarks')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Submitted">Submitted</option>
+                                                        <option value="Pending">Pending</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Upload box for Submitted -->
+                                                    <div id="pressure_ndt_upload_remarks" style="display:none;">
+                                                        <input type="file" class="form-control" name="pressure_ndt_doc" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                                        <small class="text-muted">Upload document(s)</small>
+                                                    </div>
+                                                    <!-- Dialogue box for Pending -->
+                                                    <div id="pressure_ndt_pending_remarks" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="pressure_ndt_pending_obs" rows="2" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 6f. Hose Test Certificate -->
+                                            <tr>
+                                                <td class="serial-no">f</td>
+                                                <td>Hose Test Certificate</td>
+                                                <td>
+                                                    <select class="form-control" name="hose_test_cert" onchange="handleSubmitPendingInRemarks(this, 'hose_test_upload_remarks', 'hose_test_pending_remarks')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Submitted">Submitted</option>
+                                                        <option value="Pending">Pending</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Upload box for Submitted -->
+                                                    <div id="hose_test_upload_remarks" style="display:none;">
+                                                        <input type="file" class="form-control" name="hose_test_doc" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                                        <small class="text-muted">Upload document(s)</small>
+                                                    </div>
+                                                    <!-- Dialogue box for Pending -->
+                                                    <div id="hose_test_pending_remarks" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="hose_test_pending_obs" rows="2" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                            <!-- 6g. Dry Dock Checks Report of ICCP -->
+                                            <tr>
+                                                <td class="serial-no">g</td>
+                                                <td>Dry Dock Checks Report of ICCP System by WECORS and MLAB</td>
+                                                <td>
+                                                    <select class="form-control" name="iccp_dd_report" onchange="handleSubmitPendingInRemarks(this, 'iccp_dd_report_upload_remarks', 'iccp_dd_report_pending_remarks')">
+                                                        <option value="">--Select--</option>
+                                                        <option value="Submitted">Submitted</option>
+                                                        <option value="Pending">Pending</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <!-- Upload box for Submitted -->
+                                                    <div id="iccp_dd_report_upload_remarks" style="display:none;">
+                                                        <input type="file" class="form-control" name="iccp_dd_report_doc" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                                        <small class="text-muted">Upload document(s)</small>
+                                                    </div>
+                                                    <!-- Dialogue box for Pending -->
+                                                    <div id="iccp_dd_report_pending_remarks" style="display:none;">
+                                                        <textarea class="form-control wrstg-scroll-textarea" name="iccp_dd_report_pending_obs" rows="2" placeholder="Describe..."></textarea>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 7 – DEFECT RECTIFICATION / PRESERVATION
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">7. Defect Rectification / Preservation of Internal U/W Compartments / Tanks</legend>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <textarea class="form-control" name="defect_rectification" rows="4" placeholder="Enter details of defect rectification / preservation of internal U/W compartments / tanks..."></textarea>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                SECTION 8 – NEW OBSERVATION
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">8. New Observation</legend>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <textarea class="form-control" name="new_observation" rows="4" placeholder="Enter new observations..."></textarea>
+                                    </div>
+                                    <div class="col-md-6 col-12">
+                                        <label class="form_control_1 mb-1">Upload Action Taken / Planned Report submitted by Yard on PUWHI Observations</label>
+                                        <input type="file" class="form-control" name="action_taken_report" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                        <small class="text-muted">Upload document(s)</small>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                DIGITAL SIGNATURES
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">Digital Signatures</legend>
+                                <div class="row g-3">
+                                    <div class="col-md-4 col-12">
+                                        <div class="card p-3">
+                                            <h6 class="text-center font-weight-bold">Ship Staff</h6>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_ship_name" placeholder=" ">
+                                                <label>Name</label>
+                                            </div>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_ship_rank" placeholder=" ">
+                                                <label>Rank</label>
+                                            </div>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_ship_dsg" placeholder=" ">
+                                                <label>Designation</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-12">
+                                        <div class="card p-3">
+                                            <h6 class="text-center font-weight-bold">Refitting Authority</h6>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_ref_name" placeholder=" ">
+                                                <label>Name</label>
+                                            </div>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_ref_rank" placeholder=" ">
+                                                <label>Rank</label>
+                                            </div>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_ref_dsg" placeholder=" ">
+                                                <label>Designation</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-12">
+                                        <div class="card p-3">
+                                            <h6 class="text-center font-weight-bold">HITU Inspector</h6>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_hitu_name" placeholder=" ">
+                                                <label>Name</label>
+                                            </div>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_hitu_rank" placeholder=" ">
+                                                <label>Rank</label>
+                                            </div>
+                                            <div class="form-group form-md-line-input form-md-floating-label mt-2">
+                                                <input type="text" class="form-control" name="sig_hitu_dsg" placeholder=" ">
+                                                <label>Designation</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- ══════════════════════════════════════
+                                CHECK-OFF LIST (Collapsible)
+                            ══════════════════════════════════════ -->
+                            <fieldset class="custom-fieldset">
+                                <legend class="legend-custom text-uppercase">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="toggleCheckOffList()">
+                                        ▼ Check-Off List for Intermediate UW Inspection
+                                    </button>
+                                </legend>
+                                <div id="check_off_list_body" style="display:none;">
+                                    <ol class="mt-2">
+                                        <li>Date of Inspection and Authority</li>
+                                        <li>Dockyard / SS Personnel / Contact No</li>
+                                        <li>Types of repairs and Survey Methodology</li>
+                                        <li>Types of repairs and Survey Methodology for bilge keel</li>
+                                        <li>Any doubler / Cold repairs Undertaken</li>
+                                        <li>Plate Renewal undertaken – No of locations / Tonnes of steel renewed</li>
+                                        <li>Pressure testing of tanks in way of hot work – (0.2 KG/cm² with nil for normal ship and 0.3 kg/cm² for SNM)</li>
+                                        <li>Pressure testing of Sea Tubes / bilge keel / kort nozzle / sonar dome in way of hot work</li>
+                                        <li>NDT / APT / Hose test of renewal area / bilge / bilge keel undertaken</li>
+                                        <li>Underwater painting:
+                                            <ol type="a">
+                                                <li>Surface preparation</li>
+                                                <li>Present status of painting (applied / not applied)</li>
+                                            </ol>
+                                        </li>
+                                        <li>Serviceability checks of ICCP system:
+                                            <ol type="a">
+                                                <li>Dry Dock checks completed / Sat / Unsat</li>
+                                                <li>MLAB / WECORS / OEM report to be obtained from ship</li>
+                                                <li>Inspection of ICCP Cofferdams has been offered / cleared by HITU(V)</li>
+                                                <li>Filling of NMRL approved potting compound has been completed</li>
+                                            </ol>
+                                        </li>
+                                        <li>All defects / pending jobs of preliminary underwater inspection liquidated or balance</li>
+                                        <li>Status of UW compartment inspection Sat / Unsat – No of compts below WL cleared / balance to be cleared</li>
+                                        <li>Check following documents / details:
+                                            <ol type="a">
+                                                <li>UW Hull survey report</li>
+                                                <li>Endoscopy report</li>
+                                                <li>Internal Hull Survey report &amp; renewal details in way of bilge keel</li>
+                                                <li>List of repair / renewal area</li>
+                                                <li>Pressure Test Certificates and NDT Certificates of QC</li>
+                                                <li>Hose test certificate</li>
+                                                <li>Dry dock checks report of ICCP system by WECORS and MLAB</li>
+                                            </ol>
+                                        </li>
+                                        <li>WATT (Vzg) remarks – SAT / UNSAT</li>
+                                    </ol>
+                                    <p class="text-muted small">
+                                        <strong>Ref:</strong>
+                                        (a) NO 01/15 &nbsp;
+                                        (b) NO(Str)14/09 (for SNMs) &nbsp;
+                                        (c) NO 20/16 (GRP) &nbsp;
+                                        (d) NO 07/04 (Alu structure) &nbsp;
+                                        (e) CNO 03/17 (for Submarines) (as applicable) &nbsp;
+                                        (f) Routines as per maintops and painting in accordance with NO 53/16 &nbsp;
+                                        (g) NCD 1481 &nbsp;
+                                        (h) NCD 1491 &nbsp;
+                                        (i) ENCO TECH para 0787
+                                    </p>
+                                </div>
+                            </fieldset>
+
+                            <div class="d-flex justify-content-center mt-4 gap-2">
+                                <button type="submit" class="btn btn-success px-4">Save</button>
+                                <button type="reset" class="btn btn-secondary px-4">Reset</button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .group-header-cell {
+        background-color: #e9ecef;
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+    .custom_tbl {
+        table-layout: fixed;
+        width: 100%;
+    }
+    .custom_tbl td,
+    .custom_tbl th {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        white-space: normal;
+    }
+    .card {
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+    }
+</style>
+
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/itttm/wrstg_common.js' %}"></script>
+
+<script>
+    /* ─────────────────────────────────────────────────────
+       HELPER FUNCTIONS
+    ───────────────────────────────────────────────────── */
+
+    /** Show "Others" textarea when dropdown value is "Others" */
+    function handleOthersDialogue(sel, boxId) {
+        var box = document.getElementById(boxId);
+        if (!box) return;
+        box.style.display = (sel.value === 'Others') ? 'block' : 'none';
+    }
+
+    /** Show box when value is "Yes"; hide for all others */
+    function handleYesNoDialogue(sel, boxId, badgeId) {
+        var box = document.getElementById(boxId);
+        if (box) box.style.display = (sel.value === 'Yes') ? 'block' : 'none';
+    }
+
+    /** Show box when value is "Yes" or "No"; hide for "Nil" */
+    function handleYesNoNilDialogue(sel, boxId) {
+        var box = document.getElementById(boxId);
+        var v = sel.value;
+        if (box) box.style.display = (v === 'Yes' || v === 'No') ? 'block' : 'none';
+    }
+
+    /**
+     * Submitted → show upload box; Pending → show dialogue box; others → hide both
+     */
+    function handleDocSubmitPending(sel, uploadBoxId, pendingBoxId) {
+        var uploadBox  = document.getElementById(uploadBoxId);
+        var pendingBox = document.getElementById(pendingBoxId);
+        var v = sel.value;
+        if (uploadBox)  uploadBox.style.display  = (v === 'Submitted') ? 'block' : 'none';
+        if (pendingBox) pendingBox.style.display  = (v === 'Pending')   ? 'block' : 'none';
+    }
+
+    /** Pending → show dialogue box; Undertaken → hide */
+    function handleUndertakenPending(sel, boxId) {
+        var box = document.getElementById(boxId);
+        if (box) box.style.display = (sel.value === 'Pending') ? 'block' : 'none';
+    }
+
+    /** Pending → show dialogue box; Cleared → hide */
+    function handleClearedPending(sel, boxId) {
+        var box = document.getElementById(boxId);
+        if (box) box.style.display = (sel.value === 'Pending') ? 'block' : 'none';
+    }
+
+    /** ICCP Dry Dock – show SAT/UNSAT sub-dropdown only when "Completed" */
+    function handleICCPDryDock(sel) {
+        var satBox = document.getElementById('iccp_dd_sat_unsat_box');
+        if (satBox) satBox.style.display = (sel.value === 'Completed') ? 'block' : 'none';
+        if (sel.value !== 'Completed') {
+            var unsatBox = document.getElementById('iccp_dd_unsat_box');
+            if (unsatBox) unsatBox.style.display = 'none';
+        }
+    }
+
+    /** ICCP result – show UNSAT detail box only for UNSAT */
+    function handleICCPResult(sel, unsatBoxId) {
+        var box = document.getElementById(unsatBoxId);
+        if (box) box.style.display = (sel.value === 'UNSAT') ? 'block' : 'none';
+    }
+
+    /** Enable/disable remarks textarea based on selected values */
+    function handleConditionalRemark(selectElement, remarksFieldName, enabledValues) {
+        var remarksField = document.querySelector('textarea[name="' + remarksFieldName + '"]');
+        if (!remarksField) return;
+        var selectedValue = selectElement.value;
+        if (enabledValues.includes(selectedValue)) {
+            remarksField.disabled = false;
+            remarksField.style.backgroundColor = '#fff';
+            remarksField.style.cursor = 'text';
+            remarksField.focus();
+        } else {
+            remarksField.disabled = true;
+            remarksField.style.backgroundColor = '#e9ecef';
+            remarksField.style.cursor = 'not-allowed';
+            if (selectedValue !== '') remarksField.value = '';
+        }
+    }
+
+    /** Toggle check-off list visibility */
+    function toggleCheckOffList() {
+        var body = document.getElementById('check_off_list_body');
+        body.style.display = (body.style.display === 'none') ? 'block' : 'none';
+    }
+
+    /**
+     * For Yes selection: Show writable dialogue in remarks column
+     * Other values: Hide dialogue, make column empty/read-only
+     */
+    function handleYesDialogueInRemarks(sel, remarksDialogueId) {
+        var remarksDiv = document.getElementById(remarksDialogueId);
+        if (remarksDiv) {
+            remarksDiv.style.display = (sel.value === 'Yes') ? 'block' : 'none';
+        }
+    }
+
+    /**
+     * For Submit/Pending in remarks: 
+     * Submit → show upload box; Pending → show dialogue box; others → hide both
+     */
+    function handleSubmitPendingInRemarks(sel, uploadRemarksId, pendingRemarksId) {
+        var uploadBox = document.getElementById(uploadRemarksId);
+        var pendingBox = document.getElementById(pendingRemarksId);
+        var v = sel.value;
+        if (uploadBox)  uploadBox.style.display  = (v === 'Submitted') ? 'block' : 'none';
+        if (pendingBox) pendingBox.style.display = (v === 'Pending') ? 'block' : 'none';
+    }
+
+    /**
+     * For SAT/UNSAT with upload document in remarks
+     * SAT → hide UNSAT box; UNSAT → show UNSAT box with upload + textarea
+     */
+    function handleSatUnsatInRemarks(sel, unsatRemarksId) {
+        var unsatBox = document.getElementById(unsatRemarksId);
+        if (unsatBox) unsatBox.style.display = (sel.value === 'UNSAT') ? 'block' : 'none';
+    }
+</script>
+
+{% endblock js %}
